@@ -1,0 +1,2593 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КнАГУ АдаптХаб — Цифровое сопровождение иностранных студентов</title>
+  <style>
+    :root {
+      --navy: #0a2f6b;
+      --navy-2: #0D47A1;
+      --blue: #1565c0;
+      --blue-hover: #0D47A1;
+      --blue-soft: #edf4ff;
+      --bg: #f3f6fa;
+      --card: #ffffff;
+      --border: #dde5f0;
+      --border-strong: #c4d1e2;
+      --text: #0f172a;
+      --muted: #526277;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-bd: #fecaca;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
+      --green: #009640;
+      --green-bg: #ecfdf5;
+      --green-bd: #a7f3d0;
+      --gis: #1e9e49;
+      --ymap: #e03616;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 41, 74, 0.055);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'SimHei', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14.5px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* TOP HEADER */
+    .topbar {
+      background: linear-gradient(135deg, #0D47A1 0%, #1976D2 100%);
+      color: #ffffff;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 4px solid #2fbf3a;
+    }
+    .brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .brand-mark {
+      background: #ffffff;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 13.5px;
+      letter-spacing: 0.02em;
+      padding: 7px 12px;
+      border-radius: 9px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+    .brand-text h1 { font-size: 17px; font-weight: 700; line-height: 1.25; }
+    .brand-text p { font-size: 12.5px; color: #cbd5e1; margin-top: 2px; }
+
+    .topbar-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .contour-tag {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #d1fae5;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 3px;
+      border-radius: 9px;
+      gap: 3px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .lang-btn:hover { background: rgba(255,255,255,0.12); }
+    .lang-btn.active { background: #ffffff; color: var(--navy); }
+
+    /* MAIN 3-TAB NAVIGATION */
+    .nav-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 13px 18px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      transition: color 0.15s, background 0.15s;
+    }
+    .tab-btn:hover { color: var(--navy); background: #f8fafc; }
+    .tab-btn.active {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+      background: #f5f9ff;
+    }
+    .tab-idx {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tab-btn.active .tab-idx { background: var(--blue); color: #ffffff; }
+
+    /* PAGE CONTAINER */
+    .container {
+      max-width: 1240px;
+      margin: 18px auto 28px;
+      padding: 0 20px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* COMMON CARD & CONTROLS */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid #eef2f7;
+    }
+    .card-title { font-size: 16.5px; font-weight: 700; color: var(--navy); }
+    .card-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill-blue { background: var(--blue-soft); color: var(--blue); }
+    .pill-green { background: var(--green-bg); color: var(--green); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber); }
+    .pill-red { background: var(--red-bg); color: var(--red); }
+    .pill-neutral { background: #eef2f7; color: #334155; }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, transform 0.05s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--blue); color: #ffffff; }
+    .btn-primary:hover { background: var(--blue-hover); }
+    .btn-navy { background: var(--navy); color: #ffffff; }
+    .btn-navy:hover { background: var(--navy-2); }
+    .btn-outline { background: #ffffff; color: var(--navy); border-color: var(--border-strong); }
+    .btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+    .btn-soft { background: var(--blue-soft); color: var(--blue); }
+    .btn-soft:hover { background: #dceaff; }
+    .btn-green { background: var(--green); color: #ffffff; }
+    .btn-green:hover { background: #047857; }
+    .btn-2gis { background: #ecfdf3; color: #137333; border-color: #b7ebc9; }
+    .btn-2gis:hover { background: #dcfce7; }
+    .btn-ymap { background: #fff1ee; color: #c42b10; border-color: #fbc7bc; }
+    .btn-ymap:hover { background: #ffe4de; }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
+
+    select, input[type="text"] {
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text);
+      background: #ffffff;
+    }
+    select:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(29, 86, 176, 0.12);
+    }
+
+    .seg-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .seg-group {
+      display: inline-flex;
+      background: #e6edf6;
+      padding: 4px;
+      border-radius: 11px;
+      gap: 4px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--blue);
+      box-shadow: 0 1px 4px rgba(15,41,74,0.1);
+    }
+
+    /* TAB 1: MAP & NAVIGATOR */
+    .grid-map { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; align-items: start; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .field-lbl { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .field-row select { width: 100%; }
+
+    .target-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .chip {
+      border: 1px solid var(--border-strong);
+      background: #f8fafc;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+    .chip.active { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+
+    .notice-box {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      color: #92400e;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .route-status {
+      border-radius: 10px;
+      padding: 9px 13px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .route-status.same { background: var(--green-bg); border: 1px solid var(--green-bd); color: #065f46; }
+    .route-status.other { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; }
+
+    .decoder {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .room-big {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 6px 13px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+    .steps-list { list-style: none; display: grid; gap: 6px; margin-bottom: 11px; }
+    .steps-list li {
+      background: #f8fafc;
+      border-left: 3px solid var(--blue);
+      padding: 6px 11px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+    }
+    .action-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid #eef2f7;
+    }
+
+    .map-frame {
+      background: #eceae2;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .map-legend {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .city-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .city-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .city-card h3 { font-size: 15.5px; color: var(--navy); margin-bottom: 4px; }
+    .city-addr { font-size: 14px; font-weight: 700; color: var(--blue); }
+    .city-meta { font-size: 13px; color: var(--muted); }
+    .city-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+
+    /* TAB 2: MY TASKS & BILINGUAL CHAT */
+    .grid-workspace { display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 18px; align-items: start; }
+    .task-stack { display: grid; gap: 12px; }
+    .task-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .task-card.urgent { border-left-color: var(--red); }
+    .task-card.amber { border-left-color: var(--amber); }
+    .task-card.done { border-left-color: var(--green); background: #f9fefb; }
+    .task-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .task-title { font-size: 15px; font-weight: 700; color: var(--navy); }
+    .task-desc { font-size: 13.5px; color: #334155; margin-bottom: 10px; }
+    .task-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .plain-explain {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 9px;
+      font-size: 13px;
+      color: #115e59;
+    }
+
+    .chat-card-bar {
+      background: #f5f9ff;
+      border: 1px solid #cfe0fa;
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .chat-card-bar-lbl { font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 7px; }
+    .quick-cards { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .chat-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      height: 350px;
+      overflow-y: auto;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px;
+      margin-bottom: 11px;
+    }
+    .bubble {
+      max-width: 90%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+    }
+    .bubble-staff { align-self: flex-start; background: #ffffff; border: 1px solid var(--border); }
+    .bubble-student { align-self: flex-end; background: var(--blue-soft); border: 1px solid #bfdbfe; }
+    .bubble-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .bubble-trans {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed #cbd5e1;
+      color: #0f766e;
+      font-size: 13px;
+    }
+    .rich-card {
+      margin-top: 9px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+    .rich-card-title { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .rich-grid { display: grid; gap: 4px; font-size: 13px; color: #1e293b; margin-bottom: 9px; }
+    .rich-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .composer { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .composer input { flex: 1; }
+    .engine-note {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* TAB 3: ROLE-BASED MONITORING */
+    .privacy-bar {
+      background: var(--green-bg);
+      border: 1px solid var(--green-bd);
+      color: #065f46;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .kpi-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+    .kpi-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-box.red { border-top-color: var(--red); }
+    .kpi-box.amber { border-top-color: var(--amber); }
+    .kpi-box.green { border-top-color: var(--green); }
+    .kpi-num { font-size: 28px; font-weight: 800; color: var(--navy); line-height: 1.15; margin: 4px 0; }
+    .kpi-lbl { font-size: 13px; font-weight: 700; color: var(--muted); }
+    .kpi-hint { font-size: 12px; color: #64748b; }
+
+    .grid-mon { display: grid; grid-template-columns: 1.32fr 0.88fr; gap: 18px; align-items: start; }
+    table.mon-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    table.mon-tbl th, table.mon-tbl td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid #e6edf5;
+      vertical-align: middle;
+    }
+    table.mon-tbl th {
+      background: #f8fafc;
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 700;
+      border-bottom: 2px solid var(--border);
+    }
+    table.mon-tbl tbody tr { cursor: pointer; transition: background 0.12s; }
+    table.mon-tbl tbody tr:hover { background: #f8fafc; }
+    table.mon-tbl tbody tr.selected { background: #eaf2ff; }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid #eef2f7;
+      font-size: 13.5px;
+    }
+    .check-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--blue); cursor: pointer; }
+    .drawer-actions { display: grid; gap: 9px; margin-top: 14px; }
+    .log-list {
+      margin-top: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      display: grid;
+      gap: 4px;
+    }
+
+    /* MODAL & TOAST */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 15px;
+      max-width: 600px;
+      width: 100%;
+      padding: 20px 22px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+      border: 2px solid var(--navy);
+    }
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(15, 41, 74, 0.28);
+      display: none;
+      z-index: 110;
+    }
+
+    .doc-status-list { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; line-height: 1.32; }
+    .doc-line { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .dot-green { background: #10b981; }
+    .dot-amber { background: #f59e0b; }
+    .dot-red { background: #ef4444; }
+    .ymap-embed-wrap { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #fff; }
+
+    .city-needs-grid { display: grid; grid-template-columns: 320px 1fr; gap: 16px; align-items: start; }
+    .need-btn {
+      width: 100%; text-align: left; background: #fff; border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 13px 14px; cursor: pointer; font-family: inherit;
+      transition: all 0.15s; margin-bottom: 10px; display: block;
+    }
+    .need-btn:hover { border-color: var(--blue); background: #f8fbff; }
+    .need-btn.active { border-color: var(--blue); background: #eff6ff; box-shadow: 0 3px 10px rgba(29,86,176,0.12); }
+    .need-step {
+      position: relative; background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--blue);
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 12px;
+    }
+    .need-step-num {
+      display: inline-block; background: var(--blue); color: #fff; font-size: 11.5px; font-weight: 800;
+      padding: 2px 9px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .need-arrow { text-align: center; color: var(--blue); font-size: 16px; font-weight: 800; margin: -6px 0 6px; }
+
+    /* v5: навигатор в стиле 2ГИС / Яндекс */
+    .nav-hud {
+      background: #0f294a; color: #fff; border-radius: 12px; padding: 11px 14px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .hud-left { display: flex; align-items: center; gap: 12px; }
+    .turn-icon {
+      width: 40px; height: 40px; border-radius: 10px; background: #22c55e; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 21px; font-weight: 800; flex-shrink: 0;
+    }
+    .hud-main { font-size: 15px; font-weight: 700; }
+    .hud-sub { font-size: 12.5px; color: #cbd5e1; }
+    .hud-metric { text-align: right; }
+    .hud-min { font-size: 21px; font-weight: 800; color: #4ade80; line-height: 1.1; }
+    .hud-dist { font-size: 12px; color: #cbd5e1; }
+    @keyframes dashFlow { to { stroke-dashoffset: -36; } }
+    .route-flow { stroke-dasharray: 10 8; animation: dashFlow 1.1s linear infinite; }
+    @keyframes pulseRing { 0% { r: 7; opacity: 0.9; } 100% { r: 22; opacity: 0; } }
+    .pulse-ring { animation: pulseRing 1.7s ease-out infinite; }
+    #campusSvg [data-b] { cursor: pointer; }
+    #campusSvg [data-b]:hover { opacity: 0.88; }
+
+    /* v6: ЛК — объявления (аккордеон как в student.knastu.ru) */
+    .acc { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #fff; }
+    .acc-sec + .acc-sec { border-top: 1px solid var(--border); }
+    .acc-head { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 13px 15px; background: #fff; border: none; font-family: inherit; font-size: 15px; color: var(--text); cursor: pointer; text-align: left; }
+    .acc-head:hover { background: #f8fafc; }
+    .acc-head .cnt { background: #eef2f7; border-radius: 6px; padding: 1px 8px; font-size: 12px; font-weight: 700; margin-left: 6px; color: #334155; }
+    .acc-head .cnt.new { background: var(--red); color: #fff; }
+    .acc-head .chev { font-size: 15px; color: var(--muted); transition: transform .15s; }
+    .acc-head.open .chev { transform: rotate(180deg); }
+    .acc-body { padding: 6px 12px 12px; background: #f8fafc; display: grid; gap: 10px; }
+    .acc-empty { font-size: 13px; color: var(--muted); padding: 4px 2px; }
+    .ann { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; }
+    .ann.personal { border-left: 4px solid var(--blue); }
+    .ann.fresh { box-shadow: 0 0 0 3px rgba(21,101,192,0.18); }
+    .ann-meta { font-size: 12px; color: var(--muted); margin-bottom: 4px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .ann-title { font-weight: 700; color: var(--navy); margin-bottom: 5px; font-size: 15px; }
+    .ann-body { font-size: 14px; color: #334155; }
+    .ann-trans { margin-top: 8px; padding: 9px 11px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; font-size: 14.5px; color: #14532d; }
+    .ann-trans-lbl { font-size: 11.5px; font-weight: 700; color: #15803d; margin-bottom: 3px; }
+    .ann-plain { margin-top: 8px; padding: 9px 11px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; font-size: 14px; }
+    .ann-plain ol { margin-left: 18px; }
+    .ann-btns { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 9px; }
+    /* v6: окно работы по предмету + чат (как в ЛК) */
+    .work-meta { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; background: #fff; }
+    .wm-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 13px; font-size: 14px; }
+    .wm-row + .wm-row { border-top: 1px solid #eef2f7; }
+    .wm-k { color: var(--muted); }
+    .wm-v { font-weight: 600; color: var(--text); text-align: right; }
+    .wm-file { display: flex; align-items: center; gap: 10px; }
+    .wm-file svg { flex-shrink: 0; }
+    .status-pill { padding: 4px 11px; border-radius: 7px; font-size: 13px; font-weight: 700; color: #fff; }
+    .status-pill.rework { background: #f59e0b; } .status-pill.review { background: #1976D2; } .status-pill.done { background: #26b5d8; }
+    .bubble-sys { align-self: center; background: #eef2f7; color: var(--muted); font-size: 12.5px; border-radius: 8px; padding: 4px 11px; text-align: center; }
+    .bubble-teacher { align-self: flex-start; background: #e3f2fd; border: 1px solid #bbdefb; }
+    .bubble-stud { align-self: flex-end; background: #effae6; border: 1px solid #c8e6c9; }
+    .bubble .tr { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(15,41,74,0.2); font-size: 14px; color: #1b5e20; }
+    .bubble .tr-lbl { font-size: 11px; font-weight: 700; color: #2e7d32; margin-right: 4px; }
+    .chat-closed { text-align: center; font-size: 13px; color: var(--muted); padding: 6px; }
+    .phrase-bar { margin-top: 10px; padding: 10px 11px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; }
+    .phrase-lbl { font-size: 12px; font-weight: 700; color: var(--muted); margin: 2px 0 6px; }
+    .phrase-bar .quick-cards { margin-bottom: 6px; }
+    .phrase-bar button[disabled] { opacity: .45; cursor: default; }
+    /* v6: компактные статусы в Мониторинге */
+    .mchips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .mchip { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+    .mchip.ok { background: var(--green-bg); color: #047857; }
+    .mchip.warn { background: var(--amber-bg); color: var(--amber); }
+    .mchip.bad { background: var(--red-bg); color: #b91c1c; }
+    .kpi-box { cursor: pointer; transition: box-shadow .15s; }
+    #monDrawer { min-height: 905px; display: flex; flex-direction: column; }
+    #monDrawer .log-list { margin-top: auto; height: 120px; overflow-y: auto; }
+    #monDrawer .drawer-actions { margin-bottom: 12px; }
+    .send-zone { min-height: 285px; }
+    @media (max-width: 980px) { #monDrawer { position: static; min-height: 0; } .send-zone { min-height: 0; } }
+    .send-lbl { font-size: 12.5px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .send-opts { display: grid; gap: 6px; margin-bottom: 9px; }
+    .send-opt { display: flex; gap: 9px; align-items: flex-start; border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; cursor: pointer; background: #fff; font-size: 13.5px; }
+    .send-opt.on { border-color: var(--blue); background: #eff6ff; }
+    .send-opt input { margin-top: 3px; accent-color: var(--blue); }
+    .send-opt small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+    .send-opt small.sent { color: #047857; }
+    .send-none { font-size: 13px; color: #047857; background: var(--green-bg); border-radius: 9px; padding: 9px 11px; margin-bottom: 9px; }
+    .kpi-box.active { box-shadow: 0 0 0 3px var(--blue); }
+    #monStatusChips { display: none; }
+    /* v6: поиск по номеру кабинета, иконки, упрощение левой колонки */
+    .room-search { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; margin-bottom: 12px;
+      background: #f0f7ff; border: 1px solid #cfe3fb; border-radius: 12px; padding: 11px 12px; }
+    .room-search label { grid-column: 1 / -1; font-size: 13px; font-weight: 700; color: var(--navy); }
+    .room-search input { border: 1px solid var(--border-strong); border-radius: 9px; padding: 9px 12px; font-family: inherit; font-size: 16px; font-weight: 700; letter-spacing: .03em; width: 100%; }
+    #routeStatusBox { display: none; }
+    .tab-ico { display: inline-flex; margin-right: 6px; vertical-align: -3px; }
+    .ico { display: inline-flex; vertical-align: -3px; margin-right: 5px; }
+
+    @media (max-width: 980px) {
+      .grid-map, .grid-workspace, .grid-mon, .city-grid, .city-needs-grid, .kpi-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      body { font-size: 13.5px; }
+      .topbar { flex-wrap: wrap; gap: 8px; }
+      .brand { flex: 1 1 100%; }
+      .brand-mark, .brand-text p { display: none; }
+      .topbar-right { width: 100%; justify-content: space-between; }
+      .contour-tag { font-size: 11px; padding: 4px 9px; }
+      .nav-inner { flex-wrap: nowrap; gap: 2px; }
+      .tab-ico { display: none; }
+      .tab-btn .tab-idx { margin-right: 4px; }
+      .room-search input { font-size: 16px; }
+      .topbar { padding: 10px 12px; }
+      .topbar-inner { gap: 8px; }
+      .brand-text h1 { font-size: 14.5px; }
+      .contour-pill { display: none; }
+      .nav-bar { padding: 0 8px; overflow-x: auto; }
+      .tab-btn { padding: 10px 10px; font-size: 13px; white-space: nowrap; }
+      .container { padding: 12px 10px 24px; }
+      .card { padding: 13px 12px; }
+      .field-row { grid-template-columns: 1fr; }
+      .mon-table th:nth-child(2), .mon-table td:nth-child(2) { font-size: 12px; }
+      .doc-line { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" id="brandMark">КнАГУ · АдаптХаб</div>
+    <div class="brand-text">
+      <h1 id="hdrTitle"></h1>
+      <p id="hdrSub"></p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="contour-tag" id="hdrContour"></span>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button class="lang-btn" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="zh">中文</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <button class="tab-btn" data-tab="map"><span class="tab-idx">1</span><span class="tab-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span id="navLbl1"></span></button>
+    <button class="tab-btn" data-tab="chat"><span class="tab-idx">2</span><span class="tab-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><span id="navLbl2"></span></button>
+    <button class="tab-btn" data-tab="monitor"><span class="tab-idx">3</span><span class="tab-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13l3-3 3 2 4-4"/></svg></span><span id="navLbl3"></span></button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- ==================== TAB 1: MAP & NAVIGATOR ==================== -->
+  <section class="tab-panel" id="panel-map">
+    <div class="seg-bar">
+      <div class="seg-group">
+        <button class="seg-btn" id="modeCampusBtn"></button>
+        <button class="seg-btn" id="modeCityBtn"></button>
+      </div>
+      <button class="btn btn-outline" id="wifiHelpBtn"></button>
+    </div>
+
+    <!-- Campus view -->
+    <div id="campusView" class="grid-map">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" id="t1RouteTitle"></div>
+            <div class="card-sub" id="t1RouteSub"></div>
+          </div>
+          <span class="pill pill-green" id="t1ZeroPii"></span>
+        </div>
+
+        <div class="field-row">
+          <div>
+            <label class="field-lbl" id="lblStartBldg" for="startBldgSel"></label>
+            <select id="startBldgSel"></select>
+          </div>
+          <div>
+            <label class="field-lbl" id="lblGroup" for="groupSel"></label>
+            <select id="groupSel"></select>
+          </div>
+        </div>
+
+        <div class="room-search" id="roomSearch"></div>
+        <div class="target-chips" id="campusChips"></div>
+
+        <div class="notice-box" id="omdRenoNotice"></div>
+
+        <div class="route-status" id="routeStatusBox">
+          <div>
+            <strong id="routeStatusTitle"></strong>
+            <div id="routeStatusSub" style="font-size:13px; margin-top:2px;"></div>
+          </div>
+          <span class="pill pill-amber" id="routeTimePill"></span>
+        </div>
+
+        <div class="decoder">
+          <div>
+            <div id="decoderHead" style="font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase;"></div>
+            <div id="decoderMain" style="font-size:14px; font-weight:700; color:var(--navy); margin-top:2px;"></div>
+            <div id="decoderNote" style="font-size:12.5px; color:var(--muted); margin-top:2px;"></div>
+          </div>
+          <div class="room-big" id="roomBigBadge">404/1</div>
+        </div>
+
+        <ul class="steps-list" id="routeStepsList"></ul>
+
+        <div class="action-strip">
+          <button class="btn btn-primary btn-sm" id="offlineCardBtn"></button>
+          <div style="display:flex; gap:7px; flex-wrap:wrap;" id="campusMapLinks"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" id="mapCardTitle"></div>
+            <div class="card-sub" id="mapCardSub"></div>
+          </div>
+          <span class="pill pill-blue" id="mapPairPill"></span>
+        </div>
+
+        <div class="nav-hud">
+          <div class="hud-left">
+            <div class="turn-icon" id="navHudArrow">↗</div>
+            <div>
+              <div class="hud-main" id="navHudMain"></div>
+              <div class="hud-sub" id="navHudSub"></div>
+            </div>
+          </div>
+          <div class="hud-metric">
+            <div class="hud-min" id="navHudMin"></div>
+            <div class="hud-dist" id="navHudDist"></div>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <svg id="campusSvg" viewBox="0 0 640 440" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="bldgShadow" x="-12%" y="-12%" width="128%" height="128%">
+                <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0f294a" flood-opacity="0.18"/>
+              </filter>
+              <marker id="navHead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                <path d="M0,1 L7,4 L0,7 Z" fill="#1d4ed8"/>
+              </marker>
+            </defs>
+
+            <rect x="0" y="0" width="640" height="440" fill="#f3f1e8"/>
+            <polygon points="8,14 150,14 38,118 8,88" fill="#e5e1d5"/>
+            <polygon points="560,12 632,12 632,425 588,425" fill="#e8e5db"/>
+
+            <!-- Сквер у пр. Первостроителей -->
+            <polygon points="8,292 122,202 262,380 202,436 8,436" fill="#c3e59b"/>
+            <circle cx="118" cy="338" r="26" fill="#edf4e4" stroke="#9cc96f" stroke-width="1.5"/>
+            <line x1="118" y1="274" x2="118" y2="404" stroke="#edf4e4" stroke-width="5"/>
+            <line x1="52" y1="338" x2="184" y2="338" stroke="#edf4e4" stroke-width="5"/>
+
+            <!-- Территория кампуса -->
+            <polygon points="140,188 386,16 530,110 582,312 454,422 276,374" fill="#eae7dd" stroke="#d8d3c5" stroke-width="1.2"/>
+
+            <!-- Пешеходные дорожки -->
+            <path d="M 248,218 L 330,174 L 362,140 M 330,174 L 392,204 L 448,236 L 474,256 M 448,236 L 440,326 L 458,348 M 528,154 L 478,176 L 448,236 M 478,176 L 362,140 M 272,356 L 340,370 L 440,326"
+                  fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Стадион -->
+            <g transform="translate(354 302) rotate(-36)">
+              <rect x="-60" y="-36" width="120" height="72" rx="36" fill="#d9cfb8" stroke="#c2b596" stroke-width="1.5"/>
+              <rect x="-48" y="-25" width="96" height="50" rx="23" fill="#aed78c" stroke="#ffffff" stroke-width="1.3"/>
+              <line x1="0" y1="-25" x2="0" y2="25" stroke="#ffffff" stroke-width="1"/>
+              <circle cx="0" cy="0" r="8" fill="none" stroke="#ffffff" stroke-width="1"/>
+            </g>
+            <text id="svgStadiumLbl" x="354" y="306" text-anchor="middle" font-size="10" font-weight="700" fill="#365314"></text>
+
+            <!-- Спортзал 27к1 -->
+            <polygon points="288,232 324,204 346,230 310,258" fill="#e1ded4" stroke="#b8b3a6" stroke-width="1"/>
+            <text x="317" y="234" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">27к1</text>
+
+            <!-- Улицы -->
+            <line x1="-10" y1="286" x2="392" y2="-10" stroke="#f59e0b" stroke-width="25"/>
+            <line x1="-10" y1="286" x2="392" y2="-10" stroke="#ffffff" stroke-width="20"/>
+            <line x1="-10" y1="286" x2="392" y2="-10" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="10,8"/>
+            <text id="svgAveMain" x="164" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="#334155" transform="rotate(-37 164 148)"></text>
+
+            <rect x="186" y="42" width="176" height="19" rx="5" fill="#1d56b0"/>
+            <text id="svgBusStop" x="274" y="55" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff"></text>
+
+            <line x1="-10" y1="240" x2="226" y2="448" stroke="#ffffff" stroke-width="18"/>
+            <line x1="-10" y1="240" x2="226" y2="448" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="9,7"/>
+            <text id="svgAveSide" x="72" y="322" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569" transform="rotate(41 72 322)"></text>
+
+            <line x1="532" y1="-5" x2="612" y2="446" stroke="#ffffff" stroke-width="16"/>
+            <line x1="532" y1="-5" x2="612" y2="446" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="8,7"/>
+            <text id="svgStreetKot" x="588" y="232" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569" transform="rotate(79 588 232)"></text>
+
+            <line x1="414" y1="448" x2="650" y2="314" stroke="#ffffff" stroke-width="16"/>
+            <line x1="414" y1="448" x2="650" y2="314" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="8,7"/>
+            <text id="svgStreetKom" x="576" y="366" text-anchor="middle" font-size="9" font-weight="700" fill="#475569" transform="rotate(-29 576 366)"></text>
+
+            <!-- Здания: корпуса 1–5 и общежития (все кликабельные) -->
+            <g data-b="b1" filter="url(#bldgShadow)">
+              <path id="shape-b1" d="M 300 120 L 408 38 L 456 98 L 430 118 L 402 84 L 342 128 L 368 160 L 342 180 Z" fill="#fff" stroke="#64748b" stroke-width="2"/>
+              <rect x="314" y="66" width="122" height="44" rx="7" fill="rgba(255,255,255,0.93)"/>
+              <text id="lbl-b1-t" x="375" y="81" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f294a"></text>
+              <text id="lbl-b1-s" x="375" y="95" text-anchor="middle" font-size="9" fill="#475569"></text>
+              <text id="tag-b1" x="375" y="107" text-anchor="middle" font-size="9" font-weight="700"></text>
+            </g>
+            <g data-b="b3" filter="url(#bldgShadow)">
+              <path id="shape-b3" d="M 156 228 L 270 140 L 294 168 L 216 228 L 268 292 L 244 312 L 192 248 L 176 260 Z" fill="#fff" stroke="#64748b" stroke-width="2"/>
+              <rect x="156" y="178" width="118" height="44" rx="7" fill="rgba(255,255,255,0.93)"/>
+              <text id="lbl-b3-t" x="215" y="193" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f294a"></text>
+              <text id="lbl-b3-s" x="215" y="207" text-anchor="middle" font-size="9" fill="#475569"></text>
+              <text id="tag-b3" x="215" y="219" text-anchor="middle" font-size="9" font-weight="700"></text>
+            </g>
+            <g data-b="b5" filter="url(#bldgShadow)">
+              <polygon id="shape-b5" points="378,186 420,154 458,200 416,232" fill="#fff" stroke="#64748b" stroke-width="2"/>
+              <rect x="368" y="168" width="100" height="42" rx="7" fill="rgba(255,255,255,0.93)"/>
+              <text id="lbl-b5-t" x="418" y="182" text-anchor="middle" font-size="11" font-weight="800" fill="#0f294a"></text>
+              <text id="lbl-b5-s" x="418" y="195" text-anchor="middle" font-size="9" fill="#475569"></text>
+              <text id="tag-b5" x="418" y="207" text-anchor="middle" font-size="9" font-weight="700"></text>
+            </g>
+            <g data-b="b2" filter="url(#bldgShadow)">
+              <path id="shape-b2" d="M 462 268 L 534 214 L 568 256 L 496 310 Z" fill="#fff" stroke="#64748b" stroke-width="2"/>
+              <rect x="462" y="238" width="106" height="42" rx="7" fill="rgba(255,255,255,0.93)"/>
+              <text id="lbl-b2-t" x="515" y="252" text-anchor="middle" font-size="11" font-weight="800" fill="#0f294a"></text>
+              <text id="lbl-b2-s" x="515" y="265" text-anchor="middle" font-size="9" fill="#475569"></text>
+              <text id="tag-b2" x="515" y="277" text-anchor="middle" font-size="9" font-weight="700"></text>
+            </g>
+            <g data-b="b4" filter="url(#bldgShadow)">
+              <polygon id="shape-b4" points="422,380 508,324 532,356 446,412" fill="#fff" stroke="#64748b" stroke-width="2"/>
+              <rect x="418" y="346" width="122" height="42" rx="7" fill="rgba(255,255,255,0.93)"/>
+              <text id="lbl-b4-t" x="479" y="360" text-anchor="middle" font-size="11" font-weight="800" fill="#0f294a"></text>
+              <text id="lbl-b4-s" x="479" y="373" text-anchor="middle" font-size="9" fill="#475569"></text>
+              <text id="tag-b4" x="479" y="385" text-anchor="middle" font-size="9" font-weight="700"></text>
+            </g>
+            <g data-b="dorm3" filter="url(#bldgShadow)">
+              <polygon id="shape-dorm3" points="516,96 538,92 558,182 536,186" fill="#fff" stroke="#64748b" stroke-width="2"/>
+              <rect x="524" y="114" width="104" height="40" rx="6" fill="rgba(255,255,255,0.93)"/>
+              <text id="lbl-dorm3-t" x="576" y="128" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f294a"></text>
+              <text id="lbl-dorm3-s" x="576" y="140" text-anchor="middle" font-size="8.5" fill="#475569"></text>
+              <text id="tag-dorm3" x="576" y="151" text-anchor="middle" font-size="8.5" font-weight="700"></text>
+            </g>
+            <g data-b="dorm2" filter="url(#bldgShadow)">
+              <polygon id="shape-dorm2" points="256,356 276,344 312,394 292,406" fill="#fff" stroke="#64748b" stroke-width="2"/>
+              <rect x="228" y="376" width="106" height="36" rx="6" fill="rgba(255,255,255,0.93)"/>
+              <text id="lbl-dorm2-t" x="281" y="390" text-anchor="middle" font-size="10" font-weight="800" fill="#0f294a"></text>
+              <text id="lbl-dorm2-s" x="281" y="402" text-anchor="middle" font-size="8.5" fill="#475569"></text>
+              <text id="tag-dorm2" x="281" y="411" text-anchor="middle" font-size="8" font-weight="700"></text>
+            </g>
+
+            <!-- Маршрут: подложка + анимированная линия (как в навигаторе) -->
+            <path id="routeHalo" d="" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="routeBase" d="" fill="none" stroke="#93c5fd" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="routeFlow" class="route-flow" d="" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#navHead)"/>
+            <circle id="startPulse" class="pulse-ring" cx="-30" cy="-30" r="8" fill="#f59e0b"/>
+            <circle id="startDot" cx="-30" cy="-30" r="7" fill="#d97706" stroke="#ffffff" stroke-width="2.5"/>
+            <circle id="walkerDot" cx="-30" cy="-30" r="7.5" fill="#16a34a" stroke="#ffffff" stroke-width="2.5"/>
+          </svg>
+        </div>
+
+        <div class="map-legend">
+          <span id="mapLegendHint"></span>
+          <span id="mapDisclaimer"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- City step-by-step needs view -->
+    <div id="cityView" style="display:none;">
+      <div class="city-needs-grid">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title" id="needsLeftTitle"></div>
+              <div class="card-sub" id="needsLeftSub"></div>
+            </div>
+          </div>
+          <div id="needsMenu"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title" id="needsRightTitle"></div>
+              <div class="card-sub" id="needsRightSub"></div>
+            </div>
+            <span class="pill pill-blue" id="needsStepCount"></span>
+          </div>
+          <div id="needsStepsWrap"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: MY TASKS & BILINGUAL CHAT ==================== -->
+  <section class="tab-panel" id="panel-chat">
+    <div class="grid-workspace">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" id="t2AnnTitle"></div>
+            <div class="card-sub" id="t2AnnSub"></div>
+          </div>
+          <span class="pill pill-blue" id="t2ActiveStudentPill"></span>
+        </div>
+        <div class="acc" id="annAccordion"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" id="t2WorkTitle"></div>
+            <div class="card-sub" id="t2WorkSub"></div>
+          </div>
+          <span class="pill pill-green" id="t2TransPill"></span>
+        </div>
+        <div class="work-meta" id="workMeta"></div>
+        <div class="chat-stream" id="chatStream"></div>
+        <div class="phrase-bar" id="phraseBar"></div>
+        <div class="engine-note" id="engineNoteBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: ROLE-BASED MONITORING ==================== -->
+  <section class="tab-panel" id="panel-monitor">
+    <div class="seg-bar">
+      <div class="seg-group">
+        <button class="seg-btn" id="loginOmdBtn"></button>
+        <button class="seg-btn" id="loginSgfBtn"></button>
+      </div>
+      <div class="target-chips" style="margin-bottom:0;" id="monStatusChips"></div>
+    </div>
+
+    <div class="privacy-bar" id="privacyBanner"></div>
+
+    <div class="kpi-3" id="monKpiGrid"></div>
+
+    <div class="grid-mon">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" id="monTableTitle"></div>
+            <div class="card-sub" id="monTableSub"></div>
+          </div>
+          <span class="pill pill-neutral" id="monScopePill"></span>
+        </div>
+        <table class="mon-tbl">
+          <thead id="monThead"></thead>
+          <tbody id="monTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="card" id="monDrawer"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Universal Modal -->
+<div class="modal-bg" id="uniModal">
+  <div class="modal-box">
+    <div class="card-head" style="margin-bottom:12px;">
+      <div class="card-title" id="modalTitle"></div>
+      <button class="btn btn-outline btn-sm" id="modalCloseBtn"></button>
+    </div>
+    <div id="modalBody" style="font-size:14px; line-height:1.55;"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== 1. VERIFIED CAMPUS & CITY DATA ====================
+const GIS_URL = q => `https://2gis.ru/komsomolsk/search/${encodeURIComponent(q)}`;
+const YMAP_URL = q => `https://yandex.ru/maps/?text=${encodeURIComponent('Комсомольск-на-Амуре, ' + q)}`;
+
+const BUILDINGS = {
+  b1: {
+    name: { ru: 'Корпус № 1 (Главный)', zh: '1号楼（主楼）', en: 'Building 1 (Main)' },
+    short: { ru: 'Корп. 1', zh: '1号楼', en: 'Bldg 1' },
+    addr: { ru: 'пр. Ленина, 27', zh: '列宁大街 27号', en: '27 Lenina Ave' },
+    mapQ: 'проспект Ленина, 27',
+    sub: { ru: 'ОМД 404/1 · Мед. 104/1', zh: '国际处 404/1 · 医务 104/1', en: 'OMD 404/1 · Med 104/1' },
+    ex: 344, ey: 134, side: 'north'
+  },
+  b2: {
+    name: { ru: 'Корпус № 2', zh: '2号楼', en: 'Building 2' },
+    short: { ru: 'Корп. 2', zh: '2号楼', en: 'Bldg 2' },
+    addr: { ru: 'пр. Ленина, 27/3', zh: '列宁大街 27/3', en: '27/3 Lenina Ave' },
+    mapQ: 'КнАГУ корпус 2, проспект Ленина, 27/3',
+    sub: { ru: 'ФМХТ · 119/2', zh: '机械化工 · 119/2', en: 'FMHT · 119/2' },
+    ex: 444, ey: 244, side: 'east'
+  },
+  b3: {
+    name: { ru: 'Корпус № 3', zh: '3号楼', en: 'Building 3' },
+    short: { ru: 'Корп. 3', zh: '3号楼', en: 'Bldg 3' },
+    addr: { ru: 'пр. Ленина, 27', zh: '列宁大街 27号', en: '27 Lenina Ave' },
+    mapQ: 'КнАГУ корпус 3, проспект Ленина, 27',
+    sub: { ru: 'ФЭУ 212 · ФАМТ 320', zh: '能源 212 · 航空海洋 320', en: 'FEU 212 · FAMT 320' },
+    ex: 238, ey: 204, side: 'west'
+  },
+  b4: {
+    name: { ru: 'Корпус № 4', zh: '4号楼', en: 'Building 4' },
+    short: { ru: 'Корп. 4', zh: '4号楼', en: 'Bldg 4' },
+    addr: { ru: 'ул. Комсомольская, 50 (27/4)', zh: '共青团街 50号 (27/4)', en: '50 Komsomolskaya St. (27/4)' },
+    mapQ: 'КнАГУ корпус 4, улица Комсомольская, 50',
+    sub: { ru: 'СГФ 215/4 · ФКС 335/4', zh: '社会人文 215 · 规划建筑 335', en: 'SGF 215/4 · FKS 335/4' },
+    ex: 430, ey: 326, side: 'south'
+  },
+  b5: {
+    name: { ru: 'Корпус № 5', zh: '5号楼', en: 'Building 5' },
+    short: { ru: 'Корп. 5', zh: '5号楼', en: 'Bldg 5' },
+    addr: { ru: 'пр. Ленина, 27/5', zh: '列宁大街 27/5', en: '27/5 Lenina Ave' },
+    mapQ: 'КнАГУ корпус 5, проспект Ленина, 27/5',
+    sub: { ru: 'ФКТ · 306/5', zh: '计算机学院 · 306/5', en: 'FKT · 306/5' },
+    ex: 368, ey: 192, side: 'center'
+  },
+  dorm3: {
+    name: { ru: 'Общежитие № 3', zh: '3号宿舍', en: 'Dormitory #3' },
+    short: { ru: 'Общ. № 3', zh: '3号宿舍', en: 'Dorm #3' },
+    addr: { ru: 'ул. Котовского, 3', zh: 'ул. Котовского, 3', en: '3 Kotovskogo St.' },
+    mapQ: 'улица Котовского, 3',
+    sub: { ru: 'ул. Котовского, 3', zh: 'Котовского, 3', en: '3 Kotovskogo St.' }
+  },
+  dorm2: {
+    name: { ru: 'Общежитие № 2', zh: '2号宿舍', en: 'Dormitory #2' },
+    short: { ru: 'Общ. № 2', zh: '2号宿舍', en: 'Dorm #2' },
+    addr: { ru: 'пр. Первостроителей, 22/2', zh: 'пр. Первостроителей, 22/2', en: '22/2 Pervostroiteley Ave' },
+    mapQ: 'проспект Первостроителей, 22/2',
+    sub: { ru: 'Первостроителей, 22/2', zh: '22/2', en: '22/2 Pervostroiteley' }
+  }
+};
+
+const GROUPS = {
+  '6ГУмв-1': {
+    fac: 'СГФ',
+    label: { ru: '6ГУмв-1 (СГФ)', zh: '6ГУмв-1（社会人文学院）', en: '6GUmv-1 (SGF)' },
+    facName: { ru: 'Факультет социально-гуманитарный (СГФ) · Кафедра «Общество и государство»', zh: '社会人文学院 (СГФ) · “社会与国家”教研室', en: 'Socio-Humanitarian Faculty (SGF) · Dept. "Society & State"' },
+    deanB: 'b4', deanRoom: '215/4',
+    sampleClass: { room: '213/4', b: 'b4', subj: { ru: 'Управление гос. проектами и программами', zh: '国家项目与规划管理', en: 'State Project & Program Management' }, time: '18:30–20:00' }
+  },
+  'demo_sgf': {
+    fac: 'СГФ',
+    label: { ru: 'Группа СГФ (демо)', zh: '社会人文学院（示例班级）', en: 'SGF Group (demo)' },
+    facName: { ru: 'Факультет социально-гуманитарный (СГФ)', zh: '社会人文学院 (СГФ)', en: 'Socio-Humanitarian Faculty (SGF)' },
+    deanB: 'b4', deanRoom: '215/4',
+    sampleClass: { room: '213/4', b: 'b4', subj: { ru: 'Русский язык как иностранный', zh: '对外俄语', en: 'Russian as a Foreign Language' }, time: '10:30–12:05' }
+  },
+  'demo_fkt': {
+    fac: 'ФКТ',
+    label: { ru: 'Группа ФКТ (демо)', zh: '计算机技术学院（示例班级）', en: 'FKT Group (demo)' },
+    facName: { ru: 'Факультет компьютерных технологий (ФКТ)', zh: '计算机技术学院 (ФКТ)', en: 'Faculty of Computer Technologies (FKT)' },
+    deanB: 'b5', deanRoom: '306/5',
+    sampleClass: { room: '313/5', b: 'b5', subj: { ru: 'Информационные системы управления', zh: '信息管理系统', en: 'Management Information Systems' }, time: '14:15–15:50' }
+  },
+  'demo_feu': {
+    fac: 'ФЭУ',
+    label: { ru: 'Группа ФЭУ (демо)', zh: '能源与管理学院（示例班级）', en: 'FEU Group (demo)' },
+    facName: { ru: 'Факультет энергетики и управления (ФЭУ)', zh: '能源与管理学院 (ФЭУ)', en: 'Faculty of Energy & Management (FEU)' },
+    deanB: 'b3', deanRoom: '212/3',
+    sampleClass: { room: '214/3', b: 'b3', subj: { ru: 'Экономика и управление предприятием', zh: '企业经济与管理', en: 'Enterprise Economics & Management' }, time: '14:15–15:50' }
+  },
+  'demo_famt': {
+    fac: 'ФАМТ',
+    label: { ru: 'Группа ФАМТ (демо)', zh: '航空与海洋技术学院（示例班级）', en: 'FAMT Group (demo)' },
+    facName: { ru: 'Факультет авиационной и морской техники (ФАМТ)', zh: '航空与海洋技术学院 (ФАМТ)', en: 'Faculty of Aviation & Marine Tech (FAMT)' },
+    deanB: 'b3', deanRoom: '320/3',
+    sampleClass: { room: '118/3', b: 'b3', subj: { ru: 'Аэродинамика и конструкции', zh: '空气动力学与结构', en: 'Aerodynamics & Structures' }, time: '14:15–15:50' }
+  },
+  'demo_fks': {
+    fac: 'ФКС',
+    label: { ru: 'Группа ФКС (демо)', zh: '土地规划与建筑学院（示例班级）', en: 'FKS Group (demo)' },
+    facName: { ru: 'Факультет кадастра и строительства (ФКС)', zh: '土地规划与建筑学院 (ФКС)', en: 'Faculty of Cadastre & Construction (FKS)' },
+    deanB: 'b4', deanRoom: '335/4',
+    sampleClass: { room: '310/4', b: 'b4', subj: { ru: 'Строительные конструкции', zh: '建筑结构', en: 'Building Structures' }, time: '14:15–15:50' }
+  },
+  'demo_fmht': {
+    fac: 'ФМХТ',
+    label: { ru: 'Группа ФМХТ (демо)', zh: '机械与化工学院（示例班级）', en: 'FMHT Group (demo)' },
+    facName: { ru: 'Факультет машиностроительных и химических технологий (ФМХТ)', zh: '机械与化工学院 (ФМХТ)', en: 'Faculty of Mechanical & Chemical Tech (FMHT)' },
+    deanB: 'b2', deanRoom: '119/2',
+    sampleClass: { room: '205/2', b: 'b2', subj: { ru: 'Электроснабжение предприятий', zh: '企业供电系统', en: 'Industrial Power Supply' }, time: '14:15–15:50' }
+  }
+};
+
+const CITY_POINTS = [
+  {
+    id: 'dorm3',
+    badge: { ru: 'Проживание', zh: '住宿生活', en: 'Housing' },
+    badgeClass: 'pill-blue',
+    title: { ru: 'Общежитие № 3 КнАГУ', zh: 'КнАГУ 3号留学生宿舍', en: 'KNASTU Dormitory #3' },
+    addr: { ru: 'ул. Котовского, 3', zh: 'ул. Котовского, 3（科托夫斯基街3号）', en: '3 Kotovskogo St.' },
+    mapQ: 'улица Котовского, 3',
+    meta: { ru: 'Основное общежитие для иностранных студентов · Вопросы заселения и быта — к коменданту', zh: '外国留学生主要宿舍楼 · 入住及日常报修请联系宿管老师', en: 'Primary dormitory for international students · Check-in & dorm issues via Dorm Manager' }
+  },
+  {
+    id: 'med_alt',
+    badge: { ru: '162-ФЗ ≤ 30 дн.', zh: '162-ФЗ 30天体检', en: 'Law 162-FZ ≤ 30d' },
+    badgeClass: 'pill-red',
+    title: { ru: 'ЛДЦ «Альтернатива» (медкомиссия)', zh: '“Альтернатива”医疗中心（法定体检）', en: 'Alternativa Medical Center (162-FZ)' },
+    addr: { ru: 'ул. Пирогова, 20', zh: 'ул. Пирогова, 20（皮罗戈夫街20号）', en: '20 Pirogova St.' },
+    mapQ: 'Альтернатива, улица Пирогова, 20',
+    meta: { ru: 'Пн–Пт 09:00–15:00 · Рег. медкомиссий: +7 (4217) 23-17-00 · Пример адреса, уточняется в ОМД (404/1)', zh: '周一至周五 09:00–15:00 · 体检前台：+7 (4217) 23-17-00 · 示例地址，以404/1国际处通知为准', en: 'Mon–Fri 09:00–15:00 · Desk: +7 (4217) 23-17-00 · Sample address, confirm at OMD (404/1)' }
+  },
+  {
+    id: 'tkdc',
+    badge: { ru: 'Флюорография', zh: '胸透检查', en: 'Chest X-Ray' },
+    badgeClass: 'pill-amber',
+    title: { ru: 'КГБУЗ «ТКДЦ» (кабинет флюорографии № 122)', zh: '区域诊断中心 ТКДЦ（122室胸透）', en: 'Regional Diagnostic Center TKDC (Room 122)' },
+    addr: { ru: 'ул. Димитрова, 12', zh: 'ул. Димитрова, 12（季米特洛夫街12号）', en: '12 Dimitrova St.' },
+    mapQ: 'улица Димитрова, 12',
+    meta: { ru: 'Регистратура: +7 (4217) 24-16-71 · Часы кабинета № 122 уточняются в регистратуре · Пример адреса, уточняется в ОМД', zh: '前台电话：+7 (4217) 24-16-71 · 122室开放时间请咨询前台 · 示例地址，以国际处通知为准', en: 'Reception: +7 (4217) 24-16-71 · Room 122 hours: confirm at reception · Sample address, confirm at OMD' }
+  },
+  {
+    id: 'mfc',
+    badge: { ru: '303-ФЗ: СНИЛС / ЕСИА', zh: '303-ФЗ：社保号与政务网', en: '303-FZ: SNILS / ESIA' },
+    badgeClass: 'pill-blue',
+    title: { ru: 'МФЦ «Мои документы»', zh: '多功能政务中心 МФЦ', en: 'MFC "Moi Dokumenty"' },
+    addr: { ru: 'Интернациональный пр., 10, корп. 2', zh: 'Интернациональный пр., 10, корп. 2', en: '10/2 Internatsionalny Ave' },
+    mapQ: 'Интернациональный проспект, 10 корпус 2',
+    meta: { ru: 'Оформление СНИЛС и подтверждение Госуслуг (ЕСИА) · Тел.: 8-800-100-42-12 · Часы уточняются на mfc27.ru', zh: '办理СНИЛС及确认Госуслуги账号 · 热线：8-800-100-42-12 · 营业时间请查 mfc27.ru', en: 'SNILS & Gosuslugi (ESIA) verification · Hotline: 8-800-100-42-12 · Check hours at mfc27.ru' }
+  },
+  {
+    id: 'ovm',
+    badge: { ru: 'Миграционный учёт', zh: '移民局业务', en: 'Migration Office' },
+    badgeClass: 'pill-neutral',
+    title: { ru: 'ОВМ УМВД по г. Комсомольску-на-Амуре', zh: '内务部移民事务处 (ОВМ УМВД)', en: 'Migration Dept. (OVM MVD)' },
+    addr: { ru: 'ул. Орджоникидзе, 21', zh: 'ул. Орджоникидзе, 21', en: '21 Ordzhonikidze St.' },
+    mapQ: 'улица Орджоникидзе, 21',
+    meta: { ru: 'Миграционный учёт, дактилоскопия и визовые вопросы · Часы и порядок приёма уточняются в ОМД (404/1)', zh: '住宿登记、指纹采集与签证事务 · 具体接待时间请先在404/1室确认', en: 'Registration, fingerprinting & visa issues · Confirm schedule at OMD (404/1)' }
+  }
+];
+
+// 4 Rich Action-Cards ("Everything at hand")
+const ACTION_CARDS = {
+  debt: {
+    btn: { ru: 'Задолженность по КР + файл задания', zh: '课程作业欠交 + 作业文件', en: 'Overdue paper + assignment file' },
+    title: { ru: 'Карточка: Академическая задолженность / КР', zh: '办事卡：课程作业补交与签字', en: 'Action Card: Overdue Assignment / Paper' },
+    rows: [
+      { k: { ru: 'Дисциплина:', zh: '课程名称：', en: 'Subject:' }, v: { ru: 'Управление гос. проектами и программами', zh: '国家项目与规划管理', en: 'State Project & Program Management' } },
+      { k: { ru: 'Преподаватель и кабинет:', zh: '任课老师与教室：', en: 'Instructor & Room:' }, v: { ru: 'Кафедра «Общество и государство», Корп. 4, ауд. 213/4 (пример)', zh: '“社会与国家”教研室，4号楼 213/4 室（示例）', en: 'Dept. "Society & State", Bldg 4, Room 213/4 (sample)' } },
+      { k: { ru: 'Когда преподаватель в вузе:', zh: '老师在校接待时间：', en: 'Instructor Office Hours:' }, v: { ru: 'Вт и Чт, 14:00–17:00 (пример расписания)', zh: '周二、周四 14:00–17:00（示例时间）', en: 'Tue & Thu, 14:00–17:00 (sample schedule)' } },
+      { k: { ru: 'Порядок сдачи (с 01.12):', zh: '提交规范（12月1日起）：', en: 'Submission Rule (Dec 1):' }, v: { ru: 'Распечатать → получить подпись и дату на титуле → загрузить фото в ЛК → сдать бумагу на кафедру', zh: '打印纸质版 → 找老师封面签字写日期 → 拍照上传ЛК → 纸质版交教研室', en: 'Print → get wet signature & date on cover → upload photo to LK → submit paper' } }
+    ],
+    pdfDemo: true,
+    phraseRu: null,
+    maps: [{ lbl: { ru: 'Корп. 4', zh: '4号楼', en: 'Bldg 4' }, q: 'КнАГУ корпус 4, Комсомольск-на-Амуре' }]
+  },
+  med: {
+    btn: { ru: 'Медосмотр 162-ФЗ (медкомиссия и флюорография)', zh: '162-ФЗ体检（体检与胸透）', en: '162-FZ medical check (exam & X-ray)' },
+    title: { ru: 'Карточка: Медосмотр (162-ФЗ) и флюорография', zh: '办事卡：30天法定体检与胸透攻略', en: 'Action Card: Medical Exam (162-FZ) & X-Ray' },
+    rows: [
+      { k: { ru: 'Медкомиссия (≤ 30 дн.):', zh: '法定体检地点：', en: 'Medical Exam (≤ 30d):' }, v: { ru: 'ЛДЦ «Альтернатива», ул. Пирогова, 20 · Пн–Пт 09:00–15:00 · (4217) 23-17-00 (пример, уточнить в ОМД)', zh: '“Альтернатива”中心，ул. Пирогова, 20 · 周一至周五 09:00–15:00 · (4217) 23-17-00（示例，请与国际处确认）', en: 'Alternativa Clinic, 20 Pirogova St. · Mon–Fri 09:00–15:00 · (4217) 23-17-00 (sample, confirm at OMD)' } },
+      { k: { ru: 'Флюорография:', zh: '胸透检查地点：', en: 'Chest X-Ray:' }, v: { ru: 'ТКДЦ, ул. Димитрова, 12, каб. 122 · рег. (4217) 24-16-71 (часы уточняются в регистратуре)', zh: 'ТКДЦ诊断中心，ул. Димитрова, 12，122室 · 前台 (4217) 24-16-71（时间请询前台）', en: 'TKDC, 12 Dimitrova St., Room 122 · (4217) 24-16-71 (confirm hours at desk)' } },
+      { k: { ru: 'Взять с собой:', zh: '必带材料：', en: 'Bring With You:' }, v: { ru: 'Паспорт + нотариальный перевод, виза, миграционная карта, регистрация (МУ)', zh: '护照原件 + 俄语公证翻译件、签证、入境卡、住宿登记单', en: 'Passport + notarized translation, visa, migration card, registration slip' } },
+      { k: { ru: 'Куда сдать результат:', zh: '结果交至何处：', en: 'Where to Submit:' }, v: { ru: 'Показать справку в ОМД — Корп. 1, каб. 404/1 (временно, ремонт 3 эт.) для отметки срока', zh: '将结果出示给国际处 1号楼 404/1室（3楼装修期间）核销截止期', en: 'Show certificate at OMD — Bldg 1, Room 404/1 (3rd floor repair) to clear deadline' } }
+    ],
+    pdfDemo: false,
+    phraseRu: 'Здравствуйте! Я иностранный студент КнАГУ. Мне нужно пройти медосвидетельствование по 162-ФЗ и флюорографию. Вот паспорт, перевод и регистрация.',
+    phraseHint: { ru: 'Покажите эту фразу в регистратуре клиники', zh: '请在体检中心前台直接出示以下俄语', en: 'Show this Russian sentence at the clinic reception' },
+    maps: [
+      { lbl: { ru: 'Альтернатива', zh: '体检中心', en: 'Alternativa' }, q: 'Альтернатива, улица Пирогова, 20' },
+      { lbl: { ru: 'ТКДЦ (Димитрова, 12)', zh: '胸透 ТКДЦ', en: 'TKDC (12 Dimitrova)' }, q: 'улица Димитрова, 12' }
+    ]
+  },
+  sim: {
+    btn: { ru: 'СНИЛС → Госуслуги → SIM-карта', zh: 'СНИЛС → 政务网 → 手机卡', en: 'SNILS → Gosuslugi → SIM card' },
+    title: { ru: 'Карточка: СНИЛС → Госуслуги → ЕБС → SIM (303-ФЗ)', zh: '办事卡：СНИЛС → 政务网 → 银行生物识别 → 手机卡', en: 'Action Card: SNILS → ESIA → EBS → SIM (303-FZ)' },
+    rows: [
+      { k: { ru: 'Шаг 1–2 (СНИЛС и ЕСИА):', zh: '第1–2步（СНИЛС与政务网）：', en: 'Steps 1–2 (SNILS & ESIA):' }, v: { ru: 'МФЦ «Мои документы», Интернациональный пр., 10, корп. 2 · 8-800-100-42-12 (часы на mfc27.ru)', zh: 'МФЦ政务中心，Интернациональный пр., 10, корп. 2 · 8-800-100-42-12', en: 'MFC, 10/2 Internatsionalny Ave · 8-800-100-42-12 (check hours at mfc27.ru)' } },
+      { k: { ru: 'Взять с собой:', zh: '必带材料：', en: 'Bring With You:' }, v: { ru: 'Паспорт, нотариально заверенный перевод паспорта, миграционная карта, регистрация', zh: '护照原件、护照公证翻译件、入境卡、住宿登记单', en: 'Passport, notarized Russian translation, migration card, registration' } },
+      { k: { ru: 'Шаг 3–4 (ЕБС и SIM):', zh: '第3–4步（生物识别与办卡）：', en: 'Steps 3–4 (EBS & SIM):' }, v: { ru: 'Сдать лицо и голос (ЕБС) в уполномоченном банке → салон связи со смартфоном (привязка IMEI, ≤ 10 номеров)', zh: '持СНИЛС去授权银行采集人脸与声纹(ЕБС) → 带手机去运营商绑定IMEI办卡', en: 'Submit face+voice EBS at authorized bank → mobile store with phone (IMEI binding)' } }
+    ],
+    pdfDemo: false,
+    phraseRu: 'Здравствуйте! Я иностранный студент КнАГУ. Мне нужно оформить СНИЛС и подтвердить учётную запись Госуслуг (ЕСИА) для оформления SIM-карты.',
+    phraseHint: { ru: 'Покажите в окне МФЦ «Мои документы»', zh: '请在МФЦ办理窗口直接出示以下俄语', en: 'Show at the MFC service counter' },
+    maps: [{ lbl: { ru: 'МФЦ (Интернац., 10/2)', zh: 'МФЦ政务中心', en: 'MFC (10/2 Internats.)' }, q: 'Интернациональный проспект, 10 корпус 2' }]
+  },
+  dms: {
+    btn: { ru: 'Полис ДМС', zh: '医疗保险 (ДМС)', en: 'DMS health insurance' },
+    title: { ru: 'Карточка: полис ДМС', zh: '办事卡：医疗保险 (ДМС)', en: 'Action Card: DMS health insurance' },
+    rows: [
+      { k: { ru: 'Что нужно:', zh: '需要什么：', en: 'What you need:' }, v: { ru: 'Действующий полис добровольного медицинского страхования (ДМС) на весь срок обучения', zh: '在整个学习期间有效的自愿医疗保险 (ДМС) 保单', en: 'A valid voluntary health insurance (DMS) policy for the whole study period' } },
+      { k: { ru: 'Где оформить:', zh: '在哪里办理：', en: 'Where:' }, v: { ru: 'В страховой компании (с какими компаниями работает вуз — уточняется в ОМД)', zh: '在保险公司办理（学校合作的保险公司请向国际处咨询）', en: 'At an insurance company (ask OMD which companies the university works with)' } },
+      { k: { ru: 'После оформления:', zh: '办好以后：', en: 'After that:' }, v: { ru: 'Принесите копию полиса в ОМД — Корп. 1, каб. 404/1', zh: '把保单复印件交到国际处——1号楼404/1室', en: 'Bring a copy of the policy to OMD — Bldg 1, Room 404/1' } }
+    ],
+    pdfDemo: false,
+    phraseRu: 'Здравствуйте! Я иностранный студент КнАГУ. Мне нужен полис ДМС на срок обучения.',
+    phraseHint: { ru: 'Покажите в страховой компании', zh: '请在保险公司出示以下俄语', en: 'Show at the insurance company' },
+    maps: [{ lbl: { ru: 'Корп. 1 (ОМД 404/1)', zh: '1号楼国际处', en: 'Bldg 1 (OMD)' }, q: 'КнАГУ, проспект Ленина, 27' }]
+  },
+  visa: {
+    btn: { ru: 'Продление миграционного учёта', zh: '住宿登记延期', en: 'Registration renewal' },
+    title: { ru: 'Карточка: продление миграционного учёта — оформляет ОМД', zh: '办事卡：住宿登记延期——由国际处办理', en: 'Action Card: registration renewal — handled by OMD' },
+    rows: [
+      { k: { ru: 'Кто оформляет:', zh: '办理部门：', en: 'Handled by:' }, v: { ru: 'ОМД КнАГУ как принимающая сторона — Корп. 1, каб. 404/1 (временно), interdept@knastu.ru', zh: 'КнАГУ国际处（作为接待方）——1号楼404/1室（临时），interdept@knastu.ru', en: 'KNASTU OMD as the host party — Bldg 1, Room 404/1 (temporary), interdept@knastu.ru' } },
+      { k: { ru: 'Что сделать вам:', zh: '您需要做的：', en: 'What you do:' }, v: { ru: 'Принести документы в ОМД не позднее чем за 14 дней до окончания срока. В ОВМ самостоятельно идти не нужно.', zh: '请在到期前至少14天把材料交到国际处，不需要自己去移民局。', en: 'Bring documents to OMD at least 14 days before expiry. No need to visit the migration office yourself.' } },
+      { k: { ru: 'Взять с собой:', zh: '必带材料：', en: 'Bring With You:' }, v: { ru: 'Паспорт, миграционная карта, отрывная часть уведомления о прибытии, полис ДМС', zh: '护照、入境卡、入境登记回执联、医疗保险(ДМС)', en: 'Passport, migration card, arrival notification slip, DMS policy' } }
+    ],
+    pdfDemo: false,
+    phraseRu: 'Здравствуйте! Мне нужно продлить миграционный учёт. Вот мой паспорт, миграционная карта, отрывная часть уведомления и полис ДМС.',
+    phraseHint: { ru: 'Покажите в ОМД, каб. 404/1', zh: '请在国际处404/1室出示以下俄语', en: 'Show at OMD, Room 404/1' },
+    maps: [{ lbl: { ru: 'Корп. 1 (ОМД 404/1)', zh: '1号楼国际处', en: 'Bldg 1 (OMD)' }, q: 'КнАГУ, проспект Ленина, 27' }]
+  }
+};
+
+// Demo anonymized student cohort — 100% synced across Tab 2 (Tasks/Chat) and Tab 3 (Monitoring)
+// OMD tracks legal migration documents (162-FZ medical, SNILS, DMS policy, migration registration) + incoming T-14 flag from Deanery (NO SIM tracking!)
+const DEMO_STUDENTS = [
+  {
+    id: 'ИС-01', group: 'demo_sgf', fac: 'СГФ', country: { ru: 'КНР', zh: '中国', en: 'China' },
+    medDone: false, medDaysLeft: 5, visaDaysLeft: 19, snilsDone: false, dmsDone: true, debtDone: false, t14Alert: true,
+    logs: [
+      { scope: 'omd', ru: 'Срочный контроль: медосмотр 162-ФЗ (осталось 5 дн.)', zh: '紧急预警：162-ФЗ体检剩余5天', en: 'Urgent alert: 162-FZ medical exam (5d left)' },
+      { scope: 'omd', ru: 'Входящий сигнал от деканата СГФ: риск отчисления (Т-14, без оценок)', zh: '教务办推送信号：退学风险预警（Т-14，不含具体成绩）', en: 'Incoming flag from SGF Deanery: expulsion risk (T-14, no grades)' },
+      { scope: 'dean', ru: 'Внешний флаг ОМД: срочный правовой срок ≤ 5 дн. (без мед. деталей, ст. 10 152-ФЗ)', zh: '国际处外部标识：合规期限 ≤ 5天（按152-ФЗ第10条隐藏医疗细节）', en: 'OMD flag: urgent compliance deadline ≤ 5d (no medical details, Art. 10)' },
+      { scope: 'dean', ru: 'Открыта задолженность по КР (срок 20.12) → флаг Т-14 передан в ОМД', zh: '待提交课程作业（截止12.20）→ 已向国际处推送Т-14预警', en: 'Overdue course paper (due Dec 20) → T-14 flag sent to OMD' }
+    ]
+  },
+  {
+    id: 'ИС-02', group: 'demo_sgf', fac: 'СГФ', country: { ru: 'Таджикистан', zh: '塔吉克斯坦', en: 'Tajikistan' },
+    medDone: true, medDaysLeft: null, visaDaysLeft: 12, snilsDone: true, dmsDone: false, debtDone: false, t14Alert: false,
+    logs: [
+      { scope: 'omd', ru: 'Медосмотр 162-ФЗ и СНИЛС: оформлены · Требуется продление полиса ДМС и учёта (12 дн.)', zh: '162-ФЗ体检与СНИЛС已完成 · 需续办医疗保险(ДМС)与住宿登记（剩12天）', en: '162-FZ & SNILS complete · DMS policy & registration renewal due (12d)' },
+      { scope: 'dean', ru: 'Ожидается сдача контрольной работы в ЛК (контроль Т-14)', zh: '待在个人中心上传签字作业（Т-14 关注期）', en: 'Pending course paper upload in LK (T-14 watch)' }
+    ]
+  },
+  {
+    id: 'ИС-03', group: 'demo_sgf', fac: 'СГФ', country: { ru: 'КНР', zh: '中国', en: 'China' },
+    medDone: true, medDaysLeft: null, visaDaysLeft: 64, snilsDone: true, dmsDone: true, debtDone: true, t14Alert: false,
+    logs: [
+      { scope: 'all', ru: 'Все обязательные документы и задания закрыты в срок', zh: '所有必填证件与本学期作业均已按期完成', en: 'All required documents and assignments completed on schedule' }
+    ]
+  },
+  {
+    id: 'ИС-04', group: 'demo_fkt', fac: 'ФКТ', country: { ru: 'Узбекистан', zh: '乌兹别克斯坦', en: 'Uzbekistan' },
+    medDone: false, medDaysLeft: 11, visaDaysLeft: 34, snilsDone: true, dmsDone: true, debtDone: true, t14Alert: false,
+    logs: [
+      { scope: 'omd', ru: 'Жёлтая зона (Т-14): медосмотр 162-ФЗ (осталось 11 дн.)', zh: '关注区 (Т-14)：162-ФЗ体检剩余11天', en: 'Amber zone (T-14): 162-FZ medical exam (11d left)' }
+    ]
+  },
+  {
+    id: 'ИС-05', group: 'demo_famt', fac: 'ФАМТ', country: { ru: 'КНР', zh: '中国', en: 'China' },
+    medDone: false, medDaysLeft: 4, visaDaysLeft: 7, snilsDone: false, dmsDone: false, debtDone: false, t14Alert: true,
+    logs: [
+      { scope: 'omd', ru: 'Срочно (≤ 7 дн.): медосмотр 4 дн., миграц. учёт 7 дн., ДМС нет (риск РКЛ)', zh: '紧急（≤ 7天）：体检剩4天、登记剩7天、缺医疗保险（РКЛ风险）', en: 'Urgent (≤ 7d): medical 4d, registration 7d, DMS missing (RKL risk)' }
+    ]
+  },
+  {
+    id: 'ИС-06', group: 'demo_fmht', fac: 'ФМХТ', country: { ru: 'Кыргызстан', zh: '吉尔吉斯斯坦', en: 'Kyrgyzstan' },
+    medDone: true, medDaysLeft: null, visaDaysLeft: 82, snilsDone: true, dmsDone: true, debtDone: true, t14Alert: false,
+    logs: [
+      { scope: 'all', ru: 'Все контрольные точки закрыты', zh: '所有节点均已正常关闭', en: 'All milestones cleared' }
+    ]
+  }
+];
+
+// Step-by-step City Guides by Student Need (Tab 1 -> City)
+const CITY_NEEDS = {
+  sim: {
+    title: { ru: 'Оформить российскую SIM-карту (303-ФЗ)', zh: '办理俄罗斯手机卡（303-ФЗ全流程）', en: 'Get a Russian SIM Card (Law 303-FZ)' },
+    sub: { ru: 'По закону с 2025 г. нельзя просто купить SIM — нужно пройти 3 шага строго по порядку', zh: '根据法规不能直接买卡，必须按以下3个步骤依次办理', en: 'By law you must complete 3 steps strictly in order before buying a SIM' },
+    badge: { ru: '3 шага · связь', zh: '3步 · 办手机卡', en: '3 steps · SIM' },
+    steps: [
+      {
+        name: { ru: 'Шаг 1. Оформить СНИЛС и подтвердить Госуслуги (ЕСИА)', zh: '第1步：办理 СНИЛС 并实名确认 Госуслуги (ЕСИА)', en: 'Step 1. Get SNILS & Verify Gosuslugi (ESIA)' },
+        place: { ru: 'МФЦ «Мои документы» · Интернациональный пр., д. 10, корп. 2', zh: '多功能政务中心 МФЦ · Интернациональный пр., 10, корп. 2', en: 'MFC "Moi Dokumenty" · 10/2 Internatsionalny Ave' },
+        docs: { ru: 'Взять с собой: оригинал паспорта, нотариально заверенный перевод паспорта на русский, миграционную карту, регистрацию (МУ). Бесплатно.', zh: '必带材料：护照原件、护照俄语公证翻译件、入境卡、住宿登记单（免费办理）。', en: 'Bring: passport, notarized Russian translation, migration card, registration slip (Free).' },
+        hours: { ru: 'Справочная: 8-800-100-42-12 · Часы работы уточняйте на mfc27.ru', zh: '咨询电话：8-800-100-42-12 · 办公时间请查 mfc27.ru', en: 'Hotline: 8-800-100-42-12 · Confirm hours on mfc27.ru' },
+        mapQ: 'МФЦ, Интернациональный проспект, 10к2',
+        phraseKey: 'sim'
+      },
+      {
+        name: { ru: 'Шаг 2. Сдать биометрию (лицо и голос) в ЕБС', zh: '第2步：去银行网点采集人脸与声纹生物识别 (ЕБС)', en: 'Step 2. Submit Face & Voice Biometrics (EBS)' },
+        place: { ru: 'Уполномоченное отделение банка (Сбербанк, ВТБ и др. в центре города)', zh: '市中心授权银行网点（Сбербанк、ВТБ等）', en: 'Authorized Bank Branch (Sberbank, VTB, etc.)' },
+        docs: { ru: 'Взять с собой: паспорт + нотариальный перевод + уже полученный на Шаге 1 СНИЛС + e-mail для ЕСИА.', zh: '必带材料：护照、公证翻译件、第1步拿到的 СНИЛС 及电子邮箱。', en: 'Bring: passport + notarized translation + SNILS from Step 1 + email.' },
+        hours: { ru: 'Подойти к администратору зала и сказать «биометрия ЕБС для иностранного гражданина».', zh: '进入银行后向大堂经理说明“外国公民采集ЕБС生物识别”。', en: 'Ask lobby staff for "EBS biometric registration for foreign citizen".' },
+        mapQ: 'Сбербанк, проспект Ленина, Комсомольск-на-Амуре',
+        phraseKey: 'sim'
+      },
+      {
+        name: { ru: 'Шаг 3. Получить SIM-карту с привязкой IMEI телефона', zh: '第3步：前往运营商门店绑定手机 IMEI 并领卡', en: 'Step 3. Get SIM Card with Phone IMEI Binding' },
+        place: { ru: 'Официальный салон связи (МТС, МегаФон, Билайн, Т2 на пр. Ленина)', zh: '列宁大街官方运营商营业厅（МТС、МегаФон、Билайн、Т2）', en: 'Official Carrier Store (MTS, MegaFon, Beeline, T2 on Lenina Ave)' },
+        docs: { ru: 'Взять с собой: паспорт + перевод, смартфон (оператор сверит IMEI) и подтверждённый статус ЕБС в Госуслугах.', zh: '必带材料：护照与翻译件、本人智能手机（需核验IMEI码）及已通过的ЕБС记录。', en: 'Bring: passport + translation, your smartphone (IMEI required), verified EBS.' },
+        hours: { ru: 'Лимит по закону 303-ФЗ — не более 10 SIM-карт на одного иностранного гражданина.', zh: '303-ФЗ规定：每位外国公民名下最多登记10张俄手机卡。', en: 'Law 303-FZ limit: max 10 SIM cards per foreign citizen.' },
+        mapQ: 'салон связи, проспект Ленина, Комсомольск-на-Амуре',
+        phraseKey: null
+      }
+    ]
+  },
+  med: {
+    title: { ru: 'Пройти медкомиссию (162-ФЗ ≤ 30 дн.) и флюорографию', zh: '完成30天法定体检 (162-ФЗ) 与胸透', en: 'Complete 30-Day Medical Exam & Chest X-Ray' },
+    sub: { ru: 'Обязательно в течение 30 календарных дней с даты въезда — адреса ниже (пример, уточняются в ОМД)', zh: '须在入境30个自然日内完成 — 以下为示例地址（以404/1室通知为准）', en: 'Mandatory within 30 calendar days of arrival — sample addresses (confirm at OMD)' },
+    badge: { ru: '3 шага · 162-ФЗ', zh: '3步 · 30天体检', en: '3 steps · 162-FZ' },
+    steps: [
+      {
+        name: { ru: 'Шаг 1. Обязательное медосвидетельствование иностранного гражданина', zh: '第1步：外国公民法定医学体检', en: 'Step 1. Mandatory Foreign Citizen Medical Check' },
+        place: { ru: 'ЛДЦ «Альтернатива» · ул. Пирогова, 20 (пример, уточняется в ОМД)', zh: '“Альтернатива”医疗中心 · ул. Пирогова, 20（示例，请与国际处确认）', en: 'Alternativa Medical Center · 20 Pirogova St. (sample)' },
+        docs: { ru: 'Взять с собой: паспорт, нотариальный перевод паспорта, визу/миграционную карту, регистрацию.', zh: '必带材料：护照原件、公证翻译件、签证/入境卡、住宿登记单。', en: 'Bring: passport, notarized translation, visa/migration card, registration.' },
+        hours: { ru: 'Пн–Пт 09:00–15:00 · Регистратура медкомиссий: +7 (4217) 23-17-00', zh: '周一至周五 09:00–15:00 · 体检前台：+7 (4217) 23-17-00', en: 'Mon–Fri 09:00–15:00 · Desk: +7 (4217) 23-17-00' },
+        mapQ: 'Альтернатива, улица Пирогова, 20',
+        phraseKey: 'med'
+      },
+      {
+        name: { ru: 'Шаг 2. Пройти флюорографию', zh: '第2步：完成胸部X光检查（胸透）', en: 'Step 2. Complete Chest X-Ray (Fluorography)' },
+        place: { ru: 'КГБУЗ «ТКДЦ» · ул. Димитрова, 12, кабинет № 122 (пример)', zh: '区域诊断中心 ТКДЦ · ул. Димитрова, 12，122室（示例）', en: 'Regional Diagnostic Center TKDC · 12 Dimitrova St., Rm 122' },
+        docs: { ru: 'Взять с собой: паспорт, перевод паспорта, регистрацию и направление (если выдано).', zh: '必带材料：护照、翻译件、住宿登记及转诊单（如有）。', en: 'Bring: passport, translation, registration & referral (if issued).' },
+        hours: { ru: 'Регистратура: +7 (4217) 24-16-71 · Часы кабинета № 122 уточняются в регистратуре', zh: '前台：+7 (4217) 24-16-71 · 122室开放时间请咨询前台', en: 'Reception: +7 (4217) 24-16-71 · Confirm Rm 122 hours' },
+        mapQ: 'улица Димитрова, 12',
+        phraseKey: 'med'
+      },
+      {
+        name: { ru: 'Шаг 3. Подтвердить прохождение в ОМД КнАГУ', zh: '第3步：到校国际处登记确认已体检', en: 'Step 3. Confirm Completion at KNASTU OMD' },
+        place: { ru: 'КнАГУ, Корпус № 1 (пр. Ленина, 27), 4-й этаж, каб. 404/1', zh: 'КнАГУ 1号楼（列宁大街27号）4层 404/1 室', en: 'KNASTU Building 1 (27 Lenina Ave), 4th Floor, Room 404/1' },
+        docs: { ru: 'Показать отметку/справку о прохождении (диагнозы в базу не загружаются — ставится только статус «Пройдено»).', zh: '出示体检完成回执（系统按152-ФЗ仅记录“已完成”状态，不上传病历）。', en: 'Show completion receipt (only "Completed" status is recorded per Law 152-FZ).' },
+        hours: { ru: 'Временно в 404/1 на период ремонта 3-го этажа · interdept@knastu.ru', zh: '3层装修期间暂驻404/1室 · interdept@knastu.ru', en: 'Temporarily in 404/1 during 3rd-floor repair · interdept@knastu.ru' },
+        mapQ: 'проспект Ленина, 27',
+        phraseKey: null
+      }
+    ]
+  },
+  reg: {
+    title: { ru: 'Заселиться в общежитие и продлить миграционный учёт', zh: '办理宿舍入住与住宿/签证延期登记', en: 'Dormitory Check-In & Migration Registration' },
+    sub: { ru: 'Основное общежитие иностранцев — ул. Котовского, 3; учёт и его продление оформляет ОМД', zh: '留学生主要宿舍在 ул. Котовского, 3；住宿登记及延期由国际处办理', en: 'Primary dorm at 3 Kotovskogo St.; registration & renewal are handled by OMD' },
+    badge: { ru: '3 шага · учёт', zh: '3步 · 住宿登记', en: '3 steps · Reg' },
+    steps: [
+      {
+        name: { ru: 'Шаг 1. Заселение в общежитие КнАГУ', zh: '第1步：前往3号宿舍办理入住', en: 'Step 1. Check In at KNASTU Dormitory #3' },
+        place: { ru: 'Общежитие № 3 КнАГУ · ул. Котовского, 3', zh: 'КнАГУ 3号宿舍 · ул. Котовского, 3（紧邻主校区）', en: 'KNASTU Dormitory #3 · 3 Kotovskogo St.' },
+        docs: { ru: 'Взять с собой: паспорт, направление на заселение, фото 3×4, справку о флюорографии (при наличии).', zh: '必带材料：护照、住宿分配单、3×4照片、胸透证明（如有）。', en: 'Bring: passport, housing slip, 3×4 photos, X-ray certificate (if available).' },
+        hours: { ru: 'Обратиться к коменданту общежития · В 3 минутах пешком от Корпусов № 1 и № 2', zh: '联系宿管老师 · 步行3分钟即可到达1号楼和2号楼', en: 'Visit the Dorm Manager · 3 min walk from Buildings 1 & 2' },
+        mapQ: 'улица Котовского, 3',
+        phraseKey: null
+      },
+      {
+        name: { ru: 'Шаг 2. Подать документы на постановку / продление учёта в ОМД', zh: '第2步：到国际处提交住宿登记与延期材料', en: 'Step 2. Submit Registration / Renewal Docs at OMD' },
+        place: { ru: 'КнАГУ, Корпус № 1, каб. 404/1 (временно из-за ремонта 3-го этажа)', zh: 'КнАГУ 1号楼 404/1 室（3层装修期间）', en: 'KNASTU Building 1, Room 404/1 (3rd floor repair)' },
+        docs: { ru: 'Взять с собой: паспорт, миграционную карту, отрывную часть текущей регистрации, действующий полис ДМС.', zh: '必带材料：护照、入境卡、现有住宿登记回执、有效医疗保险(ДМС)。', en: 'Bring: passport, migration card, current registration slip, valid DMS policy.' },
+        hours: { ru: 'Подавать не позднее чем за 14–20 дней до окончания срока регистрации или визы!', zh: '请务必在签证或登记到期前14–20天提交材料！', en: 'Submit at least 14–20 days before expiration!' },
+        mapQ: 'проспект Ленина, 27',
+        phraseKey: 'visa'
+      },
+      {
+        name: { ru: 'Шаг 3. Получить в ОМД подтверждение учёта', zh: '第3步：到国际处领取登记回执', en: 'Step 3. Collect the registration slip at OMD' },
+        place: { ru: 'КнАГУ, Корпус № 1, каб. 404/1 (временно из-за ремонта 3-го этажа)', zh: 'КнАГУ 1号楼 404/1 室（3层装修期间）', en: 'KNASTU Building 1, Room 404/1 (3rd floor repair)' },
+        docs: { ru: 'ОМД оформляет уведомление сам. Вам выдадут отрывную часть — храните её вместе с паспортом.', zh: '登记通知由国际处办理。您会拿到回执联——请与护照一起保管。', en: 'OMD files the notification. You receive the slip — keep it with your passport.' },
+        hours: { ru: 'Срок продления ОМД напомнит заранее (контрольная точка Т-14).', zh: '国际处会提前提醒延期时间（Т-14节点）。', en: 'OMD reminds you in advance (T-14 checkpoint).' },
+        mapQ: 'КнАГУ, проспект Ленина, 27',
+        phraseKey: null
+      }
+    ]
+  }
+};
+
+// ---------- v6: объявления ЛК (как разделы student.knastu.ru) ----------
+const LK_ANNS = {
+  group: [{
+    id: 'a_kr', date: '01.12.2026', from: { ru: 'Деканат СГФ', zh: '社会人文学院教务办', en: 'SGF Deanery' },
+    title: { ru: 'Важно. Новый порядок сдачи контрольных работ и РГР', zh: '重要：平时作业和计算图作业的提交新规定', en: 'Important: new rules for submitting papers' },
+    body: {
+      ru: 'С 1 декабря для групп очно-заочной и заочной форм обучения контрольные работы и РГР сдаются так: распечатать работу, получить на титульном листе подпись и дату преподавателя, сфотографировать титул и загрузить работу в ЛК. Бумажный экземпляр остаётся на кафедре до конца семестра.',
+      zh: '自12月1日起，夜校和函授班的平时作业和计算图作业按以下方式提交：把作业打印出来，请任课老师在封面页上签字并写日期，拍下封面照片，再把作业上传到个人中心。纸质版留在教研室，保存到学期结束。',
+      en: 'From 1 December, part-time students submit papers this way: print the paper, get the teacher\'s signature and date on the title page, photograph the title page and upload the paper to the LK. The paper copy stays at the department until the end of the semester.'
+    },
+    plain: {
+      ru: ['Распечатайте работу', 'Подпишите титульный лист у преподавателя', 'Сфотографируйте титул и загрузите работу в ЛК', 'Бумажную работу оставьте на кафедре'],
+      zh: ['把作业打印出来', '请老师在封面页签字', '拍下封面，把作业上传到个人中心', '把纸质版交到教研室'],
+      en: ['Print the paper', 'Get the title page signed by the teacher', 'Photograph the title page and upload the paper to the LK', 'Leave the paper copy at the department']
+    }
+  }],
+  dept: [],
+  faculty: [{
+    id: 'a_spr', date: '03.12.2026', from: { ru: 'Деканат СГФ', zh: '社会人文学院教务办', en: 'SGF Deanery' },
+    title: { ru: 'Справка-вызов — только через личный кабинет', zh: '学习证明（справка-вызов）只能通过个人中心申请', en: 'Study certificate (spravka-vyzov) — only via the LK' },
+    body: {
+      ru: 'Со 2 декабря 2026 года заявки на справку-вызов принимаются только через ЛК: «Документы» → «+ Заказать документы» → «Справка-вызов». В мобильной версии: «Ещё» → «Документы».',
+      zh: '自2026年12月2日起，学习证明（справка-вызов）只能通过个人中心申请：“Документы”（文件）→“+ Заказать документы”（申请文件）→“Справка-вызов”。手机版：“Ещё”（更多）→“Документы”。',
+      en: 'From 2 December 2026, requests for the study certificate are accepted only via the LK: "Documents" → "+ Order documents" → "Spravka-vyzov". On mobile: "More" → "Documents".'
+    },
+    plain: {
+      ru: ['Откройте ЛК → «Документы»', 'Нажмите «+ Заказать документы» → «Справка-вызов»', 'Когда справка готова — заберите её в деканате СГФ (215/4)'],
+      zh: ['打开个人中心 → “Документы”', '点击“+ Заказать документы” → “Справка-вызов”', '证明办好后，到社会人文学院教务办（215/4）领取'],
+      en: ['Open the LK → "Documents"', 'Tap "+ Order documents" → "Spravka-vyzov"', 'When it is ready, collect it at the SGF Deanery (215/4)']
+    }
+  }],
+  all: [{
+    id: 'a_opros', date: 'до 15.12.2026', from: { ru: 'КнАГУ', zh: 'КнАГУ', en: 'KNASTU' },
+    title: { ru: 'Опрос «Качество образования»', zh: '“教育质量”问卷调查', en: '"Quality of education" survey' },
+    body: {
+      ru: 'До 15 декабря включительно пройдите опрос на платформе «Неравнодушный человек». Опрос анонимный, результаты используются только в обобщённом виде.',
+      zh: '请在12月15日（含）之前在“Неравнодушный человек”平台完成问卷。问卷是匿名的，结果只以汇总形式使用。',
+      en: 'Please take the survey on the "Neravnodushny chelovek" platform by 15 December inclusive. It is anonymous; results are used only in aggregate.'
+    },
+    plain: {
+      ru: ['Опрос анонимный — ваше имя никто не увидит', 'Срок — до 15 декабря'],
+      zh: ['问卷是匿名的，没有人会看到您的名字', '截止日期：12月15日'],
+      en: ['The survey is anonymous — nobody sees your name', 'Deadline: 15 December']
+    }
+  }]
+};
+
+// Личные объявления конкретному студенту (создаются из «Мониторинга»)
+const INITIAL_PERSONAL = [
+  { id: 'p1', sid: 'ИС-01', from: 'dean', cardKey: 'debt', ago: 4 },
+  { id: 'p2', sid: 'ИС-01', from: 'omd', cardKey: 'sim', ago: 2 },
+  { id: 'p3', sid: 'ИС-01', from: 'omd', cardKey: 'med', ago: 1 }
+].map(p => ({ ...p, ts: Date.now() - p.ago * 86400000, date: daysAgo(p.ago) }));
+
+// Чат по работе (как в ЛК: окно предмета → загрузка работы → обсуждение). Оригинал + перевод.
+const INITIAL_CHAT = [
+  { who: 'sys', ru: 'Загружен файл (PDF)', zh: '已上传文件（PDF）', en: 'File uploaded (PDF)', time: '16:39 · ' + daysAgo(6, false) },
+  { who: 'sys', ru: 'Статус изменён: Нужен отклик / доработка', zh: '状态已更改：需要回复 / 修改', en: 'Status changed: Response / revision needed', time: '14:12 · ' + daysAgo(5, false) },
+  { who: 'teacher', ru: 'На титульном листе нет моей подписи. Распечатайте титульный лист, подпишите его у меня в аудитории 213/4 и загрузите фото.', zh: '封面页上没有我的签字。请把封面页打印出来，到213/4教室找我签字，然后上传照片。', en: 'My signature is missing on the title page. Print it, have me sign it in room 213/4 and upload a photo.', time: '14:15 · ' + daysAgo(5, false) }
+];
+const CHAT_PHRASES = {
+  student: [
+    { id: 's1', btn: { ru: 'Когда вы в вузе?', zh: '您什么时候在学校？', en: 'When are you on campus?' },
+      zh: '老师您好！请问您什么时候在学校？我想来找您签字。', ru: 'Здравствуйте! Подскажите, когда вы будете в университете? Я хочу подойти за подписью.', en: 'Hello! When will you be at the university? I would like to come for the signature.' },
+    { id: 's2', btn: { ru: 'Куда сдать бумагу?', zh: '纸质版交到哪里？', en: 'Where to hand in the paper copy?' },
+      zh: '签字以后，纸质版需要交到哪里？', ru: 'Куда сдать бумажный экземпляр после подписи?', en: 'Where should I hand in the paper copy after signing?' },
+    { id: 's3', btn: { ru: 'Загрузил(а) фото титула', zh: '已上传签字封面', en: 'Uploaded the signed title page' }, upload: true,
+      zh: '谢谢老师！我已经上传了签字后的封面照片。', ru: 'Спасибо! Я загрузил(а) фото подписанного титульного листа.', en: 'Thank you! I have uploaded the photo of the signed title page.' }
+  ],
+  teacher: [
+    { id: 't1', btn: { ru: 'Часы в вузе', zh: '在校时间', en: 'Office hours' },
+      ru: 'Я в университете во вторник и четверг с 14:00 до 17:00, аудитория 213/4.', zh: '我每周二和周四14:00–17:00在学校，213/4教室。', en: 'I am at the university on Tuesday and Thursday, 14:00–17:00, room 213/4.' },
+    { id: 't2', btn: { ru: 'Бумагу — на кафедру', zh: '纸质版交教研室', en: 'Paper copy to the department' },
+      ru: 'Бумажный экземпляр оставьте на кафедре до конца семестра.', zh: '纸质版请留在教研室，保存到学期结束。', en: 'Leave the paper copy at the department until the end of the semester.' },
+    { id: 't3', btn: { ru: 'Работа зачтена', zh: '作业已通过', en: 'Work accepted' }, accept: true,
+      ru: 'Работа зачтена. Спасибо!', zh: '作业已通过。谢谢！', en: 'Your work is accepted. Thank you!' }
+  ]
+};
+
+// ==================== 2. APP STATE & URL DEEP LINKS ====================
+const STATE = {
+  lang: 'ru',
+  tab: 'map',
+  mapMode: 'campus', // 'campus' | 'city'
+  activeNeed: 'sim', // 'sim' | 'med' | 'reg'
+  startB: 'dorm3',
+  group: '6ГУмв-1',
+  campusTarget: 'omd', // 'omd' | 'deanery' | 'medpoint' | 'class'
+  roomInput: '',
+  roomQ: null,
+  accOpen: { personal: true, group: false, dept: false, faculty: false, all: false },
+  annTrans: {},
+  annPlain: {},
+  personal: INITIAL_PERSONAL.slice(),
+  chat: INITIAL_CHAT.slice(),
+  chatUsed: {},
+  workStatus: 'rework', // 'rework' | 'review' | 'done'
+  explainNoticeOpen: false,
+  medTaskOpen: false,
+  monRole: 'omd',      // 'omd' | 'sgf'
+  monFilter: 'all',    // 'all' | 'red' | 'amber' | 'green'
+  selectedId: 'ИС-01',
+  drawerCardKey: 'med',
+  students: DEMO_STUDENTS
+};
+
+const qs = new URLSearchParams(window.location.search);
+if (['map', 'chat', 'monitor'].includes(qs.get('tab'))) STATE.tab = qs.get('tab');
+if (['ru', 'zh', 'en'].includes(qs.get('lang'))) STATE.lang = qs.get('lang');
+if (qs.get('mode') === 'city') STATE.mapMode = 'city';
+if (['sim', 'med', 'reg'].includes(qs.get('need'))) STATE.activeNeed = qs.get('need');
+if (qs.get('role') === 'sgf') STATE.monRole = 'sgf';
+if (qs.get('room')) { const m = qs.get('room').match(/^(\d{1,4})\/([1-5])$/); if (m) { STATE.roomInput = qs.get('room'); STATE.roomQ = { num: m[1], bn: m[2] }; STATE.campusTarget = 'room'; } }
+if (qs.get('tr') === '1') { ['p1', 'p2', 'p3'].forEach(id => { STATE.annTrans[id] = true; }); }
+if (qs.get('sel')) STATE.selectedId = qs.get('sel');
+if (qs.get('chat') === 'demo') {
+  const pick = id => [...CHAT_PHRASES.student, ...CHAT_PHRASES.teacher].find(x => x.id === id);
+  [['student', 's1'], ['teacher', 't1']].forEach(([who, id]) => { const ph = pick(id); STATE.chat.push({ who, ru: ph.ru, zh: ph.zh, en: ph.en, time: '10:05 · ' + daysAgo(0, false) }); STATE.chatUsed[id] = true; });
+}
+
+// Pure single-language getter (NO slash clutter!)
+function T(obj) {
+  if (!obj) return '';
+  if (typeof obj === 'string') return obj;
+  return obj[STATE.lang] || obj.ru || '';
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window._tTimer);
+  window._tTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
+}
+
+function openModal(title, html) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modalCloseBtn').textContent = T({ ru: 'Закрыть', zh: '关闭', en: 'Close' });
+  document.getElementById('uniModal').classList.add('open');
+}
+document.getElementById('modalCloseBtn').addEventListener('click', () => {
+  document.getElementById('uniModal').classList.remove('open');
+});
+document.getElementById('uniModal').addEventListener('click', e => {
+  if (e.target.id === 'uniModal') document.getElementById('uniModal').classList.remove('open');
+});
+
+function getStudent(id) {
+  return STATE.students.find(s => s.id === (id || STATE.selectedId)) || STATE.students[0];
+}
+
+function dueDate(days) {
+  const d = new Date(Date.now() + days * 86400000);
+  return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`;
+}
+function omdMedRequest(s) {
+  if (s.medDone) return null;
+  return STATE.personal.find(p => p.sid === s.id && p.from === 'omd' && p.cardKey === 'med') || null;
+}
+function omdMedRequestPill(s) {
+  return `<span class="pill pill-red">${T({ ru: `Запрос ОМД: пройти медосмотр до ${dueDate(s.medDaysLeft)} · студенту отправлено ✓`, zh: `国际处请求：${dueDate(s.medDaysLeft)}前完成体检 · 已通知学生 ✓`, en: `OMD request: medical check by ${dueDate(s.medDaysLeft)} · student notified ✓` })}</span>`;
+}
+function mchip(cls, txt) { return `<span class="mchip ${cls}">${txt}</span>`; }
+
+function daysAgo(n, withYear = true) {
+  const d = new Date(Date.now() - n * 86400000);
+  const dd = String(d.getDate()).padStart(2, '0'), mm = String(d.getMonth() + 1).padStart(2, '0');
+  return withYear ? `${dd}.${mm}.${d.getFullYear()}` : `${dd}.${mm}`;
+}
+
+function getRisk(s, role) {
+  if (role === 'sgf') {
+    if (s.t14Alert && !s.debtDone) return 'red';
+    if (!s.debtDone || (!s.medDone && s.medDaysLeft <= 7) || s.visaDaysLeft <= 7) return 'amber';
+    return 'green';
+  }
+  if ((!s.medDone && s.medDaysLeft <= 7) || s.visaDaysLeft <= 7) return 'red';
+  if (!s.medDone || s.visaDaysLeft <= 14 || !s.snilsDone || !s.dmsDone || (s.t14Alert && !s.debtDone)) return 'amber';
+  return 'green';
+}
+
+// ==================== 3. RENDER CHROME ====================
+function renderChrome() {
+  document.documentElement.lang = STATE.lang === 'zh' ? 'zh-CN' : STATE.lang;
+  document.getElementById('brandMark').textContent = T({ ru: 'КнАГУ · АдаптХаб', zh: 'КнАГУ · 伴学导航', en: 'KNASTU · AdaptHub' });
+  document.getElementById('hdrTitle').textContent = T({
+    ru: 'Цифровой сервис сопровождения иностранных студентов',
+    zh: '阿穆尔河畔共青城国立大学外国留学生数字伴学平台',
+    en: 'International Student Digital Support Hub'
+  });
+  document.getElementById('hdrSub').textContent = T({
+    ru: 'ФГБОУ ВО «КнАГУ» · Факультет социально-гуманитарный · Интерактивный прототип',
+    zh: '阿穆尔河畔共青城国立大学 · 社会人文学院 · 交互原型',
+    en: 'KNASTU · Socio-Humanitarian Faculty · Interactive Prototype'
+  });
+  document.getElementById('hdrContour').textContent = STATE.tab === 'map'
+    ? T({ ru: 'Открытый контур · 0 ПДн', zh: '公开层 · 无个人数据', en: 'Public Layer · Zero PII' })
+    : T({ ru: 'Закрытый контур ЛК · 152-ФЗ', zh: '校内个人中心加密层 · 152-ФЗ', en: 'Local LK Contour · Law 152-FZ' });
+
+  document.getElementById('navLbl1').textContent = T({ ru: 'Навигатор и Карта', zh: '校园与城市导航', en: 'Navigator & Map' });
+  document.getElementById('navLbl2').textContent = T({ ru: 'ЛК: объявления и чат', zh: '个人中心：通知与聊天', en: 'LK: Notices & Chat' });
+  document.getElementById('navLbl3').textContent = T({ ru: 'Мониторинг', zh: '风险监测看板', en: 'Monitoring' });
+
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === STATE.lang));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === STATE.tab));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + STATE.tab));
+}
+
+// ==================== 4. RENDER TAB 1: MAP & NAVIGATOR ====================
+function resolveCampusTarget() {
+  const g = GROUPS[STATE.group];
+  if (STATE.campusTarget === 'room' && STATE.roomQ) {
+    const { num, bn: bNum } = STATE.roomQ;
+    const b = 'b' + bNum, room = `${num}/${bNum}`;
+    const floor = num.length >= 3 ? num[0] : '1';
+    const nm = BUILDINGS[b].name;
+    return {
+      b, room, isOmd: room === '404/1',
+      title: { ru: `Кабинет ${room}`, zh: `${room} 室`, en: `Room ${room}` },
+      decoder: { ru: `${nm.ru}, ${floor}-й этаж, каб. ${num}`, zh: `${nm.zh}，${floor}层 ${num}室`, en: `${nm.en}, floor ${floor}, room ${num}` },
+      note: { ru: 'Первая цифра номера — этаж, цифра после «/» — номер корпуса', zh: '房间号的第一位数字是楼层，“/”后面的数字是楼号', en: 'First digit = floor, digit after "/" = building number' },
+      step2: { ru: `Войдите в ${nm.ru}, поднимитесь на ${floor}-й этаж → каб. ${num}.`, zh: `进入${nm.zh}，上到${floor}层 → ${num}室。`, en: `Enter ${nm.en}, go up to floor ${floor} → room ${num}.` }
+    };
+  }
+  if (STATE.campusTarget === 'omd') {
+    return {
+      b: 'b1', room: '404/1', isOmd: true,
+      title: { ru: 'Отдел международной деятельности (ОМД)', zh: '国际处 (ОМД)', en: 'International Relations Department (OMD)' },
+      decoder: { ru: 'Корпус № 1 (пр. Ленина, 27), 4-й этаж, каб. 404', zh: '1号楼（列宁大街27号）4层 404室', en: 'Building 1 (27 Lenina Ave), 4th floor, Room 404' },
+      note: { ru: 'interdept@knastu.ru · Часы приёма уточняются в ОМД / на стенде', zh: 'interdept@knastu.ru · 接待时间以404/1室门口公告为准', en: 'interdept@knastu.ru · Office hours: confirm at OMD / notice board' },
+      step2: { ru: 'Войдите в Корпус № 1, поднимитесь по центральной лестнице на 4-й этаж → каб. 404/1.', zh: '进入1号楼后沿主楼梯上至4层 → 前往 404/1 室。', en: 'Enter Building 1, take the main stairs to the 4th floor → Room 404/1.' }
+    };
+  }
+  if (STATE.campusTarget === 'medpoint') {
+    return {
+      b: 'b1', room: '104/1', isOmd: false,
+      title: { ru: 'Медпункт КнАГУ', zh: 'КнАГУ 校医务室', en: 'KNASTU Campus Medical Post' },
+      decoder: { ru: 'Корпус № 1 (пр. Ленина, 27), 1-й этаж, каб. 104', zh: '1号楼（列宁大街27号）1层 104室', en: 'Building 1 (27 Lenina Ave), 1st floor, Room 104' },
+      note: { ru: 'Первая медицинская помощь · Часы приёма уточняются на стенде медпункта', zh: '基础医疗与咨询 · 接诊时间以门口公告为准', en: 'First aid & medical consultation · Confirm hours at post' },
+      step2: { ru: 'На 1-м этаже Корпуса № 1 пройдите по коридору к кабинету 104/1 (Медпункт).', zh: '在1号楼1层沿走廊找到 104/1 室（校医务室）。', en: 'On the 1st floor of Building 1, follow the corridor to Room 104/1.' }
+    };
+  }
+  if (STATE.campusTarget === 'class') {
+    const c = g.sampleClass;
+    const bn = BUILDINGS[c.b].name;
+    return {
+      b: c.b, room: c.room, isOmd: false,
+      title: { ru: `Пример расписания (${T(g.label)}): ${c.subj.ru}`, zh: `课表示例 (${T(g.label)})：${c.subj.zh}`, en: `Schedule Sample (${T(g.label)}): ${c.subj.en}` },
+      decoder: { ru: `${bn.ru}, этаж ${c.room[0]}, ауд. ${c.room.split('/')[0]} · ${c.time} (пример)`, zh: `${bn.zh}，${c.room[0]}层 ${c.room.split('/')[0]}室 · ${c.time}（示例）`, en: `${bn.en}, Floor ${c.room[0]}, Room ${c.room.split('/')[0]} · ${c.time} (sample)` },
+      note: { ru: 'Демонстрационная пара · Точное расписание синхронизируется с экраном 1-го корпуса и ЛК', zh: '演示课表 · 实际教室与1号楼大厅触摸屏及ЛК同步', en: 'Demo class · Live timetable syncs with Bldg 1 kiosk & LK portal' },
+      step2: { ru: `Зайдите в ${bn.ru} и поднимитесь на ${c.room[0]}-й этаж в аудиторию ${c.room}.`, zh: `进入${bn.zh}，上至${c.room[0]}层 ${c.room} 教室。`, en: `Enter ${bn.en} and go up to Floor ${c.room[0]}, Classroom ${c.room}.` }
+    };
+  }
+  // deanery
+  const bn = BUILDINGS[g.deanB].name;
+  return {
+    b: g.deanB, room: g.deanRoom, isOmd: false,
+    title: { ru: `Деканат: ${g.label.ru}`, zh: `教务办：${g.label.zh}`, en: `Deanery: ${g.label.en}` },
+    decoder: { ru: `${bn.ru}, этаж ${g.deanRoom[0]}, каб. ${g.deanRoom.split('/')[0]}`, zh: `${bn.zh}，${g.deanRoom[0]}层 ${g.deanRoom.split('/')[0]}室`, en: `${bn.en}, Floor ${g.deanRoom[0]}, Room ${g.deanRoom.split('/')[0]}` },
+    note: { ru: `${g.facName.ru} · Часы работы уточняются на стенде деканата`, zh: `${g.facName.zh} · 办公时间以教务办门口公告为准`, en: `${g.facName.en} · Confirm hours at deanery door` },
+    step2: { ru: `Войдите в ${bn.ru}, поднимитесь на ${g.deanRoom[0]}-й этаж → каб. ${g.deanRoom} (справки, зачётки, обходные).`, zh: `进入${bn.zh}，上至${g.deanRoom[0]}层 → ${g.deanRoom}室（领取证明与办理学务）。`, en: `Enter ${bn.en}, go to Floor ${g.deanRoom[0]} → Room ${g.deanRoom} (certificates & academic matters).` }
+  };
+}
+
+// v5: граф пешеходных дорожек кампуса + кратчайший путь (как в навигаторе)
+const NAV_NODES = {
+  b1: [362, 140], b3: [248, 218], b5: [392, 204], b2: [474, 256], b4: [458, 348], dorm3: [528, 154], dorm2: [272, 356],
+  h_north: [330, 174], h_east: [448, 236], h_south: [440, 326], h_d3: [478, 176], h_d2: [340, 370]
+};
+const NAV_EDGES = [
+  ['b1', 'h_north', 65], ['b3', 'h_north', 95], ['b5', 'h_north', 70],
+  ['b5', 'h_east', 65], ['b2', 'h_east', 40], ['h_east', 'h_south', 95],
+  ['b4', 'h_south', 35], ['dorm3', 'h_d3', 60], ['h_d3', 'h_east', 75],
+  ['h_d3', 'b1', 120], ['dorm2', 'h_d2', 75], ['h_d2', 'h_south', 110]
+];
+let NAV_ANIM = null;
+
+function computeRoute(a, b) {
+  if (a === b) return { nodes: [a], meters: 0, mins: 0 };
+  const adj = {}; Object.keys(NAV_NODES).forEach(k => adj[k] = []);
+  NAV_EDGES.forEach(([u, v, w]) => { adj[u].push([v, w]); adj[v].push([u, w]); });
+  const dist = {}, prev = {}, vis = new Set();
+  Object.keys(NAV_NODES).forEach(k => dist[k] = Infinity);
+  dist[a] = 0;
+  while (true) {
+    let u = null;
+    for (const k of Object.keys(NAV_NODES)) if (!vis.has(k) && (u === null || dist[k] < dist[u])) u = k;
+    if (u === null || dist[u] === Infinity || u === b) break;
+    vis.add(u);
+    for (const [v, w] of adj[u]) if (dist[u] + w < dist[v]) { dist[v] = dist[u] + w; prev[v] = u; }
+  }
+  const nodes = [];
+  for (let c = b; c; c = prev[c]) nodes.push(c);
+  nodes.reverse();
+  return { nodes, meters: dist[b], mins: Math.max(1, Math.round(dist[b] / 65)) };
+}
+
+function renderCampusSvg(startKey, endKey, roomCode) {
+  document.getElementById('svgAveMain').textContent = T({ ru: 'просп. ЛЕНИНА', zh: '列宁大街', en: 'LENINA AVE' });
+  document.getElementById('svgAveSide').textContent = T({ ru: 'пр. Первостроителей', zh: '建设者大道', en: 'Pervostroiteley Ave' });
+  document.getElementById('svgStreetKot').textContent = T({ ru: 'ул. Котовского', zh: '科托夫斯基街', en: 'Kotovskogo St.' });
+  document.getElementById('svgStreetKom').textContent = T({ ru: 'ул. Комсомольская', zh: '共青团街', en: 'Komsomolskaya St.' });
+  document.getElementById('svgBusStop').textContent = T({ ru: 'Ост. «Технический университет»', zh: '车站：技术大学', en: 'Stop: Technical University' });
+  document.getElementById('svgStadiumLbl').textContent = T({ ru: 'Стадион КнАГУ', zh: '大学体育场', en: 'KNASTU Stadium' });
+
+  Object.entries(BUILDINGS).forEach(([k, b]) => {
+    const shp = document.getElementById('shape-' + k);
+    const tag = document.getElementById('tag-' + k);
+    if (!shp) return;
+    document.getElementById('lbl-' + k + '-t').textContent = T(b.short);
+    document.getElementById('lbl-' + k + '-s').textContent = T(b.sub);
+    const isS = k === startKey, isE = k === endKey;
+    if (isS && isE) {
+      shp.setAttribute('fill', '#dcfce7'); shp.setAttribute('stroke', '#16a34a'); shp.setAttribute('stroke-width', '3');
+      tag.textContent = T({ ru: 'ВЫ НА МЕСТЕ', zh: '已到达', en: 'YOU ARE HERE' }); tag.setAttribute('fill', '#15803d');
+    } else if (isS) {
+      shp.setAttribute('fill', '#fef3c7'); shp.setAttribute('stroke', '#d97706'); shp.setAttribute('stroke-width', '3');
+      tag.textContent = T({ ru: 'ВЫ ЗДЕСЬ', zh: '当前位置', en: 'YOU ARE HERE' }); tag.setAttribute('fill', '#b45309');
+    } else if (isE) {
+      shp.setAttribute('fill', '#dbeafe'); shp.setAttribute('stroke', '#1d4ed8'); shp.setAttribute('stroke-width', '3');
+      tag.textContent = T({ ru: `ЦЕЛЬ · ${roomCode}`, zh: `目标 · ${roomCode}`, en: `TARGET · ${roomCode}` }); tag.setAttribute('fill', '#1d4ed8');
+    } else {
+      shp.setAttribute('fill', '#ffffff'); shp.setAttribute('stroke', '#64748b'); shp.setAttribute('stroke-width', '1.8');
+      tag.textContent = k === 'b1' ? T({ ru: 'Инфокиоск в холле', zh: '大厅导览屏', en: 'Lobby kiosk' }) : '';
+      tag.setAttribute('fill', '#64748b');
+    }
+  });
+
+  const r = computeRoute(startKey, endKey);
+  const pts = r.nodes.map(n => NAV_NODES[n]);
+  const d = pts.length > 1 ? 'M ' + pts.map(p => `${p[0]} ${p[1]}`).join(' L ') : '';
+  ['routeHalo', 'routeBase', 'routeFlow'].forEach(id => document.getElementById(id).setAttribute('d', d));
+  const p0 = pts[0];
+  ['startPulse', 'startDot'].forEach(id => { const el = document.getElementById(id); el.setAttribute('cx', p0[0]); el.setAttribute('cy', p0[1]); });
+
+  const same = startKey === endKey;
+  document.getElementById('navHudArrow').textContent = same ? '✓' : '↗';
+  document.getElementById('navHudMain').textContent = same
+    ? T({ ru: 'Вы уже в нужном здании', zh: '您已在目标楼内', en: 'You are already in the right building' })
+    : `${T(BUILDINGS[startKey].short)} → ${T(BUILDINGS[endKey].short)} · ${roomCode}`;
+  document.getElementById('navHudSub').textContent = T(BUILDINGS[endKey].name) + (BUILDINGS[endKey].addr ? ' · ' + T(BUILDINGS[endKey].addr) : '');
+  document.getElementById('navHudMin').textContent = same ? T({ ru: '1–2 мин', zh: '1–2 分钟', en: '1–2 min' }) : T({ ru: `${r.mins} мин`, zh: `${r.mins} 分钟`, en: `${r.mins} min` });
+  document.getElementById('navHudDist').textContent = same
+    ? T({ ru: 'по лестнице внутри', zh: '楼内步行', en: 'inside the building' })
+    : T({ ru: `~${r.meters} м пешком`, zh: `步行约 ${r.meters} 米`, en: `~${r.meters} m walk` });
+
+  // Движущаяся точка «пешеход» по маршруту (повторяется, как в навигаторе)
+  if (NAV_ANIM) { cancelAnimationFrame(NAV_ANIM); NAV_ANIM = null; }
+  const walker = document.getElementById('walkerDot');
+  const flow = document.getElementById('routeFlow');
+  if (!d) { walker.setAttribute('cx', -30); walker.setAttribute('cy', -30); return r; }
+  const len = flow.getTotalLength();
+  const dur = Math.max(1800, len * 9), pause = 900;
+  let t0 = null;
+  function tick(now) {
+    if (t0 === null) t0 = now;
+    const el = (now - t0) % (dur + pause);
+    const pt = flow.getPointAtLength(len * Math.min(1, el / dur));
+    walker.setAttribute('cx', pt.x); walker.setAttribute('cy', pt.y);
+    NAV_ANIM = requestAnimationFrame(tick);
+  }
+  NAV_ANIM = requestAnimationFrame(tick);
+  return r;
+}
+
+function renderTab1() {
+  document.getElementById('modeCampusBtn').textContent = T({ ru: 'Кампус КнАГУ (2D-карта)', zh: 'КнАГУ 校园平面图', en: 'KNASTU Campus (2D)' });
+  document.getElementById('modeCityBtn').textContent = T({ ru: 'Город: пошагово по потребностям', zh: '市内办事：按需求分步攻略', en: 'City: Step-by-Step by Need' });
+  document.getElementById('modeCampusBtn').classList.toggle('active', STATE.mapMode === 'campus');
+  document.getElementById('modeCityBtn').classList.toggle('active', STATE.mapMode === 'city');
+  document.getElementById('wifiHelpBtn').textContent = T({ ru: 'Как подключить Wi-Fi КнАГУ', zh: '如何连接校园 Wi-Fi', en: 'Connect to KNASTU Wi-Fi' });
+
+  document.getElementById('campusView').style.display = STATE.mapMode === 'campus' ? 'grid' : 'none';
+  document.getElementById('cityView').style.display = STATE.mapMode === 'city' ? 'block' : 'none';
+
+  if (STATE.mapMode === 'campus') {
+    document.getElementById('t1RouteTitle').textContent = T({ ru: 'Маршрут по корпусам КнАГУ', zh: 'КнАГУ 校内路线导航', en: 'KNASTU Campus Wayfinder' });
+    document.getElementById('t1RouteSub').textContent = T({ ru: 'Без логина и пароля · работает с QR на входе и с экрана 1-го корпуса', zh: '免登录使用 · 扫码或通过1号楼大厅导览屏直接打开', en: 'No login needed · works via hall QR stand & Bldg 1 kiosk' });
+    document.getElementById('t1ZeroPii').textContent = T({ ru: '0 ПДн', zh: '无个人数据', en: 'Zero PII' });
+
+    document.getElementById('lblStartBldg').textContent = T({ ru: 'Я сейчас нахожусь в:', zh: '我当前所在位置：', en: 'I am currently in:' });
+    document.getElementById('lblGroup').textContent = T({ ru: 'Моя учебная группа:', zh: '我的班级：', en: 'My student group:' });
+
+    document.getElementById('startBldgSel').innerHTML = Object.entries(BUILDINGS).map(([k, v]) =>
+      `<option value="${k}" ${k === STATE.startB ? 'selected' : ''}>${T(v.name)}</option>`
+    ).join('');
+    document.getElementById('groupSel').innerHTML = Object.entries(GROUPS).map(([k, v]) =>
+      `<option value="${k}" ${k === STATE.group ? 'selected' : ''}>${T(v.label)}</option>`
+    ).join('');
+
+    const g = GROUPS[STATE.group];
+    document.getElementById('roomSearch').innerHTML = `
+      <label for="roomInput">${T({ ru: 'Номер кабинета из объявления (например, 213/3):', zh: '输入通知里的房间号（例如 213/3）：', en: 'Room number from a notice (e.g. 213/3):' })}</label>
+      <input id="roomInput" type="text" inputmode="numeric" autocomplete="off" placeholder="213/3" value="${(STATE.roomInput || '').replace(/[<>"&]/g, '')}">
+      <button class="btn btn-primary" id="roomGoBtn">${T({ ru: 'Найти', zh: '查找', en: 'Find' })}</button>`;
+    const goRoom = () => {
+      const v = document.getElementById('roomInput').value.trim();
+      const m = v.match(/^(\d{1,4})\s*[\/\\.-]\s*([1-5])$/);
+      STATE.roomInput = v;
+      if (!m) { showToast(T({ ru: 'Формат: номер/корпус, например 213/3 (корпуса 1–5)', zh: '格式：房间号/楼号，例如 213/3（1–5号楼）', en: 'Format: room/building, e.g. 213/3 (buildings 1–5)' })); return; }
+      STATE.roomQ = { num: m[1], bn: m[2] };
+      STATE.campusTarget = 'room';
+      renderTab1();
+    };
+    document.getElementById('roomGoBtn').addEventListener('click', goRoom);
+    document.getElementById('roomInput').addEventListener('keydown', e => { if (e.key === 'Enter') goRoom(); });
+    const chipDefs = [
+      { id: 'omd', lbl: { ru: 'ОМД (404/1)', zh: '国际处 (404/1)', en: 'OMD (404/1)' } },
+      { id: 'deanery', lbl: { ru: `Мой деканат (${g.deanRoom})`, zh: `本院教务办 (${g.deanRoom})`, en: `My Deanery (${g.deanRoom})` } },
+      { id: 'medpoint', lbl: { ru: 'Медпункт (104/1)', zh: '校医务室 (104/1)', en: 'Medical Post (104/1)' } },
+      { id: 'goto_city', lbl: { ru: 'Общежитие / Клиники →', zh: '宿舍 / 医院导航 →', en: 'Dorm / Clinics →' } }
+    ];
+    document.getElementById('campusChips').innerHTML = chipDefs.map(c =>
+      `<button class="chip ${STATE.campusTarget === c.id ? 'active' : ''}" data-ct="${c.id}">${T(c.lbl)}</button>`
+    ).join('');
+    document.querySelectorAll('#campusChips .chip').forEach(btn => btn.addEventListener('click', () => {
+      if (btn.dataset.ct === 'goto_city') { STATE.mapMode = 'city'; renderTab1(); return; }
+      STATE.campusTarget = btn.dataset.ct;
+      renderTab1();
+    }));
+
+    const info = resolveCampusTarget();
+    const reno = document.getElementById('omdRenoNotice');
+    reno.style.display = info.isOmd ? 'block' : 'none';
+    reno.textContent = T({
+      ru: 'ОМД временно в каб. 404/1 (4-й этаж) — на 3-м этаже Корпуса № 1 ремонт.',
+      zh: '国际处 (ОМД) 临时在 404/1 室（4层）办公——1号楼3层正在装修。',
+      en: 'OMD is temporarily in Room 404/1 (4th floor) — 3rd floor of Building 1 is under repair.'
+    });
+
+    const same = STATE.startB === info.b;
+    const sShort = T(BUILDINGS[STATE.startB].short);
+    const eShort = T(BUILDINGS[info.b].short);
+    const rsBox = document.getElementById('routeStatusBox');
+    rsBox.className = 'route-status ' + (same ? 'same' : 'other');
+    document.getElementById('routeStatusTitle').textContent = same
+      ? T({ ru: `Нужный кабинет в этом же здании (${sShort})`, zh: `目标办公室就在本栋楼内 (${sShort})`, en: `Target room is in this building (${sShort})` })
+      : T({ ru: `Нужен переход в другой корпус: ${sShort} → ${eShort}`, zh: `需要前往另一栋教学楼：${sShort} → ${eShort}`, en: `Walk to another building: ${sShort} → ${eShort}` });
+    document.getElementById('routeStatusSub').textContent = T(info.title);
+    document.getElementById('routeTimePill').textContent = same
+      ? T({ ru: '1–2 мин внутри', zh: '楼内1–2分钟', en: '1–2 min inside' })
+      : (() => { const rr = computeRoute(STATE.startB, info.b); return T({ ru: `~${rr.mins} мин пешком`, zh: `步行约${rr.mins}分钟`, en: `~${rr.mins} min walk` }); })();
+
+    document.getElementById('decoderHead').textContent = T({ ru: 'Расшифровка кода (цифра после «/» = корпус)', zh: '房间号说明（斜杠后数字为教学楼号）', en: 'Room Code Decoder (digit after "/" = building)' });
+    document.getElementById('decoderMain').textContent = T(info.decoder);
+    document.getElementById('decoderNote').textContent = T(info.note);
+    document.getElementById('roomBigBadge').textContent = info.room;
+
+    const step1 = same
+      ? T({ ru: `1. Вы уже в нужном корпусе (${T(BUILDINGS[STATE.startB].name)}) — на улицу выходить не нужно.`, zh: `1. 您已在目标楼栋（${T(BUILDINGS[STATE.startB].name)}），无需出门。`, en: `1. You are already inside ${T(BUILDINGS[STATE.startB].name)} — no need to go outside.` })
+      : T({ ru: `1. Выйдите из «${T(BUILDINGS[STATE.startB].name)}» и пройдите по двору кампуса к «${T(BUILDINGS[info.b].name)}» (синяя линия на карте).`, zh: `1. 走出「${T(BUILDINGS[STATE.startB].name)}」，按地图蓝色路线步行前往「${T(BUILDINGS[info.b].name)}」。`, en: `1. Exit ${T(BUILDINGS[STATE.startB].name)} and follow the blue route on the map to ${T(BUILDINGS[info.b].name)}.` });
+    const step2 = `2. ${T(info.step2)}`;
+    const step3 = T({ ru: '3. Если нет мобильного интернета — нажмите «На 1 экран для фото», чтобы сохранить маршрут офлайн.', zh: '3. 若无移动网络，请点击下方「离线拍照卡」截图保存路线。', en: '3. No mobile data? Tap "Offline Photo Card" below to save a screenshot.' });
+    document.getElementById('routeStepsList').innerHTML = [step1, step2, step3].map(s => `<li>${s}</li>`).join('');
+
+    document.getElementById('offlineCardBtn').textContent = T({ ru: 'На 1 экран для фото (офлайн)', zh: '离线拍照路线卡', en: 'Offline Photo Card' });
+    const targetQ = BUILDINGS[info.b].mapQ;
+    document.getElementById('campusMapLinks').innerHTML = `
+      <a class="btn btn-2gis btn-sm" href="${GIS_URL(targetQ)}" target="_blank" rel="noopener">${T({ ru: 'Открыть в 2ГИС', zh: '在 2ГИС 打开', en: 'Open in 2GIS' })}</a>
+      <a class="btn btn-ymap btn-sm" href="${YMAP_URL(targetQ)}" target="_blank" rel="noopener">${T({ ru: 'Яндекс Карты', zh: 'Yandex 地图', en: 'Yandex Maps' })}</a>
+    `;
+
+    document.getElementById('mapCardTitle').textContent = T({ ru: '2D-карта кампуса КнАГУ (вид сверху)', zh: 'КнАГУ 校园平面图（俯视图）', en: 'KNASTU 2D Top-Down Campus Map' });
+    document.getElementById('mapCardSub').textContent = T({ ru: 'Нажмите на любое здание или общежитие — это станет точкой старта', zh: '点击任意教学楼即可切换当前起点', en: 'Click any building to switch your start location' });
+    document.getElementById('mapPairPill').textContent = `${sShort} → ${eShort}`;
+    document.getElementById('mapLegendHint').textContent = T({ ru: 'Жёлтый — вы здесь · Синий — цель · Зелёная точка показывает путь', zh: '黄色为起点 · 蓝色为目标 · 绿点演示步行路线', en: 'Amber = you are here · Blue = destination · Green dot walks the route' });
+    document.getElementById('mapDisclaimer').textContent = T({ ru: 'План по реальному кварталу КнАГУ (пр. Ленина, 27) · Точный GPS — в 2ГИС / Яндекс', zh: '按 КнАГУ 实际街区绘制（列宁大街27号）· 精确导航见 2ГИС / Yandex', en: 'Traced from real KNASTU campus block · Live GPS via 2GIS / Yandex' });
+
+    renderCampusSvg(STATE.startB, info.b, info.room);
+  } else {
+    // Render Step-by-Step City Guides by Student Need
+    document.getElementById('needsLeftTitle').textContent = T({ ru: 'Что вам нужно сделать?', zh: '您当前需要办理什么？', en: 'What do you need to do?' });
+    document.getElementById('needsLeftSub').textContent = T({ ru: 'Выберите цель — справа откроется точный порядок адресов', zh: '选择需求，右侧将按先后顺序列出全部地点', en: 'Pick a goal to see ordered addresses on the right' });
+
+    document.getElementById('needsMenu').innerHTML = Object.entries(CITY_NEEDS).map(([k, n]) => `
+      <button class="need-btn ${STATE.activeNeed === k ? 'active' : ''}" data-need="${k}">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+          <strong style="font-size:14px; color:var(--navy);">${T(n.title)}</strong>
+        </div>
+        <div style="font-size:12.5px; color:var(--muted);">${T(n.sub)}</div>
+      </button>
+    `).join('');
+    document.querySelectorAll('.need-btn').forEach(b => b.addEventListener('click', () => {
+      STATE.activeNeed = b.dataset.need;
+      renderTab1();
+    }));
+
+    const cur = CITY_NEEDS[STATE.activeNeed] || CITY_NEEDS.sim;
+    document.getElementById('needsRightTitle').textContent = T(cur.title);
+    document.getElementById('needsRightSub').textContent = T(cur.sub);
+    document.getElementById('needsStepCount').textContent = T(cur.badge);
+
+    document.getElementById('needsStepsWrap').innerHTML = cur.steps.map((st, idx) => `
+      <div class="need-step">
+        <span class="need-step-num">${idx + 1} / ${cur.steps.length}</span>
+        <div style="font-size:15px; font-weight:700; color:var(--navy); margin-bottom:4px;">${T(st.name)}</div>
+        <div style="font-size:13.5px; font-weight:700; color:var(--blue); margin-bottom:4px;">${T(st.place)}</div>
+        <div style="font-size:13px; color:var(--text); margin-bottom:4px;">${T(st.docs)}</div>
+        <div style="font-size:12.5px; color:var(--muted); margin-bottom:9px;">${T(st.hours)}</div>
+        <div style="display:flex; gap:7px; flex-wrap:wrap;">
+          <a class="btn btn-2gis btn-sm" href="${GIS_URL(st.mapQ)}" target="_blank" rel="noopener">${T({ ru: 'Открыть в 2ГИС', zh: '在 2ГИС 导航', en: 'Open in 2GIS' })}</a>
+          <a class="btn btn-ymap btn-sm" href="${YMAP_URL(st.mapQ)}" target="_blank" rel="noopener">${T({ ru: 'Яндекс Карты', zh: 'Yandex 地图', en: 'Yandex Maps' })}</a>
+          ${st.phraseKey ? `<button class="btn btn-navy btn-sm open-phrase-btn" data-ck="${st.phraseKey}">${T({ ru: 'Фраза для окна крупно', zh: '窗口俄语卡片', en: 'Counter Phrase Card' })}</button>` : ''}
+        </div>
+      </div>
+      ${idx < cur.steps.length - 1 ? '<div class="need-arrow">↓</div>' : ''}
+    `).join('');
+
+    document.querySelectorAll('#needsStepsWrap .open-phrase-btn').forEach(b => b.addEventListener('click', () => {
+      const c = ACTION_CARDS[b.dataset.ck];
+      if (!c) return;
+      openModal(
+        T({ ru: 'Покажите этот экран в окне / регистратуре', zh: '请向工作人员出示此全屏俄语卡片', en: 'Show this Russian phrase at the counter' }),
+        `<div style="font-size:19px; font-weight:800; color:#0f294a; background:#eff6ff; border:2px solid #1d56b0; padding:18px; border-radius:10px; line-height:1.45; text-align:center;">«${c.phraseRu}»</div>
+         <div style="margin-top:10px; font-size:13.5px; color:#52637a; text-align:center;">${T(c.phraseHint)}</div>`
+      );
+    }));
+  }
+}
+
+// ==================== 5. TAB 2: ЛК — ОБЪЯВЛЕНИЯ И ЧАТ ПРЕДМЕТА ====================
+const ICO_PDF = '<svg width="34" height="40" viewBox="0 0 34 40"><path d="M3 1h20l10 10v27a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="#1e88e5"/><path d="M23 1v9a1 1 0 0 0 1 1h9" fill="#90caf9"/><text x="17" y="31" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" font-family="Segoe UI, Arial">PDF</text></svg>';
+const STUDENT_LANG_NAME = { zh: '中文', en: 'English', ru: 'Русский' };
+function studentLang(s) { return s.country.ru === 'КНР' ? 'zh' : 'ru'; }  // КНР — китайский, остальные (Таджикистан, Узбекистан, Кыргызстан) — русский, без перевода
+function todayStr() { return new Date().toLocaleDateString('ru-RU'); }
+
+function renderRichCardHtml(cardKey, lang) {
+  const c = ACTION_CARDS[cardKey];
+  if (!c) return '';
+  const L = o => (o && typeof o === 'object') ? (o[lang || STATE.lang] || o.ru) : (o || '');
+  const rowsHtml = c.rows.map(r => `<div><strong>${L(r.k)}</strong> ${L(r.v)}</div>`).join('');
+  const mapBtns = (c.maps || []).map(m => `
+    <a class="btn btn-2gis btn-sm" href="${GIS_URL(m.q)}" target="_blank" rel="noopener">2ГИС: ${L(m.lbl)}</a>
+    <a class="btn btn-ymap btn-sm" href="${YMAP_URL(m.q)}" target="_blank" rel="noopener">${T({ ru: 'Яндекс', zh: 'Yandex', en: 'Yandex' })}: ${L(m.lbl)}</a>
+  `).join('');
+  const pdfBtn = c.pdfDemo
+    ? `<button class="btn btn-primary btn-sm open-pdf-btn">${T({ ru: 'Скачать задание PDF (демо)', zh: '下载作业 PDF（演示）', en: 'Download Assignment PDF (Demo)' })}</button>`
+    : '';
+  const phraseBtn = c.phraseRu
+    ? `<button class="btn btn-navy btn-sm open-phrase-btn" data-ck="${cardKey}">${T({ ru: 'Фраза для окна крупно', zh: '窗口俄语卡片', en: 'Counter phrase card' })}</button>`
+    : '';
+  return `
+    <div class="rich-card">
+      <div class="rich-card-title">${L(c.title)}</div>
+      <div class="rich-grid">${rowsHtml}</div>
+      <div class="rich-actions">${pdfBtn}${phraseBtn}${mapBtns}</div>
+    </div>`;
+}
+
+function annHtml(a, sl) {
+  const tr = sl !== 'ru' && !!STATE.annTrans[a.id], pl = !!STATE.annPlain[a.id];
+  return `
+    <div class="ann">
+      <div class="ann-meta"><span>${T(a.from)}</span><span>${a.date}</span></div>
+      <div class="ann-title">${a.title.ru}</div>
+      <div class="ann-body">${a.body.ru}</div>
+      ${tr ? `<div class="ann-trans"><div class="ann-trans-lbl">${T({ ru: 'Перевод', zh: '译文', en: 'Translation' })} · ${STUDENT_LANG_NAME[sl]}</div><strong>${a.title[sl]}</strong><br>${a.body[sl]}</div>` : ''}
+      ${pl ? `<div class="ann-plain"><strong>${T({ ru: 'Что сделать:', zh: '要做什么：', en: 'What to do:' })}</strong><ol>${a.plain[tr ? sl : (STATE.lang === 'zh' ? 'zh' : STATE.lang)].map(x => `<li>${x}</li>`).join('')}</ol></div>` : ''}
+      <div class="ann-btns">
+        ${sl === 'ru' ? '' : `<button class="btn btn-soft btn-sm ann-tr-btn" data-aid="${a.id}">${tr ? T({ ru: 'Показать оригинал', zh: '只看原文', en: 'Original only' }) : T({ ru: `Перевести: ${STUDENT_LANG_NAME[sl]}`, zh: `翻译成${STUDENT_LANG_NAME[sl]}`, en: `Translate: ${STUDENT_LANG_NAME[sl]}` })}</button>`}
+        <button class="btn btn-outline btn-sm ann-pl-btn" data-aid="${a.id}">${pl ? T({ ru: 'Скрыть', zh: '收起', en: 'Hide' }) : T({ ru: 'Объяснить простыми словами', zh: '用简单的话解释', en: 'Explain simply' })}</button>
+      </div>
+    </div>`;
+}
+
+function personalHtml(p, sl) {
+  const tr = sl !== 'ru' && !!STATE.annTrans[p.id];
+  const fromLbl = p.from === 'dean'
+    ? T({ ru: 'Деканат СГФ (215/4)', zh: '社会人文学院教务办 (215/4)', en: 'SGF Deanery (215/4)' })
+    : T({ ru: 'ОМД (404/1)', zh: '国际处 (404/1)', en: 'OMD (404/1)' });
+  return `
+    <div class="ann personal ${p.fresh ? 'fresh' : ''}">
+      <div class="ann-meta"><span><strong>${fromLbl}</strong> · ${T({ ru: 'лично вам', zh: '仅发给您', en: 'to you personally' })}</span><span>${p.date}</span></div>
+      ${renderRichCardHtml(p.cardKey, tr ? sl : 'ru')}
+      ${sl === 'ru' ? '' : `<div class="ann-btns">
+        <button class="btn btn-soft btn-sm ann-tr-btn" data-aid="${p.id}">${tr ? T({ ru: 'Показать на русском', zh: '显示俄语原文', en: 'Show Russian original' }) : T({ ru: `Перевести: ${STUDENT_LANG_NAME[sl]}`, zh: `翻译成${STUDENT_LANG_NAME[sl]}`, en: `Translate: ${STUDENT_LANG_NAME[sl]}` })}</button>
+      </div>`}
+    </div>`;
+}
+
+function renderTab2() {
+  const st = getStudent();
+  const sl = studentLang(st);
+  document.getElementById('t2AnnTitle').textContent = T({ ru: 'Объявления', zh: '通知', en: 'Notices' });
+  document.getElementById('t2AnnSub').textContent = T({ ru: 'Как в ЛК student.knastu.ru — плюс перевод на язык студента', zh: '与 student.knastu.ru 个人中心相同——另加翻译成学生的语言', en: 'Same as the student.knastu.ru LK — plus translation into the student\'s language' });
+  document.getElementById('t2ActiveStudentPill').textContent = `${st.id} · ${T(st.country)} · ${STUDENT_LANG_NAME[sl]}`;
+
+  const mine = STATE.personal.filter(p => p.sid === st.id).sort((a, b) => b.ts - a.ts);
+  const secs = [
+    { k: 'personal', lbl: { ru: 'Для вас', zh: '发给您', en: 'For you' }, items: mine, personal: true },
+    { k: 'group', lbl: { ru: 'Для вашей группы', zh: '发给您的班级', en: 'For your group' }, items: LK_ANNS.group },
+    { k: 'dept', lbl: { ru: 'Для вашей кафедры', zh: '发给您的教研室', en: 'For your department' }, items: LK_ANNS.dept },
+    { k: 'faculty', lbl: { ru: 'Для вашего факультета', zh: '发给您的学院', en: 'For your faculty' }, items: LK_ANNS.faculty },
+    { k: 'all', lbl: { ru: 'Для всех студентов', zh: '发给全体学生', en: 'For all students' }, items: LK_ANNS.all }
+  ];
+  document.getElementById('annAccordion').innerHTML = secs.map(s => {
+    const open = !!STATE.accOpen[s.k];
+    const hasNew = s.personal && s.items.some(p => p.fresh);
+    return `
+      <div class="acc-sec">
+        <button class="acc-head ${open ? 'open' : ''}" data-acc="${s.k}">
+          <span>${T(s.lbl)}${s.items.length ? `<span class="cnt ${hasNew ? 'new' : ''}">${s.items.length}</span>` : ''}</span><span class="chev">⌄</span>
+        </button>
+        ${open ? `<div class="acc-body">${s.items.length
+          ? s.items.map(a => s.personal ? personalHtml(a, sl) : annHtml(a, sl)).join('')
+          : `<div class="acc-empty">${T({ ru: 'Объявлений нет', zh: '暂无通知', en: 'No notices' })}</div>`}</div>` : ''}
+      </div>`;
+  }).join('');
+  document.querySelectorAll('.acc-head').forEach(b => b.addEventListener('click', () => {
+    STATE.accOpen[b.dataset.acc] = !STATE.accOpen[b.dataset.acc];
+    if (b.dataset.acc === 'personal') STATE.personal.forEach(p => { p.fresh = false; });
+    renderTab2();
+  }));
+  document.querySelectorAll('.ann-tr-btn').forEach(b => b.addEventListener('click', () => { STATE.annTrans[b.dataset.aid] = !STATE.annTrans[b.dataset.aid]; renderTab2(); }));
+  document.querySelectorAll('.ann-pl-btn').forEach(b => b.addEventListener('click', () => { STATE.annPlain[b.dataset.aid] = !STATE.annPlain[b.dataset.aid]; renderTab2(); }));
+
+  // ---------- окно работы по предмету + чат
+  document.getElementById('t2WorkTitle').textContent = T({ ru: 'Работа по предмету и чат', zh: '课程作业与聊天', en: 'Course work & chat' });
+  document.getElementById('t2WorkSub').textContent = T({ ru: 'Как в ЛК: загрузка работы и обсуждение с преподавателем', zh: '与个人中心相同：上传作业并与老师讨论', en: 'Same as the LK: upload your work and discuss it with the teacher' });
+  document.getElementById('t2TransPill').textContent = sl === 'ru' ? T({ ru: 'Русский · перевод не нужен', zh: '俄语 · 无需翻译', en: 'Russian · no translation needed' }) : `RU ⇄ ${STUDENT_LANG_NAME[sl]}`;
+  const stMap = {
+    rework: T({ ru: 'Нужен отклик / доработка', zh: '需要回复 / 修改', en: 'Response / revision needed' }),
+    review: T({ ru: 'На проверке', zh: '审核中', en: 'Under review' }),
+    done: T({ ru: 'Работа зачтена', zh: '作业已通过', en: 'Work accepted' })
+  };
+  document.getElementById('workMeta').innerHTML = `
+    <div class="wm-row"><span class="wm-k">${T({ ru: 'Тема:', zh: '题目：', en: 'Topic:' })}</span><span class="wm-v">${T({ ru: 'Контрольная работа · Управление гос. проектами и программами', zh: '平时作业 · 国家项目与规划管理', en: 'Course paper · State Project & Program Management' })}</span></div>
+    <div class="wm-row"><span class="wm-k">${T({ ru: 'Преподаватель:', zh: '任课老师：', en: 'Teacher:' })}</span><span class="wm-v">${T({ ru: 'Преподаватель кафедры (демо)', zh: '教研室老师（演示）', en: 'Department teacher (demo)' })}</span></div>
+    <div class="wm-row"><span class="wm-file">${ICO_PDF}<span>${T({ ru: 'Версия', zh: '版本', en: 'Version' })} ${STATE.workStatus === 'rework' ? daysAgo(6) : todayStr()} · 0,3 МБ</span></span>
+      <button class="btn btn-outline btn-sm" id="reuploadBtn" ${STATE.workStatus === 'done' ? 'disabled' : ''}>${T({ ru: 'Перезагрузить', zh: '重新上传', en: 'Re-upload' })}</button></div>
+    <div class="wm-row"><span class="wm-k">${T({ ru: 'Статус:', zh: '状态：', en: 'Status:' })}</span><span class="status-pill ${STATE.workStatus}">${stMap[STATE.workStatus]}</span></div>`;
+
+  const stream = document.getElementById('chatStream');
+  stream.innerHTML = STATE.chat.map(m => {
+    if (m.who === 'sys') return `<div class="bubble-sys">${T(m)} · ${m.time}</div>`;
+    const isT = m.who === 'teacher';
+    const orig = isT ? m.ru : m[sl];
+    const trLang = isT ? sl : 'ru';
+    const trTxt = isT ? m[sl] : m.ru;
+    return `
+      <div class="bubble ${isT ? 'bubble-teacher' : 'bubble-stud'}">
+        <div class="bubble-meta"><span>${isT ? T({ ru: 'Преподаватель', zh: '老师', en: 'Teacher' }) : T({ ru: `Студент ${st.id}`, zh: `学生 ${st.id}`, en: `Student ${st.id}` })}</span><span>${m.time}</span></div>
+        <div>${orig}</div>
+        ${sl === 'ru' ? '' : `<div class="tr"><span class="tr-lbl">${T({ ru: 'Перевод', zh: '译文', en: 'Translation' })} → ${STUDENT_LANG_NAME[trLang]}:</span>${trTxt}</div>`}
+      </div>`;
+  }).join('') + (STATE.workStatus === 'done' ? `<div class="chat-closed">${T({ ru: 'Обсуждение работы больше не доступно', zh: '作业讨论已关闭', en: 'Discussion is closed' })}</div>` : '');
+  stream.scrollTop = stream.scrollHeight;
+
+  const closed = STATE.workStatus === 'done';
+  const btns = (arr, cls) => arr.map(p => `<button class="btn ${cls} btn-sm phrase-btn" data-pid="${p.id}" ${closed || STATE.chatUsed[p.id] ? 'disabled' : ''}>${T(p.btn)}</button>`).join('');
+  document.getElementById('phraseBar').innerHTML = `
+    <div class="phrase-lbl">${T({ ru: 'Студент пишет на своём языке (демо-фразы):', zh: '学生用自己的语言写（演示句子）：', en: 'Student writes in own language (demo phrases):' })}</div>
+    <div class="quick-cards">${btns(CHAT_PHRASES.student, 'btn-soft')}</div>
+    <div class="phrase-lbl">${T({ ru: 'Преподаватель отвечает по-русски:', zh: '老师用俄语回复：', en: 'Teacher replies in Russian:' })}</div>
+    <div class="quick-cards">${btns(CHAT_PHRASES.teacher, 'btn-outline')}</div>`;
+  const now = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} · ${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`; };
+  const upload = () => {
+    STATE.chat.push({ who: 'sys', ru: 'Загружена новая версия файла (PDF)', zh: '已上传新版本文件（PDF）', en: 'New file version uploaded (PDF)', time: now() });
+    STATE.workStatus = 'review';
+  };
+  document.querySelectorAll('.phrase-btn').forEach(b => b.addEventListener('click', () => {
+    const p = [...CHAT_PHRASES.student, ...CHAT_PHRASES.teacher].find(x => x.id === b.dataset.pid);
+    const isStudent = CHAT_PHRASES.student.includes(p);
+    if (p.upload) upload();
+    STATE.chat.push({ who: isStudent ? 'student' : 'teacher', ru: p.ru, zh: p.zh, en: p.en, time: now() });
+    STATE.chatUsed[p.id] = true;
+    if (p.accept) {
+      STATE.workStatus = 'done';
+      STATE.chat.push({ who: 'sys', ru: 'Статус изменён: Работа зачтена', zh: '状态已更改：作业已通过', en: 'Status changed: Work accepted', time: now() });
+      st.debtDone = true; st.t14Alert = false;
+      st.logs.unshift({ scope: 'dean', ru: 'Преподаватель зачёл работу в ЛК — задолженность закрыта автоматически', zh: '老师在个人中心批准了作业——欠交自动关闭', en: 'Teacher accepted the work in the LK — debt closed automatically' });
+      showToast(T({ ru: 'Работа зачтена — в «Мониторинге» долг закрылся автоматически', zh: '作业已通过——监控中的欠交已自动关闭', en: 'Accepted — the debt closed automatically in Monitoring' }));
+      renderAll(); return;
+    }
+    renderTab2();
+  }));
+  const rb = document.getElementById('reuploadBtn');
+  if (rb) rb.addEventListener('click', () => { if (STATE.workStatus !== 'done') { upload(); renderTab2(); } });
+
+  document.getElementById('engineNoteBox').textContent = T({
+    ru: 'Перевод в контуре РФ (152-ФЗ): типовые карточки и объявления заранее выверены носителем языка; свободный текст — российский движок с глоссарием КнАГУ (Yandex Translate API или локальный PROMT). В прототипе переводы подготовлены заранее.',
+    zh: '翻译在俄罗斯境内完成（符合152-ФЗ）：标准办事卡和通知由母语者预先校对；自由文本使用带КнАГУ术语库的俄罗斯翻译引擎（Yandex Translate API 或本地 PROMT）。本原型中的译文为预先准备。',
+    en: 'Translation stays inside Russia (Law 152-FZ): standard cards and notices are pre-checked by native speakers; free text uses a Russian engine with the KNASTU glossary (Yandex Translate API or on-prem PROMT). Prototype translations are prepared in advance.'
+  });
+
+  wireCardInteractiveButtons();
+}
+
+function wireCardInteractiveButtons() {
+  document.querySelectorAll('.open-pdf-btn').forEach(b => b.addEventListener('click', () => {
+    openModal(
+      T({ ru: 'Файл задания (демо PDF)', zh: '作业要求文件（PDF 演示）', en: 'Assignment Sheet (Demo PDF)' }),
+      `<div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:14px;">
+        <div style="font-weight:700; color:var(--navy); margin-bottom:6px;">${T({ ru: 'Контрольная работа · Управление государственными проектами и программами', zh: '平时作业 · 国家项目与规划管理', en: 'Course Paper · State Project & Program Management' })}</div>
+        <div style="font-size:13.5px; color:#334155;">${T({ ru: '1. Объём: 10–12 страниц.<br>2. Подписать титульный лист у преподавателя (Корп. 4, ауд. 213/4, Вт/Чт 14:00–17:00 — пример).<br>3. Загрузить фото титула в ЛК student.knastu.ru.', zh: '1. 篇幅：10–12页。<br>2. 请老师在封面页签字（4号楼213/4教室，周二/周四 14:00–17:00，示例）。<br>3. 把封面照片上传到 student.knastu.ru。', en: '1. Length: 10–12 pages.<br>2. Get the title page signed (Bldg 4, room 213/4, Tue/Thu 14:00–17:00 — sample).<br>3. Upload a photo of the title page to student.knastu.ru.' })}</div>
+      </div>`
+    );
+  }));
+  document.querySelectorAll('.open-phrase-btn').forEach(b => b.addEventListener('click', () => {
+    const c = ACTION_CARDS[b.dataset.ck];
+    if (!c || !c.phraseRu) return;
+    openModal(
+      T({ ru: 'Покажите этот экран сотруднику', zh: '请向工作人员出示此屏幕', en: 'Show this screen to the staff' }),
+      `<div style="background:#edf4ff; border:2px solid #1565c0; border-radius:12px; padding:18px; text-align:center;">
+        <div style="font-size:13px; color:#526277; margin-bottom:8px;">${T(c.phraseHint)}</div>
+        <div style="font-size:20px; font-weight:800; color:#0a2f6b; line-height:1.4;">«${c.phraseRu}»</div>
+      </div>`
+    );
+  }));
+}
+
+function pushPersonalAnn(cardKey, from, sid) {
+  STATE.personal.forEach(p => { p.fresh = false; });
+  STATE.personal.unshift({ id: 'p' + Date.now(), sid, from, cardKey, ts: Date.now(), date: todayStr(), fresh: true });
+  STATE.accOpen.personal = true;
+  showToast(T({ ru: 'Личное объявление отправлено — студент увидит его в ЛК в разделе «Для вас»', zh: '个人通知已发送——学生会在个人中心“发给您”栏看到', en: 'Personal notice sent — the student sees it in the LK under "For you"' }));
+}
+
+// ==================== 6. RENDER TAB 3: ROLE-BASED MONITORING ====================
+function renderTab3() {
+  const isOmd = STATE.monRole === 'omd';
+  document.getElementById('loginOmdBtn').textContent = T({ ru: 'Вы вошли как: Специалист ОМД (404/1)', zh: '当前登录身份：国际处专员 (404/1)', en: 'Signed in as: OMD Specialist (404/1)' });
+  document.getElementById('loginSgfBtn').textContent = T({ ru: 'Вы вошли как: Методист деканата СГФ (215/4)', zh: '当前登录身份：СГФ学院教务员 (215/4)', en: 'Signed in as: SGF Deanery Officer (215/4)' });
+  document.getElementById('loginOmdBtn').classList.toggle('active', isOmd);
+  document.getElementById('loginSgfBtn').classList.toggle('active', !isOmd);
+
+  document.getElementById('privacyBanner').textContent = T({
+    ru: '152-ФЗ (ст. 10): в системе хранится только статус «Пройдено / Не пройдено» и срок; диагнозы, анализы и медсправки в систему не загружаются. Деканат видит только запрос ОМД и срок — без результатов.',
+    zh: '符合 152-ФЗ 第10条（医疗隐私）：系统仅记录“已完成/未完成”状态与截止日期，严禁上传诊断或化验单；学院教务办仅可见风险标识与期限。',
+    en: 'Law 152-FZ (Art. 10): stores only Completed/Pending status & deadline — no diagnoses or medical files uploaded. Deanery sees risk flag & deadline only.'
+  });
+
+  // Scope automatically determined by login role — ZERO faculty dropdown!
+  const scoped = isOmd ? STATE.students : STATE.students.filter(s => s.fac === 'СГФ');
+  if (!scoped.some(s => s.id === STATE.selectedId)) STATE.selectedId = scoped[0].id;
+
+  const redN = scoped.filter(s => getRisk(s, STATE.monRole) === 'red').length;
+  const ambN = scoped.filter(s => getRisk(s, STATE.monRole) === 'amber').length;
+  const grnN = scoped.filter(s => getRisk(s, STATE.monRole) === 'green').length;
+
+  const chips = [
+    { id: 'all', lbl: { ru: `Все (${scoped.length})`, zh: `全部 (${scoped.length})`, en: `All (${scoped.length})` } },
+    { id: 'red', lbl: { ru: `Срочно (${redN})`, zh: `紧急 (${redN})`, en: `Urgent (${redN})` } },
+    { id: 'amber', lbl: { ru: `Контроль (${ambN})`, zh: `关注 (${ambN})`, en: `Watch (${ambN})` } },
+    { id: 'green', lbl: { ru: `Норма (${grnN})`, zh: `正常 (${grnN})`, en: `OK (${grnN})` } }
+  ];
+  document.getElementById('monStatusChips').innerHTML = chips.map(c =>
+    `<button class="chip ${STATE.monFilter === c.id ? 'active' : ''}" data-mf="${c.id}">${T(c.lbl)}</button>`
+  ).join('');
+  document.querySelectorAll('#monStatusChips .chip').forEach(b => b.addEventListener('click', () => {
+    STATE.monFilter = b.dataset.mf; renderTab3();
+  }));
+
+  const scopeHint = isOmd
+    ? T({ ru: `Демо-выборка ОМД: ${scoped.length} студентов (все факультеты)`, zh: `国际处演示样本：${scoped.length}名学生（全校）`, en: `OMD demo scope: ${scoped.length} students (all faculties)` })
+    : T({ ru: `Автозона деканата СГФ: ${scoped.length} студента (без выбора факультета)`, zh: `СГФ教务办自动权限：仅显示本院 ${scoped.length} 名学生`, en: `Auto SGF scope: ${scoped.length} students (no faculty filter needed)` });
+
+  document.getElementById('monKpiGrid').innerHTML = `
+    <div class="kpi-box red ${STATE.monFilter === 'red' ? 'active' : ''}" data-mf="red">
+      <div class="kpi-lbl">${T({ ru: 'Срочно (≤ 7 дн.)', zh: '紧急预警（≤ 7天）', en: 'Urgent (≤ 7d)' })}</div>
+      <div class="kpi-num">${redN}</div>
+      <div class="kpi-hint">${scopeHint}</div>
+    </div>
+    <div class="kpi-box amber ${STATE.monFilter === 'amber' ? 'active' : ''}" data-mf="amber">
+      <div class="kpi-lbl">${T({ ru: 'На контроле (≤ 14 дн., Т-14)', zh: '重点关注（≤ 14天，Т-14）', en: 'On Watch (≤ 14d, T-14)' })}</div>
+      <div class="kpi-num">${ambN}</div>
+      <div class="kpi-hint">${T({ ru: 'Первый сигнал регламента (Т-14) · живой пересчёт', zh: 'Т-14 首次预警节点 · 右侧操作后实时重算', en: 'First T-14 alert threshold · live recalculation' })}</div>
+    </div>
+    <div class="kpi-box green ${STATE.monFilter === 'green' ? 'active' : ''}" data-mf="green">
+      <div class="kpi-lbl">${T({ ru: 'В норме', zh: '状态正常', en: 'All Clear' })}</div>
+      <div class="kpi-num">${grnN}</div>
+      <div class="kpi-hint">${T({ ru: 'Обезличенные коды · 0 ФИО на экране', zh: '脱敏编号展示 · 屏幕不显示真实姓名', en: 'Anonymized IDs · zero names on screen' })}</div>
+    </div>
+  `;
+
+  document.querySelectorAll('#monKpiGrid .kpi-box').forEach(k => k.addEventListener('click', () => {
+    STATE.monFilter = STATE.monFilter === k.dataset.mf ? 'all' : k.dataset.mf; renderTab3();
+  }));
+
+  document.getElementById('monTableTitle').textContent = isOmd
+    ? T({ ru: 'Очередь контроля ОМД (медосмотр, СНИЛС, ДМС, учёт)', zh: '国际处监控列表（体检 / СНИЛС / 医保 / 登记）', en: 'OMD Queue (Medical, SNILS, DMS, Registration)' })
+    : T({ ru: 'Очередь контроля деканата СГФ (только свои группы)', zh: 'СГФ教务办监控列表（仅本院班级）', en: 'SGF Deanery Queue (Own Groups Only)' });
+  document.getElementById('monTableSub').textContent = T({ ru: 'Нажмите на строку студента для действий справа', zh: '点击任意学生行在右侧快速处理', en: 'Click any student row to act on the right' });
+  document.getElementById('monScopePill').textContent = isOmd
+    ? T({ ru: 'Роль: ОМД · 404/1', zh: '角色：国际处 404/1', en: 'Role: OMD · 404/1' })
+    : T({ ru: 'Роль: СГФ · 215/4', zh: '角色：СГФ 215/4', en: 'Role: SGF · 215/4' });
+
+  document.getElementById('monThead').innerHTML = isOmd
+    ? `<tr><th>${T({ ru: 'Студент / Группа', zh: '编号 / 班级', en: 'ID / Group' })}</th><th>${T({ ru: 'Медосмотр (162-ФЗ)', zh: '体检状态', en: 'Medical Status' })}</th><th>${T({ ru: 'Документы ОМД и сигналы', zh: '国际处证件与预警信号', en: 'OMD Documents & Alerts' })}</th><th>${T({ ru: 'Риск', zh: '风险', en: 'Risk' })}</th></tr>`
+    : `<tr><th>${T({ ru: 'Студент / Группа', zh: '编号 / 班级', en: 'ID / Group' })}</th><th>${T({ ru: 'Задолженность / КР', zh: '课程作业状态', en: 'Assignments / Debt' })}</th><th>${T({ ru: 'Правовой флаг (без меддеталей)', zh: '合规标识（无医疗详情）', en: 'Risk Flag (No Medical Info)' })}</th><th>${T({ ru: 'Риск', zh: '风险', en: 'Risk' })}</th></tr>`;
+
+  const visible = scoped.filter(s => STATE.monFilter === 'all' || getRisk(s, STATE.monRole) === STATE.monFilter);
+  document.getElementById('monTbody').innerHTML = visible.map(s => {
+    const r = getRisk(s, STATE.monRole);
+    const rPill = r === 'red'
+      ? `<span class="pill pill-red">${T({ ru: 'Срочно', zh: '紧急', en: 'Urgent' })}</span>`
+      : (r === 'amber' ? `<span class="pill pill-amber">${T({ ru: 'Контроль', zh: '关注', en: 'Watch' })}</span>` : `<span class="pill pill-green">${T({ ru: 'Норма', zh: '正常', en: 'OK' })}</span>`);
+
+    const col2 = isOmd
+      ? (s.medDone
+          ? `<span class="pill pill-green">${T({ ru: 'Пройдено', zh: '已完成', en: 'Completed' })}</span>`
+          : `<span class="pill ${s.medDaysLeft <= 7 ? 'pill-red' : 'pill-amber'}">${T({ ru: `Нет · до ${dueDate(s.medDaysLeft)} (${s.medDaysLeft} дн.)`, zh: `未完成 · ${dueDate(s.medDaysLeft)}前（剩${s.medDaysLeft}天）`, en: `Pending · by ${dueDate(s.medDaysLeft)} (${s.medDaysLeft}d)` })}</span>`)
+      : (s.debtDone
+          ? `<span class="pill pill-green">${T({ ru: 'Закрыто', zh: '已结清', en: 'Cleared' })}</span>`
+          : `<span class="pill ${s.t14Alert ? 'pill-red' : 'pill-amber'}">${s.t14Alert ? T({ ru: 'Риск отчисления · сигнал в ОМД', zh: '退学风险 · 已推送国际处', en: 'Expulsion risk · flagged to OMD' }) : T({ ru: 'Долг по КР · срок 20.12', zh: '待交作业 · 截止12.20', en: 'Paper overdue · due Dec 20' })}</span>`);
+
+    const regDot = s.visaDaysLeft <= 7 ? 'dot-red' : (s.visaDaysLeft <= 14 ? 'dot-amber' : 'dot-green');
+    const regColor = s.visaDaysLeft <= 7 ? 'color:#b91c1c; font-weight:700;' : (s.visaDaysLeft <= 14 ? 'color:#b45309; font-weight:600;' : 'color:var(--muted);');
+    const deanSignal = (s.t14Alert && !s.debtDone)
+      ? `<div class="doc-line"><span class="dot dot-red"></span><span style="color:#b91c1c; font-weight:700;">${T({ ru: 'Сигнал деканата: риск отчисления (Т-14)', zh: '教务办推送：退学预警（Т-14）', en: 'Deanery flag: expulsion risk (T-14)' })}</span></div>`
+      : '';
+    const col3 = isOmd
+      ? `<div class="mchips">
+           ${mchip(s.snilsDone ? 'ok' : 'warn', s.snilsDone ? 'СНИЛС ✓' : T({ ru: 'СНИЛС — нет', zh: 'СНИЛС 未办', en: 'SNILS — no' }))}
+           ${mchip(s.dmsDone ? 'ok' : 'warn', s.dmsDone ? T({ ru: 'ДМС ✓', zh: '医保 ✓', en: 'DMS ✓' }) : T({ ru: 'ДМС — нет', zh: '医保 未办', en: 'DMS — no' }))}
+           ${mchip(s.visaDaysLeft <= 7 ? 'bad' : (s.visaDaysLeft <= 14 ? 'warn' : 'ok'), s.visaDaysLeft > 60 ? T({ ru: 'Учёт ✓', zh: '登记 ✓', en: 'Reg. ✓' }) : T({ ru: `Учёт до ${dueDate(s.visaDaysLeft)}`, zh: `登记至 ${dueDate(s.visaDaysLeft)}`, en: `Reg. until ${dueDate(s.visaDaysLeft)}` }))}
+           ${(s.t14Alert && !s.debtDone) ? mchip('bad', T({ ru: '⚠ Деканат: риск отчисления Т-14', zh: '⚠ 教务办：退学预警 Т-14', en: '⚠ Deanery: expulsion risk T-14' })) : ''}
+         </div>`
+      : (omdMedRequest(s) ? omdMedRequestPill(s) : (!s.medDone && s.medDaysLeft <= 7) || s.visaDaysLeft <= 7
+          ? `<span class="pill pill-amber">${T({ ru: `Срок ОМД ≤ ${Math.min(s.medDaysLeft || 99, s.visaDaysLeft)} дн.`, zh: `国际处期限 ≤ ${Math.min(s.medDaysLeft || 99, s.visaDaysLeft)}天`, en: `OMD deadline ≤ ${Math.min(s.medDaysLeft || 99, s.visaDaysLeft)}d` })}</span>`
+          : `<span style="color:var(--muted);">${T({ ru: 'Без срочных флагов', zh: '无紧急合规风险', en: 'No urgent flags' })}</span>`);
+
+    const grpLbl = GROUPS[s.group] ? T(GROUPS[s.group].label) : `${s.group} (${s.fac})`;
+    return `
+      <tr class="${s.id === STATE.selectedId ? 'selected' : ''}" data-sid="${s.id}">
+        <td><strong>${s.id}</strong><div style="font-size:12px; color:var(--muted);">${grpLbl} · ${T(s.country)}</div></td>
+        <td>${col2}</td>
+        <td>${col3}</td>
+        <td>${rPill}</td>
+      </tr>
+    `;
+  }).join('');
+
+  document.querySelectorAll('#monTbody tr').forEach(tr => tr.addEventListener('click', () => {
+    STATE.selectedId = tr.dataset.sid;
+    const y = window.scrollY;
+    renderTab3(); renderTab2();
+    window.scrollTo(0, y);
+  }));
+
+  // Right Drawer (Clean 2-button action card)
+  const sel = getStudent();
+  const selG = GROUPS[sel.group];
+  // только то, чего у студента реально нет
+  const needs = isOmd
+    ? [!sel.medDone && 'med', !sel.snilsDone && 'sim', !sel.dmsDone && 'dms', sel.visaDaysLeft <= 30 && 'visa'].filter(Boolean)
+    : [!sel.debtDone && 'debt'].filter(Boolean);
+  const wasSent = k => STATE.personal.some(p => p.sid === sel.id && p.cardKey === k);
+  const allowedCards = needs.map(k => [k, ACTION_CARDS[k]]);
+  const defaultCard = needs.find(k => !wasSent(k)) || needs[0];
+  if (!STATE.drawerCardKey || (!isOmd && STATE.drawerCardKey === 'med')) STATE.drawerCardKey = defaultCard;
+
+  const togglesHtml = isOmd
+    ? `
+      <div class="check-row"><span>${T({ ru: 'Медосмотр 162-ФЗ (только статус)', zh: '162-ФЗ法定体检（仅状态）', en: '162-FZ Medical (Status Only)' })}</span><input type="checkbox" class="st-cb" data-f="medDone" ${sel.medDone ? 'checked' : ''}></div>
+      <div class="check-row"><span>${T({ ru: 'СНИЛС (МФЦ)', zh: 'МФЦ 社保号 СНИЛС', en: 'SNILS (MFC)' })}</span><input type="checkbox" class="st-cb" data-f="snilsDone" ${sel.snilsDone ? 'checked' : ''}></div>
+      <div class="check-row"><span>${T({ ru: 'Полис ДМС (действующий)', zh: '有效医疗保险 (ДМС)', en: 'Active DMS Insurance' })}</span><input type="checkbox" class="st-cb" data-f="dmsDone" ${sel.dmsDone ? 'checked' : ''}></div>
+      <div class="check-row"><span>${sel.visaDaysLeft > 60 ? T({ ru: 'Миграц. учёт: продлён', zh: '住宿登记：已延期', en: 'Registration: renewed' }) : T({ ru: `Миграц. учёт: осталось ${sel.visaDaysLeft} дн. → продлить`, zh: `住宿登记：还剩 ${sel.visaDaysLeft} 天 → 待延期`, en: `Registration: ${sel.visaDaysLeft}d left → renew` })}</span><input type="checkbox" class="reg-cb" ${sel.visaDaysLeft > 60 ? 'checked' : ''}></div>
+      <div class="check-row"><span>${T({ ru: 'Флаг от деканата (без оценок)', zh: '教务办预警标识（不含成绩）', en: 'Deanery Flag (No Grades)' })}</span><span class="pill ${(sel.t14Alert && !sel.debtDone) ? 'pill-red' : 'pill-green'}">${(sel.t14Alert && !sel.debtDone) ? T({ ru: 'Риск отчисления Т-14', zh: '退学预警 Т-14', en: 'Expulsion Risk T-14' }) : T({ ru: 'Спокойно', zh: '正常', en: 'Clear' })}</span></div>
+    `
+    : `
+      <div class="check-row"><span>${T({ ru: 'Контрольная / задолженность закрыта', zh: '课程作业 / 欠修已结清', en: 'Course Paper / Overdue Cleared' })}</span><input type="checkbox" class="st-cb" data-f="debtDone" ${sel.debtDone ? 'checked' : ''}></div>
+      ${omdMedRequest(sel) ? `<div class="check-row"><span>${T({ ru: 'Запрос ОМД (без результатов обследования)', zh: '国际处请求（不含检查结果）', en: 'OMD request (no medical results)' })}</span>${omdMedRequestPill(sel)}</div>
+      <div style="font-size:12.5px; color:var(--muted); margin:-2px 0 8px;">${T({ ru: 'ОМД уже написал студенту напрямую, на его языке. Если студент молчит — напомните ему лично.', zh: '国际处已直接用学生的母语通知了学生。如果学生没有回应，请当面提醒。', en: 'OMD already messaged the student directly in their language. If there is no reaction, remind them in person.' })}</div>` : ''}
+      <div class="check-row"><span>${T({ ru: 'Внешний правовой флаг (без меддеталей)', zh: '外部合规标识（隐藏医疗隐私）', en: 'Compliance Flag (No Medical Details)' })}</span>${(() => { const urgent = (!sel.medDone && sel.medDaysLeft <= 7) || sel.visaDaysLeft <= 7; const dd = Math.min(sel.medDone ? 99 : sel.medDaysLeft, sel.visaDaysLeft); return `<span class="pill ${urgent ? 'pill-amber' : 'pill-green'}">${urgent ? T({ ru: `Срок ОМД ≤ ${dd} дн.`, zh: `国际处期限 ≤ ${dd}天`, en: `OMD due ≤ ${dd}d` }) : T({ ru: 'Спокойно', zh: '正常', en: 'Clear' })}</span>`; })()}</div>
+      <div class="check-row"><span>${T({ ru: 'Сигнал в ОМД: риск отчисления (Т-14)', zh: '向国际处推送：退学预警 (Т-14)', en: 'Flag to OMD: expulsion risk (T-14)' })}</span>${sel.debtDone ? `<span class="pill pill-green">${T({ ru: 'Не нужен', zh: '无需', en: 'Not needed' })}</span>` : (sel.t14Alert ? `<span class="pill pill-red">${T({ ru: 'Передан ✓', zh: '已推送 ✓', en: 'Sent ✓' })}</span>` : `<button class="btn btn-outline btn-sm" id="sendT14Btn">${T({ ru: 'Передать в ОМД', zh: '推送至国际处', en: 'Send to OMD' })}</button>`)}</div>
+    `;
+
+  const scopedLogs = sel.logs.filter(l => !l.scope || l.scope === 'all' || (isOmd ? l.scope === 'omd' : l.scope === 'dean'));
+
+  document.getElementById('monDrawer').innerHTML = `
+    <div class="card-head">
+      <div>
+        <div class="card-title">${T({ ru: `Карточка: ${sel.id}`, zh: `学生详情：${sel.id}`, en: `Profile: ${sel.id}` })}</div>
+        <div class="card-sub">${T(selG.label)} (${selG.deanRoom}) · ${T(sel.country)}</div>
+      </div>
+      <span class="pill pill-blue">${isOmd ? 'ОМД' : 'СГФ'}</span>
+    </div>
+
+    ${togglesHtml}
+
+    <div class="drawer-actions">
+      <div class="send-zone"><div class="send-lbl">${T({ ru: 'Что отправить студенту личным объявлением:', zh: '通过个人通知发给学生：', en: 'Send to the student as a personal notice:' })}</div>
+      ${allowedCards.length ? `<div class="send-opts">${allowedCards.map(([k, c]) => {
+        const sent = STATE.personal.filter(p => p.sid === sel.id && p.cardKey === k).sort((x, y) => y.ts - x.ts)[0];
+        return `<label class="send-opt ${k === defaultCard ? 'on' : ''}"><input type="radio" name="cardPick" value="${k}" ${k === defaultCard ? 'checked' : ''}>
+          <span><strong>${T(c.btn)}</strong>${sent
+            ? `<small class="sent">${T({ ru: `Уже отправлено ${sent.date} ✓ — можно напомнить ещё раз`, zh: `已于 ${sent.date} 发送 ✓ —— 可再次提醒`, en: `Already sent ${sent.date} ✓ — you can remind again` })}</small>`
+            : `<small>${T({ ru: 'Ещё не отправлено', zh: '尚未发送', en: 'Not sent yet' })}</small>`}</span></label>`;
+      }).join('')}</div>`
+      : `<div class="send-none">${T({ ru: 'Всё в порядке — отправлять нечего', zh: '一切正常——无需发送', en: 'All clear — nothing to send' })}</div>`}</div>
+      <button class="btn btn-primary" id="drawerSendCardBtn" ${allowedCards.length ? '' : 'disabled'}>${T({ ru: 'Отправить личное объявление студенту', zh: '向该学生发送个人通知', en: 'Send personal notice to student' })}</button>
+      <button class="btn btn-green" id="drawerCompleteBtn">${T({ ru: 'Отметить этап выполненным ✓', zh: '一键标记当前节点已完成 ✓', en: 'Mark Current Stage Completed ✓' })}</button>
+    </div>
+
+    <div class="log-list">
+      <strong style="color:var(--navy);">${T({ ru: 'Журнал событий:', zh: '最近操作记录：', en: 'Activity Log:' })}</strong>
+      ${scopedLogs.slice(0, 4).map(l => `<div>• ${T(l)}</div>`).join('')}
+    </div>
+  `;
+
+  document.querySelectorAll('.st-cb').forEach(cb => cb.addEventListener('change', () => {
+    sel[cb.dataset.f] = cb.checked;
+    sel.logs.unshift({
+      scope: isOmd ? 'omd' : 'dean',
+      ru: `Обновлён статус (${cb.dataset.f}): ${cb.checked ? 'Выполнено ✓' : 'Снято'}`,
+      zh: `状态已更新 (${cb.dataset.f})：${cb.checked ? '已完成 ✓' : '已取消'}`,
+      en: `Status updated (${cb.dataset.f}): ${cb.checked ? 'Completed ✓' : 'Unchecked'}`
+    });
+    renderAll();
+  }));
+
+  document.querySelectorAll('input[name="cardPick"]').forEach(r => r.addEventListener('change', () => {
+    document.querySelectorAll('.send-opt').forEach(l => l.classList.toggle('on', l.contains(r) ));
+  }));
+
+  document.querySelectorAll('.reg-cb').forEach(cb => cb.addEventListener('change', () => {
+    if (cb.checked) { sel._visaPrev = sel.visaDaysLeft; sel.visaDaysLeft = 365; }
+    else { sel.visaDaysLeft = sel._visaPrev || 12; }
+    sel.logs.unshift({ scope: 'omd', ru: cb.checked ? 'Миграционный учёт продлён ✓' : 'Отметка о продлении учёта снята', zh: cb.checked ? '住宿登记已延期 ✓' : '已撤销延期标记', en: cb.checked ? 'Registration renewed ✓' : 'Renewal mark removed' });
+    renderAll();
+  }));
+
+  const t14Btn = document.getElementById('sendT14Btn');
+  if (t14Btn) t14Btn.addEventListener('click', () => {
+    sel.t14Alert = true;
+    sel.logs.unshift({ scope: 'dean', ru: 'Деканат передал в ОМД сигнал «Риск отчисления (Т-14)» — без оценок', zh: '教务办已向国际处推送“退学预警 (Т-14)”（不含成绩）', en: 'Deanery sent "Expulsion risk (T-14)" flag to OMD — no grades' });
+    sel.logs.unshift({ scope: 'omd', ru: 'Входящий сигнал от деканата СГФ: риск отчисления (Т-14, без оценок)', zh: '教务办推送信号：退学风险预警（Т-14，不含具体成绩）', en: 'Incoming flag from SGF Deanery: expulsion risk (T-14, no grades)' });
+    showToast(T({ ru: `Сигнал по ${sel.id} передан в ОМД — ОМД увидит его в своей очереди`, zh: `${sel.id} 预警已推送至国际处`, en: `${sel.id} flag sent to OMD` }));
+    renderAll();
+  });
+
+  document.getElementById('drawerSendCardBtn').addEventListener('click', () => {
+    const picked = document.querySelector('input[name="cardPick"]:checked');
+    const ck = picked ? picked.value : '';
+    if (!ck) return;
+    pushPersonalAnn(ck, isOmd ? 'omd' : 'dean', sel.id);
+    if (isOmd) {
+      const fac = GROUPS[sel.group] ? GROUPS[sel.group].fac : '';
+      const what = { med: { ru: 'пройти медосмотр 162-ФЗ', zh: '完成162-ФЗ体检', en: 'complete the 162-FZ medical check' }, sim: { ru: 'оформить СНИЛС', zh: '办理СНИЛС', en: 'get SNILS' }, dms: { ru: 'оформить полис ДМС', zh: '办理医疗保险', en: 'get a DMS policy' }, visa: { ru: 'продлить миграционный учёт', zh: '延期住宿登记', en: 'renew registration' } }[ck];
+      sel.logs.unshift({ scope: 'dean', ru: `Запрос ОМД: студенту ${what.ru} — объявление студенту уже отправлено`, zh: `国际处请求：学生需${what.zh}——已通知学生`, en: `OMD request: student must ${what.en} — student already notified` });
+      sel.logs.unshift({ scope: 'omd', ru: `Деканат ${fac} уведомлён (без медицинских подробностей)`, zh: `已通知${fac}教务办（不含医疗细节）`, en: `${fac} Deanery notified (no medical details)` });
+    }
+    sel.logs.unshift({
+      scope: isOmd ? 'omd' : 'dean',
+      ru: `Отправлено личное объявление «${ACTION_CARDS[ck].btn.ru}» в ЛК студента`,
+      zh: `已向学生个人中心发送个人通知「${ACTION_CARDS[ck].btn.zh}」`,
+      en: `Personal notice "${ACTION_CARDS[ck].btn.en}" sent to the student's LK`
+    });
+    renderAll();
+  });
+
+  document.getElementById('drawerCompleteBtn').addEventListener('click', () => {
+    let stage;
+    if (isOmd) {
+      if (!sel.medDone) { sel.medDone = true; stage = T({ ru: 'медосмотр 162-ФЗ', zh: '162-ФЗ体检', en: '162-FZ medical' }); }
+      else if (sel.visaDaysLeft <= 14) { sel._visaPrev = sel.visaDaysLeft; sel.visaDaysLeft = 365; stage = T({ ru: 'миграц. учёт', zh: '住宿登记', en: 'registration' }); }
+      else if (!sel.snilsDone) { sel.snilsDone = true; stage = 'СНИЛС'; }
+      else if (!sel.dmsDone) { sel.dmsDone = true; stage = T({ ru: 'полис ДМС', zh: '医保ДМС', en: 'DMS policy' }); }
+      else stage = T({ ru: 'все пункты', zh: '全部事项', en: 'all items' });
+    } else {
+      sel.debtDone = true;
+      sel.t14Alert = false;
+      stage = T({ ru: 'задолженность по КР', zh: '课程作业', en: 'course paper' });
+    }
+    sel.logs.unshift({
+      scope: isOmd ? 'omd' : 'dean',
+      ru: 'Этап отмечен выполненным ✓ — показатели KPI пересчитаны',
+      zh: '当前节点已标记完成 ✓ — KPI看板已实时重算',
+      en: 'Stage marked completed ✓ — KPIs recalculated live'
+    });
+    showToast(T({ ru: `${sel.id}: закрыт пункт «${stage}» — счётчики обновлены`, zh: `${sel.id}：已关闭「${stage}」— 看板已更新`, en: `${sel.id}: "${stage}" cleared — KPIs updated` }));
+    renderAll();
+  });
+}
+
+// ==================== 7. GLOBAL EVENTS ====================
+document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => {
+  STATE.lang = b.dataset.lang; renderAll();
+}));
+document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => {
+  STATE.tab = b.dataset.tab; renderAll();
+}));
+document.getElementById('modeCampusBtn').addEventListener('click', () => { STATE.mapMode = 'campus'; renderTab1(); });
+document.getElementById('modeCityBtn').addEventListener('click', () => { STATE.mapMode = 'city'; renderTab1(); });
+document.getElementById('startBldgSel').addEventListener('change', e => { STATE.startB = e.target.value; renderTab1(); });
+document.getElementById('groupSel').addEventListener('change', e => { STATE.group = e.target.value; renderTab1(); });
+
+document.querySelectorAll('[data-b]').forEach(el => el.addEventListener('click', () => {
+  STATE.startB = el.dataset.b;
+  renderTab1();
+  showToast(T({ ru: `Вы здесь: ${BUILDINGS[el.dataset.b].name.ru}`, zh: `已切换起点：${BUILDINGS[el.dataset.b].name.zh}`, en: `Start switched: ${BUILDINGS[el.dataset.b].name.en}` }));
+}));
+
+document.getElementById('wifiHelpBtn').addEventListener('click', () => {
+  openModal(
+    T({ ru: 'Как подключиться к Wi-Fi КнАГУ', zh: '如何连接 КнАГУ 校园 Wi-Fi', en: 'How to Connect to KNASTU Wi-Fi' }),
+    `<div style="display:grid; gap:10px;">
+      <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:9px; padding:11px 13px; color:#1e3a8a;">
+        <strong>${T({ ru: 'Шаг 1. Получите личный логин и пароль ЛК:', zh: '第1步：领取个人校园账号与密码：', en: 'Step 1. Get your personal LK login:' })}</strong><br>
+        ${T({ ru: 'Учётную запись student.knastu.ru выдают на организационном собрании факультета (предложение программы — выдавать по паспорту уже в 1-й день в ОМД, каб. 404/1).', zh: '个人中心账号在学院新生见面会发放（本方案建议前移至抵校首日在404/1室凭护照发放）。', en: 'Issued at faculty orientation (our proposal moves passport-verified issuance to Day 1 at OMD, Room 404/1).' })}
+      </div>
+      <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:9px; padding:11px 13px; color:#065f46;">
+        <strong>${T({ ru: 'Шаг 2. Подключитесь в Корпусе № 1:', zh: '第2步：在1号楼连接校园网：', en: 'Step 2. Connect inside Building 1:' })}</strong><br>
+        ${T({ ru: 'Выберите сеть Wi-Fi КнАГУ и введите свой персональный логин и пароль ЛК. Пока логина нет, навигатор доступен на сенсорном экране в холле 1-го корпуса (а QR-карточку можно сфотографировать офлайн).', zh: '选择校园 Wi-Fi 并输入个人账号密码。未领到账号前，可直接使用1号楼大厅触摸屏查看路线。', en: 'Sign in with your personal LK credentials. Before getting your login, use the Building 1 lobby touchscreen.' })}
+      </div>
+    </div>`
+  );
+});
+
+document.getElementById('offlineCardBtn').addEventListener('click', () => {
+  const info = resolveCampusTarget();
+  openModal(
+    T({ ru: 'Офлайн-карточка маршрута (сделайте скриншот)', zh: '离线拍照路线卡（请截图保存）', en: 'Offline Route Card (Take a Screenshot)' }),
+    `<div style="background:#edf4ff; border:2px solid #1d56b0; border-radius:12px; padding:16px;">
+      <div style="font-size:20px; font-weight:800; color:#0f294a; margin-bottom:6px;">${T(BUILDINGS[STATE.startB].short)} → ${T(BUILDINGS[info.b].short)} · ${info.room}</div>
+      <div style="font-weight:700; color:#1d56b0; margin-bottom:6px;">${T(info.title)}</div>
+      <div style="margin-bottom:8px;">${T(info.decoder)}</div>
+      <div style="padding-top:8px; border-top:1px solid #bfdbfe;">${T(info.step2)}</div>
+    </div>`
+  );
+});
+
+document.getElementById('loginOmdBtn').addEventListener('click', () => { STATE.monRole = 'omd'; STATE.monFilter = 'all'; renderTab3(); });
+document.getElementById('loginSgfBtn').addEventListener('click', () => { STATE.monRole = 'sgf'; STATE.monFilter = 'all'; renderTab3(); });
+
+function renderAll() {
+  renderChrome();
+  renderTab1();
+  renderTab2();
+  renderTab3();
+}
+renderAll();
+
+// ---------- v6: автопилот для записи клипов (только по ссылке ?demo=clipN, обычным пользователям не виден)
+(function () {
+  const demo = qs.get('demo');
+  if (!demo) return;
+  const css = document.createElement('style');
+  css.textContent = `
+    html, body, * { cursor: none !important; }
+    #apCursor { position: fixed; left: 0; top: 0; width: 26px; height: 26px; z-index: 99999; pointer-events: none;
+      transition: transform .55s cubic-bezier(.4,.0,.2,1); filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+    .apRipple { position: fixed; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; z-index: 99998; pointer-events: none;
+      border: 3px solid #f59e0b; animation: apR .6s ease-out forwards; }
+    @keyframes apR { from { transform: scale(.6); opacity: 1; } to { transform: scale(3.2); opacity: 0; } }
+    .apFocus { outline: 3px solid #f59e0b !important; outline-offset: 2px; transition: outline .2s; }`;
+  document.head.appendChild(css);
+  const cur = document.createElement('div');
+  cur.id = 'apCursor';
+  cur.innerHTML = '<svg width="26" height="26" viewBox="0 0 26 26"><path d="M3 2 L3 21 L8 16 L11.5 24 L15 22.5 L11.5 14.8 L18.5 14.8 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  document.body.appendChild(cur);
+  let cx = window.innerWidth * 0.62, cy = window.innerHeight * 0.55;
+  cur.style.transform = `translate(${cx}px, ${cy}px)`;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const $ = sel => document.querySelector(sel);
+  async function moveTo(sel, dx = 0.5, dy = 0.5) {
+    const el = typeof sel === 'string' ? $(sel) : sel;
+    if (!el) return null;
+    el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    await wait(120);
+    const r = el.getBoundingClientRect();
+    cx = r.left + r.width * dx; cy = r.top + r.height * dy;
+    cur.style.transform = `translate(${cx}px, ${cy}px)`;
+    await wait(600);
+    return el;
+  }
+  async function click(sel, after = 1200) {
+    const el = await moveTo(sel);
+    if (!el) return;
+    const rp = document.createElement('div'); rp.className = 'apRipple';
+    rp.style.left = cx + 'px'; rp.style.top = cy + 'px';
+    document.body.appendChild(rp); setTimeout(() => rp.remove(), 700);
+    el.click();
+    await wait(after);
+  }
+  async function choose(sel, value, after = 1400) {
+    const el = await moveTo(sel);
+    if (!el) return;
+    el.classList.add('apFocus'); await wait(450);
+    el.value = value; el.dispatchEvent(new Event('change', { bubbles: true }));
+    await wait(150);
+    const el2 = $(sel); if (el2) { el2.classList.add('apFocus'); setTimeout(() => el2.classList.remove('apFocus'), 900); }
+    await wait(after);
+  }
+  async function typeIn(sel, txt) {
+    const el = await moveTo(sel);
+    if (!el) return;
+    el.focus(); el.classList.add('apFocus'); el.value = '';
+    for (const ch of txt) { el.value += ch; await wait(170); }
+    await wait(250); el.classList.remove('apFocus');
+  }
+  async function hover(sel, ms) { await moveTo(sel); await wait(ms); }
+
+  const CLIPS = {
+    // Клип 1 · Слайд 7 · Навигатор
+    clip1: async () => {
+      await wait(1800);
+      await choose('#startBldgSel', 'b3', 1500);
+      await hover('#groupSel', 1100);
+      await click('#campusChips .chip[data-ct="deanery"]', 2000);
+      await click('#campusChips .chip[data-ct="medpoint"]', 1900);
+      await typeIn('#roomInput', '412/5');
+      await click('#roomGoBtn', 900);
+      await hover('#decoderMain', 1700);
+      await click('.lang-btn[data-lang="zh"]', 2000);
+      await click('.lang-btn[data-lang="en"]', 1500);
+      await click('.lang-btn[data-lang="ru"]', 1500);
+    }
+  };
+  window.addEventListener('load', async () => {
+    await wait(700);
+    if (CLIPS[demo]) await CLIPS[demo]();
+    document.title = 'DEMO_DONE';
+  });
+})();
+</script>
+</body>
+</html>
