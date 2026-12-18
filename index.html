@@ -614,6 +614,13 @@
       padding: 2px 9px; border-radius: 999px; margin-bottom: 6px;
     }
     .need-arrow { text-align: center; color: var(--blue); font-size: 16px; font-weight: 800; margin: -6px 0 6px; }
+    .need-group-lbl { font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 14px 2px 7px; }
+    .need-group-lbl:first-child { margin-top: 0; }
+    .phrase-big { background: #edf4ff; border: 2px solid #1565c0; border-radius: 12px; padding: 18px; text-align: center; }
+    .phrase-big .phrase-hint { font-size: 13px; color: #526277; margin-bottom: 8px; }
+    .phrase-big .phrase-ru { font-size: 20px; font-weight: 800; color: #0a2f6b; line-height: 1.4; }
+    .phrase-tr { margin-top: 12px; padding: 10px 12px; background: #f8fafc; border: 1px dashed #b9c6da; border-radius: 10px; font-size: 14px; color: #334155; line-height: 1.45; }
+    .phrase-tr span { font-weight: 700; color: var(--navy); }
 
     /* v5: навигатор в стиле 2ГИС / Яндекс */
     .nav-hud {
@@ -855,125 +862,401 @@
         </div>
 
         <div class="map-frame">
-          <svg id="campusSvg" viewBox="0 0 640 440" width="100%" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <filter id="bldgShadow" x="-12%" y="-12%" width="128%" height="128%">
-                <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0f294a" flood-opacity="0.18"/>
-              </filter>
-              <marker id="navHead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                <path d="M0,1 L7,4 L0,7 Z" fill="#1d4ed8"/>
-              </marker>
-            </defs>
-
-            <rect x="0" y="0" width="640" height="440" fill="#f3f1e8"/>
-            <polygon points="8,14 150,14 38,118 8,88" fill="#e5e1d5"/>
-            <polygon points="560,12 632,12 632,425 588,425" fill="#e8e5db"/>
-
-            <!-- Сквер у пр. Первостроителей -->
-            <polygon points="8,292 122,202 262,380 202,436 8,436" fill="#c3e59b"/>
-            <circle cx="118" cy="338" r="26" fill="#edf4e4" stroke="#9cc96f" stroke-width="1.5"/>
-            <line x1="118" y1="274" x2="118" y2="404" stroke="#edf4e4" stroke-width="5"/>
-            <line x1="52" y1="338" x2="184" y2="338" stroke="#edf4e4" stroke-width="5"/>
-
-            <!-- Территория кампуса -->
-            <polygon points="140,188 386,16 530,110 582,312 454,422 276,374" fill="#eae7dd" stroke="#d8d3c5" stroke-width="1.2"/>
-
-            <!-- Пешеходные дорожки -->
-            <path d="M 248,218 L 330,174 L 362,140 M 330,174 L 392,204 L 448,236 L 474,256 M 448,236 L 440,326 L 458,348 M 528,154 L 478,176 L 448,236 M 478,176 L 362,140 M 272,356 L 340,370 L 440,326"
-                  fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-
-            <!-- Стадион -->
-            <g transform="translate(354 302) rotate(-36)">
-              <rect x="-60" y="-36" width="120" height="72" rx="36" fill="#d9cfb8" stroke="#c2b596" stroke-width="1.5"/>
-              <rect x="-48" y="-25" width="96" height="50" rx="23" fill="#aed78c" stroke="#ffffff" stroke-width="1.3"/>
-              <line x1="0" y1="-25" x2="0" y2="25" stroke="#ffffff" stroke-width="1"/>
-              <circle cx="0" cy="0" r="8" fill="none" stroke="#ffffff" stroke-width="1"/>
-            </g>
-            <text id="svgStadiumLbl" x="354" y="306" text-anchor="middle" font-size="10" font-weight="700" fill="#365314"></text>
-
-            <!-- Спортзал 27к1 -->
-            <polygon points="288,232 324,204 346,230 310,258" fill="#e1ded4" stroke="#b8b3a6" stroke-width="1"/>
-            <text x="317" y="234" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">27к1</text>
-
-            <!-- Улицы -->
-            <line x1="-10" y1="286" x2="392" y2="-10" stroke="#f59e0b" stroke-width="25"/>
-            <line x1="-10" y1="286" x2="392" y2="-10" stroke="#ffffff" stroke-width="20"/>
-            <line x1="-10" y1="286" x2="392" y2="-10" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="10,8"/>
-            <text id="svgAveMain" x="164" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="#334155" transform="rotate(-37 164 148)"></text>
-
-            <rect x="186" y="42" width="176" height="19" rx="5" fill="#1d56b0"/>
-            <text id="svgBusStop" x="274" y="55" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff"></text>
-
-            <line x1="-10" y1="240" x2="226" y2="448" stroke="#ffffff" stroke-width="18"/>
-            <line x1="-10" y1="240" x2="226" y2="448" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="9,7"/>
-            <text id="svgAveSide" x="72" y="322" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569" transform="rotate(41 72 322)"></text>
-
-            <line x1="532" y1="-5" x2="612" y2="446" stroke="#ffffff" stroke-width="16"/>
-            <line x1="532" y1="-5" x2="612" y2="446" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="8,7"/>
-            <text id="svgStreetKot" x="588" y="232" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569" transform="rotate(79 588 232)"></text>
-
-            <line x1="414" y1="448" x2="650" y2="314" stroke="#ffffff" stroke-width="16"/>
-            <line x1="414" y1="448" x2="650" y2="314" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="8,7"/>
-            <text id="svgStreetKom" x="576" y="366" text-anchor="middle" font-size="9" font-weight="700" fill="#475569" transform="rotate(-29 576 366)"></text>
-
-            <!-- Здания: корпуса 1–5 и общежития (все кликабельные) -->
-            <g data-b="b1" filter="url(#bldgShadow)">
-              <path id="shape-b1" d="M 300 120 L 408 38 L 456 98 L 430 118 L 402 84 L 342 128 L 368 160 L 342 180 Z" fill="#fff" stroke="#64748b" stroke-width="2"/>
-              <rect x="314" y="66" width="122" height="44" rx="7" fill="rgba(255,255,255,0.93)"/>
-              <text id="lbl-b1-t" x="375" y="81" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f294a"></text>
-              <text id="lbl-b1-s" x="375" y="95" text-anchor="middle" font-size="9" fill="#475569"></text>
-              <text id="tag-b1" x="375" y="107" text-anchor="middle" font-size="9" font-weight="700"></text>
-            </g>
-            <g data-b="b3" filter="url(#bldgShadow)">
-              <path id="shape-b3" d="M 156 228 L 270 140 L 294 168 L 216 228 L 268 292 L 244 312 L 192 248 L 176 260 Z" fill="#fff" stroke="#64748b" stroke-width="2"/>
-              <rect x="156" y="178" width="118" height="44" rx="7" fill="rgba(255,255,255,0.93)"/>
-              <text id="lbl-b3-t" x="215" y="193" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f294a"></text>
-              <text id="lbl-b3-s" x="215" y="207" text-anchor="middle" font-size="9" fill="#475569"></text>
-              <text id="tag-b3" x="215" y="219" text-anchor="middle" font-size="9" font-weight="700"></text>
-            </g>
-            <g data-b="b5" filter="url(#bldgShadow)">
-              <polygon id="shape-b5" points="378,186 420,154 458,200 416,232" fill="#fff" stroke="#64748b" stroke-width="2"/>
-              <rect x="368" y="168" width="100" height="42" rx="7" fill="rgba(255,255,255,0.93)"/>
-              <text id="lbl-b5-t" x="418" y="182" text-anchor="middle" font-size="11" font-weight="800" fill="#0f294a"></text>
-              <text id="lbl-b5-s" x="418" y="195" text-anchor="middle" font-size="9" fill="#475569"></text>
-              <text id="tag-b5" x="418" y="207" text-anchor="middle" font-size="9" font-weight="700"></text>
-            </g>
-            <g data-b="b2" filter="url(#bldgShadow)">
-              <path id="shape-b2" d="M 462 268 L 534 214 L 568 256 L 496 310 Z" fill="#fff" stroke="#64748b" stroke-width="2"/>
-              <rect x="462" y="238" width="106" height="42" rx="7" fill="rgba(255,255,255,0.93)"/>
-              <text id="lbl-b2-t" x="515" y="252" text-anchor="middle" font-size="11" font-weight="800" fill="#0f294a"></text>
-              <text id="lbl-b2-s" x="515" y="265" text-anchor="middle" font-size="9" fill="#475569"></text>
-              <text id="tag-b2" x="515" y="277" text-anchor="middle" font-size="9" font-weight="700"></text>
-            </g>
-            <g data-b="b4" filter="url(#bldgShadow)">
-              <polygon id="shape-b4" points="422,380 508,324 532,356 446,412" fill="#fff" stroke="#64748b" stroke-width="2"/>
-              <rect x="418" y="346" width="122" height="42" rx="7" fill="rgba(255,255,255,0.93)"/>
-              <text id="lbl-b4-t" x="479" y="360" text-anchor="middle" font-size="11" font-weight="800" fill="#0f294a"></text>
-              <text id="lbl-b4-s" x="479" y="373" text-anchor="middle" font-size="9" fill="#475569"></text>
-              <text id="tag-b4" x="479" y="385" text-anchor="middle" font-size="9" font-weight="700"></text>
-            </g>
-            <g data-b="dorm3" filter="url(#bldgShadow)">
-              <polygon id="shape-dorm3" points="516,96 538,92 558,182 536,186" fill="#fff" stroke="#64748b" stroke-width="2"/>
-              <rect x="524" y="114" width="104" height="40" rx="6" fill="rgba(255,255,255,0.93)"/>
-              <text id="lbl-dorm3-t" x="576" y="128" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f294a"></text>
-              <text id="lbl-dorm3-s" x="576" y="140" text-anchor="middle" font-size="8.5" fill="#475569"></text>
-              <text id="tag-dorm3" x="576" y="151" text-anchor="middle" font-size="8.5" font-weight="700"></text>
-            </g>
-            <g data-b="dorm2" filter="url(#bldgShadow)">
-              <polygon id="shape-dorm2" points="256,356 276,344 312,394 292,406" fill="#fff" stroke="#64748b" stroke-width="2"/>
-              <rect x="228" y="376" width="106" height="36" rx="6" fill="rgba(255,255,255,0.93)"/>
-              <text id="lbl-dorm2-t" x="281" y="390" text-anchor="middle" font-size="10" font-weight="800" fill="#0f294a"></text>
-              <text id="lbl-dorm2-s" x="281" y="402" text-anchor="middle" font-size="8.5" fill="#475569"></text>
-              <text id="tag-dorm2" x="281" y="411" text-anchor="middle" font-size="8" font-weight="700"></text>
-            </g>
-
-            <!-- Маршрут: подложка + анимированная линия (как в навигаторе) -->
-            <path id="routeHalo" d="" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-            <path id="routeBase" d="" fill="none" stroke="#93c5fd" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path id="routeFlow" class="route-flow" d="" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#navHead)"/>
-            <circle id="startPulse" class="pulse-ring" cx="-30" cy="-30" r="8" fill="#f59e0b"/>
-            <circle id="startDot" cx="-30" cy="-30" r="7" fill="#d97706" stroke="#ffffff" stroke-width="2.5"/>
-            <circle id="walkerDot" cx="-30" cy="-30" r="7.5" fill="#16a34a" stroke="#ffffff" stroke-width="2.5"/>
+          <svg id="campusSvg" viewBox="140 165 840 1075" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+  <marker id="navHead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+    <path d="M0,1 L7,4 L0,7 Z" fill="#1d4ed8"/>
+  </marker>
+</defs>
+<rect x="140" y="165" width="840" height="1075" fill="#f2efe9"/>
+<path d="M 900.6 767.6 L 925.2 761.4 L 918.2 736.0 L 904.2 677.7 L 893.7 636.6 L 890.9 625.5 L 857.2 489.3 L 855.2 481.3 L 838.6 485.4 L 834.9 468.7 L 829.2 472.3 L 786.6 425.6 L 806.0 408.4 L 802.0 403.6 L 813.8 393.6 L 779.3 356.1 L 717.4 410.2 L 709.2 417.5 L 689.7 394.6 L 672.8 374.8 L 759.7 301.5 L 781.3 282.6 L 694.3 185.7 L 581.1 287.8 L 505.3 355.8 L 518.2 370.7 L 510.0 377.1 L 450.4 429.2 L 438.6 416.7 L 241.4 593.2 L 191.1 639.3 L 235.5 687.7 L 209.5 711.0 L 216.2 718.5 L 222.7 725.8 L 229.6 719.7 L 254.1 746.8 L 367.7 875.6 L 385.1 859.5 L 389.1 864.1 L 393.7 869.4 L 397.6 882.2 L 402.1 892.2 L 459.0 954.2 L 549.5 1054.0 L 568.7 1074.7 L 613.7 1121.2 L 659.7 1127.0 L 729.8 1134.9 L 876.2 1007.9 L 815.7 941.1 L 805.6 930.0 L 787.2 909.5 L 766.1 886.4 L 767.5 882.5 L 900.6 767.6 Z" fill="#ebe7f3" stroke="#d6cfe6" stroke-width="1.5"/>
+<path d="M 308.6 698.3 L 254.1 746.8 L 251.0 758.5 L 280.9 791.0 L 285.2 802.0 L 352.7 875.1 L 367.7 875.6 L 385.1 859.5 L 432.5 815.8 L 423.9 806.5 L 414.2 815.1 L 308.6 698.3 Z" fill="#b5d99a"/>
+<path d="M 669.4 538.0 L 623.4 580.0 L 639.6 597.6 L 655.0 584.7 L 673.6 606.6 L 684.8 617.4 L 699.3 605.5 L 707.1 614.9 L 692.6 626.8 L 686.2 619.1 L 679.5 624.6 L 687.7 634.0 L 608.2 703.1 L 668.1 770.9 L 716.0 729.2 L 708.2 720.3 L 778.4 659.2 L 669.4 538.0 Z" fill="#d4ebbd"/>
+<path d="M 787.2 909.5 L 805.6 930.0 L 822.7 914.8 L 832.8 926.0 L 815.7 941.1 L 876.2 1007.9 L 924.9 994.2 L 928.2 989.6 L 883.1 813.4 L 882.8 812.5 L 882.2 811.6 L 881.5 811.0 L 880.5 810.6 L 879.5 810.5 L 878.5 810.8 L 793.5 889.2 L 789.6 895.3 L 787.4 902.3 L 787.2 909.5 Z" fill="#d4ebbd"/>
+<path d="M 585.5 572.8 L 548.1 531.4 L 605.6 480.2 L 643.0 521.6 L 585.5 572.8 Z" fill="#d4ebbd"/>
+<path d="M 414.1 626.2 L 467.3 580.7 L 510.1 630.1 L 456.9 675.6 L 414.1 626.2 Z" fill="#d4ebbd"/>
+<path d="M 883.0 1025.4 L 926.4 1010.8 L 929.2 1011.1 L 931.0 1013.3 L 930.6 1016.2 L 928.1 1017.7 L 895.0 1029.7 L 850.0 1067.2 L 834.0 1067.1 L 883.0 1025.4 Z" fill="#d4ebbd"/>
+<path d="M 558.8 426.8 L 546.0 411.7 L 548.6 402.5 L 543.9 396.8 L 609.1 340.6 L 616.9 340.1 L 642.7 369.5 L 619.3 390.5 L 598.9 408.7 L 590.1 398.9 L 558.8 426.8 Z" fill="#d4ebbd"/>
+<path d="M 261.2 609.0 L 272.2 621.2 L 367.5 536.1 L 356.5 523.9 L 261.2 609.0 Z" fill="#d4ebbd"/>
+<path d="M 476.6 418.5 L 510.1 390.1 L 529.4 412.1 L 496.2 441.0 L 476.6 418.5 Z" fill="#d4ebbd"/>
+<path d="M 246.9 594.1 L 256.2 604.4 L 350.9 520.4 L 341.1 509.5 L 246.9 594.1 Z" fill="#d4ebbd"/>
+<path d="M 435.6 420.9 L 447.3 433.5 L 378.6 495.4 L 366.9 482.8 L 435.6 420.9 Z" fill="#d4ebbd"/>
+<path d="M 454.1 436.9 L 464.9 448.9 L 396.0 510.5 L 385.1 498.6 L 454.1 436.9 Z" fill="#d4ebbd"/>
+<path d="M 474.1 502.1 L 445.4 527.7 L 424.8 504.9 L 485.1 451.2 L 505.7 474.0 L 474.1 502.1 Z" fill="#d4ebbd"/>
+<path d="M 410.2 526.2 L 406.0 521.6 L 300.8 615.7 L 321.1 638.1 L 399.0 568.7 L 382.7 550.7 L 410.2 526.2 Z" fill="#d4ebbd"/>
+<path d="M 509.5 355.2 L 519.6 368.6 L 584.6 311.8 L 585.5 305.1 L 582.8 299.1 L 574.0 297.3 L 509.5 355.2 Z" fill="#d4ebbd"/>
+<path d="M 525.8 375.2 L 538.0 390.0 L 606.0 332.1 L 603.2 325.2 L 596.6 317.9 L 592.5 318.2 L 525.8 375.2 Z" fill="#d4ebbd"/>
+<path d="M 376.3 1462.8 L 409.5 1433.9 L 262.5 1272.3 L 230.2 1301.0 L 376.3 1462.8 Z" fill="#b5d99a"/>
+<path d="M 86.0 1140.8 L 197.9 1265.6 L 230.3 1236.9 L 117.5 1112.9 L 86.0 1140.8 Z" fill="#b5d99a"/>
+<path d="M -1.2 802.3 L -4.5 798.7 L 142.7 665.5 L 146.0 669.2 L -1.2 802.3 Z" fill="#d4ebbd"/>
+<path d="M 700.2 192.3 L 781.3 282.6 L 670.6 376.4 L 588.9 285.1 L 692.5 191.9 L 700.2 192.3 Z" fill="#d4ebbd"/>
+<path d="M 756.6 1067.2 L 750.8 1060.9 L 802.1 1014.9 L 807.9 1021.3 L 756.6 1067.2 Z" fill="#d4ebbd"/>
+<path d="M 807.8 1009.3 L 813.8 1015.9 L 838.8 993.6 L 832.8 986.9 L 807.8 1009.3 Z" fill="#d4ebbd"/>
+<path d="M 811.8 1057.0 L 816.9 1062.4 L 864.5 1021.4 L 858.4 1015.2 L 811.8 1057.0 Z" fill="#d4ebbd"/>
+<path d="M 792.5 1074.3 L 797.6 1079.7 L 738.9 1132.1 L 712.5 1101.5 L 712.5 1094.9 L 744.5 1067.2 L 749.9 1073.2 L 720.9 1099.2 L 740.5 1120.8 L 792.5 1074.3 Z" fill="#d4ebbd"/>
+<path d="M 919.8 1204.2 L 919.5 1224.8 L 926.6 1227.9 L 939.5 1218.5 L 936.1 1198.1 L 930.6 1196.7 L 919.8 1204.2 Z" fill="#d4ebbd"/>
+<path d="M 929.1 1311.4 L 918.2 1299.3 L 927.8 1290.9 L 945.6 1310.9 L 904.7 1346.9 L 888.1 1328.2 L 897.6 1319.8 L 907.3 1330.6 L 929.1 1311.4 Z" fill="#d4ebbd"/>
+<path d="M 907.6 1286.9 L 916.1 1279.6 L 902.2 1263.5 L 893.7 1270.8 L 907.6 1286.9 Z" fill="#d4ebbd"/>
+<path d="M 886.0 1262.5 L 894.2 1255.2 L 880.9 1240.4 L 872.6 1247.7 L 886.0 1262.5 Z" fill="#d4ebbd"/>
+<path d="M 1038.8 1245.2 L 1098.2 1322.3 L 1081.0 1335.2 L 1020.4 1256.9 L 1038.8 1245.2 Z" fill="#e2efd2"/>
+<path d="M 997.7 -7.0 L 993.3 -1.0 L 989.9 6.9 L 992.0 41.4 L 994.9 45.6 L 998.3 46.8 L 1001.7 45.3 L 1027.0 21.4 L 1045.7 24.4 L 1065.3 7.7 L 1076.3 -3.2 L 1084.3 -0.4 L 1097.6 16.5 L 1131.5 62.4 L 1157.5 58.9 L 1163.3 71.2 L 1150.4 80.3 L 1153.1 86.6 L 1130.0 96.4 L 999.3 200.2 L 1012.9 215.0 L 1033.3 193.4 L 1058.4 184.7 L 1072.0 180.5 L 1066.5 160.3 L 1102.4 129.6 L 1207.8 102.6 L 1198.9 69.0 L 1193.9 70.0 L 1146.5 -111.1 L 1135.4 -125.9 L 1127.8 -124.3 L 997.7 -7.0 Z" fill="#b5d99a"/>
+<path d="M 1046.8 194.0 L 1074.5 190.0 L 1082.2 218.4 L 1079.3 223.0 L 1089.7 267.8 L 1098.6 279.3 L 1106.8 309.7 L 995.8 336.2 L 1020.2 434.9 L 948.3 423.4 L 913.8 291.9 L 908.5 273.0 L 900.8 253.1 L 916.5 244.9 L 919.8 250.0 L 920.4 263.2 L 924.5 277.9 L 933.3 282.9 L 937.7 276.0 L 936.1 252.2 L 940.1 233.5 L 985.1 304.8 L 1000.3 295.0 L 1012.9 287.8 L 1019.4 284.8 L 1049.2 273.8 L 1053.8 269.8 L 1048.0 232.8 L 1052.7 225.9 L 1045.9 201.5 L 1046.8 194.0 Z" fill="#b5d99a"/>
+<path d="M 985.1 6.1 L 977.1 31.8 L 980.0 39.7 L 987.9 45.9 L 987.5 58.3 L 972.9 68.3 L 979.2 78.6 L 990.9 69.9 L 994.2 89.8 L 1006.3 96.4 L 1008.0 76.5 L 1018.2 49.9 L 1031.1 66.3 L 1044.8 84.2 L 911.7 188.5 L 921.3 203.8 L 913.2 219.6 L 911.1 230.7 L 898.6 227.8 L 889.4 226.6 L 894.1 203.5 L 895.3 197.6 L 899.5 191.0 L 898.6 174.0 L 884.4 172.3 L 875.7 172.3 L 871.1 159.8 L 867.3 147.8 L 874.8 138.7 L 868.1 126.3 L 855.6 135.8 L 848.0 129.5 L 985.1 6.1 Z" fill="#b5d99a"/>
+<path d="M 951.1 442.2 L 961.0 435.9 L 1012.5 444.1 L 1016.3 456.7 L 1005.3 459.7 L 1006.3 463.0 L 1027.9 536.3 L 1040.8 539.6 L 1046.6 562.5 L 1051.3 583.3 L 1038.4 589.3 L 1051.3 623.0 L 1069.3 627.0 L 1105.0 766.7 L 1090.7 757.5 L 1089.0 746.8 L 1077.5 736.4 L 1079.9 727.7 L 1077.7 704.7 L 1064.3 660.4 L 1060.9 651.9 L 1057.9 657.4 L 1040.8 652.8 L 1025.1 636.4 L 1013.8 622.7 L 1008.6 613.9 L 998.4 593.7 L 997.9 577.8 L 1005.9 575.7 L 1004.2 564.2 L 992.9 563.3 L 983.0 563.6 L 951.1 442.2 Z" fill="#b5d99a"/>
+<path d="M 1075.1 804.7 L 1092.2 811.9 L 1104.2 812.6 L 1116.8 812.8 L 1107.4 775.8 L 1104.0 778.5 L 1103.3 787.6 L 1090.4 790.6 L 1073.7 785.8 L 1063.5 774.9 L 1064.7 762.1 L 1066.2 751.6 L 1061.8 743.0 L 1056.2 737.6 L 1052.4 718.8 L 1061.7 711.6 L 1070.9 702.4 L 1067.5 682.7 L 1054.6 679.3 L 1036.2 684.0 L 1027.9 674.8 L 1025.3 660.7 L 1032.4 651.9 L 1024.2 640.0 L 1001.5 616.0 L 996.6 618.8 L 1041.7 791.9 L 1075.1 804.7 Z" fill="#b5d99a"/>
+<path d="M 996.6 618.8 L 1001.5 616.0 L 1024.2 640.0 L 1032.4 651.9 L 1025.3 660.7 L 1027.9 674.8 L 1036.2 684.0 L 1054.6 679.3 L 1067.5 682.7 L 1070.9 702.4 L 1061.7 711.6 L 1052.4 718.8 L 1056.2 737.6 L 1061.8 743.0 L 1066.2 751.6 L 1064.7 762.1 L 1063.5 774.9 L 1073.7 785.8 L 1090.4 790.6 L 1103.3 787.6 L 1104.0 778.5 L 1107.4 775.8 L 1105.0 766.7 L 1090.7 757.5 L 1089.0 746.8 L 1077.5 736.4 L 1079.9 727.7 L 1077.7 704.7 L 1064.3 660.4 L 1060.9 651.9 L 1057.9 657.4 L 1040.8 652.8 L 1025.1 636.4 L 1013.8 622.7 L 1008.6 613.9 L 998.4 593.7 L 997.9 577.8 L 1005.9 575.7 L 1004.2 564.2 L 992.9 563.3 L 983.0 563.6 L 996.6 618.8 Z" fill="#d4ebbd"/>
+<path d="M 894.1 203.5 L 879.8 186.9 L 859.5 200.4 L 822.7 156.5 L 837.0 143.7 L 837.0 138.9 L 848.0 129.5 L 855.6 135.8 L 868.1 126.3 L 874.8 138.7 L 867.3 147.8 L 871.1 159.8 L 875.7 172.3 L 884.4 172.3 L 898.6 174.0 L 899.5 191.0 L 895.3 197.6 L 894.1 203.5 Z" fill="#d4ebbd"/>
+<path d="M 889.4 226.6 L 882.9 233.8 L 900.8 253.1 L 916.5 244.9 L 919.8 250.0 L 920.4 263.2 L 924.5 277.9 L 933.3 282.9 L 937.7 276.0 L 936.1 252.2 L 940.1 233.5 L 921.3 203.8 L 913.2 219.6 L 911.1 230.7 L 898.6 227.8 L 889.4 226.6 Z" fill="#d4ebbd"/>
+<path d="M 763.8 1285.0 L 774.9 1274.9 L 744.5 1240.5 L 734.6 1252.3 L 763.8 1285.0 Z" fill="#d4ebbd"/>
+<path d="M 798.5 1302.9 L 819.8 1283.9 L 828.0 1293.0 L 819.7 1300.3 L 798.5 1302.9 Z" fill="#d4ebbd"/>
+<path d="M 861.1 1235.0 L 869.0 1228.1 L 855.6 1212.8 L 847.5 1219.9 L 861.1 1235.0 Z" fill="#d4ebbd"/>
+<path d="M 881.7 1321.0 L 890.4 1313.4 L 859.4 1278.2 L 850.7 1285.8 L 881.7 1321.0 Z" fill="#b5d99a"/>
+<path d="M 846.0 1279.3 L 853.8 1272.2 L 822.6 1238.3 L 814.8 1245.3 L 846.0 1279.3 Z" fill="#b5d99a"/>
+<path d="M 669.5 1299.0 L 720.8 1253.1 L 715.6 1247.6 L 706.3 1246.5 L 671.7 1276.9 L 669.5 1299.0 Z" fill="#d4ebbd"/>
+<path d="M 615.0 301.2 L 623.3 287.5 L 628.7 281.8 L 628.3 268.5 L 640.0 253.6 L 656.7 254.0 L 673.8 255.6 L 685.1 250.7 L 695.1 246.5 L 705.1 235.3 L 720.1 232.0 L 735.2 239.9 L 747.7 251.9 L 761.9 271.0 L 771.9 278.0 L 770.2 287.1 L 755.2 299.2 L 743.5 300.4 L 744.3 320.7 L 683.4 374.2 L 687.2 382.9 L 691.8 392.0 L 683.4 394.9 L 668.4 378.3 L 661.7 357.6 L 615.0 301.2 Z" fill="#c6e5a8"/>
+<path d="M 633.1 397.6 L 643.5 394.2 L 649.8 387.2 L 660.1 385.1 L 687.2 413.5 L 688.4 422.1 L 694.3 430.5 L 703.2 434.1 L 709.7 442.8 L 711.2 454.3 L 697.1 466.5 L 691.7 467.4 L 632.9 401.8 L 633.1 397.6 Z" fill="#b5d99a"/>
+<path d="M 911.8 1077.1 L 923.5 1066.8 L 954.4 1101.8 L 934.2 1119.4 L 925.6 1109.7 L 934.1 1102.3 L 911.8 1077.1 Z" fill="#d4ebbd"/>
+<path d="M 926.8 1124.9 L 905.9 1143.1 L 898.5 1134.7 L 919.4 1116.5 L 926.8 1124.9 Z" fill="#d4ebbd"/>
+<path d="M 872.6 1157.4 L 891.1 1141.2 L 898.0 1149.0 L 879.5 1165.2 L 872.6 1157.4 Z" fill="#d4ebbd"/>
+<path d="M 732.8 1250.3 L 759.6 1216.9 L 755.7 1214.2 L 749.7 1216.0 L 728.8 1235.4 L 727.0 1240.9 L 728.8 1246.0 L 732.8 1250.3 Z" fill="#d4ebbd"/>
+<path d="M 483.9 1376.0 L 578.6 1292.2 L 582.0 1296.2 L 583.3 1300.8 L 584.7 1308.4 L 496.4 1387.8 L 491.7 1388.2 L 483.7 1379.6 L 483.9 1376.0 Z" fill="#d4ebbd"/>
+<path d="M 599.6 1274.1 L 715.1 1170.7 L 716.7 1174.3 L 717.7 1179.9 L 715.7 1185.2 L 713.3 1191.2 L 615.2 1279.9 L 603.5 1278.2 L 599.6 1274.1 Z" fill="#d4ebbd"/>
+<path d="M 766.4 1198.5 L 781.7 1184.8 L 792.5 1180.7 L 812.7 1202.9 L 789.4 1223.8 L 766.4 1198.5 Z" fill="#b5d99a"/>
+<path d="M 607.3 1176.2 L 613.3 1170.1 L 618.4 1168.6 L 631.1 1158.9 L 630.6 1154.6 L 641.5 1155.9 L 640.7 1166.3 L 677.5 1170.8 L 637.9 1203.2 L 637.9 1218.1 L 642.7 1221.7 L 631.0 1232.1 L 630.3 1226.3 L 626.9 1219.6 L 618.0 1222.4 L 617.0 1231.8 L 610.3 1238.6 L 602.9 1235.2 L 592.7 1237.9 L 592.3 1249.0 L 578.9 1234.6 L 596.7 1217.6 L 608.5 1217.0 L 614.3 1205.6 L 612.5 1197.0 L 617.0 1187.3 L 616.1 1180.5 L 607.3 1176.2 Z" fill="#d4ebbd"/>
+<path d="M 642.7 1221.7 L 637.9 1218.1 L 637.9 1203.2 L 677.5 1170.8 L 640.7 1166.3 L 641.5 1155.9 L 693.5 1161.1 L 698.0 1166.8 L 695.3 1175.2 L 642.7 1221.7 Z" fill="#b5d99a"/>
+<path d="M 592.3 1249.0 L 592.7 1237.9 L 602.9 1235.2 L 610.3 1238.6 L 617.0 1231.8 L 618.0 1222.4 L 626.9 1219.6 L 630.3 1226.3 L 631.0 1232.1 L 601.1 1258.4 L 592.3 1249.0 Z" fill="#b5d99a"/>
+<path d="M 596.7 1217.6 L 604.1 1211.1 L 600.7 1206.1 L 600.7 1196.4 L 607.3 1176.2 L 616.1 1180.5 L 617.0 1187.3 L 612.5 1197.0 L 614.3 1205.6 L 608.5 1217.0 L 596.7 1217.6 Z" fill="#b5d99a"/>
+<path d="M 552.0 1097.8 L 559.5 1095.7 L 568.4 1097.5 L 580.6 1112.1 L 583.1 1117.7 L 582.1 1123.4 L 573.8 1124.9 L 565.9 1121.7 L 551.6 1104.6 L 552.0 1097.8 Z" fill="#b5d99a"/>
+<path d="M 371.5 897.2 L 381.1 889.7 L 387.4 894.7 L 389.0 906.7 L 418.2 943.2 L 428.7 946.5 L 427.8 954.0 L 424.1 958.1 L 418.2 958.1 L 373.6 904.6 L 371.5 897.2 Z" fill="#b5d99a"/>
+<path d="M 812.1 1087.5 L 740.5 1150.3 L 745.1 1155.3 L 736.5 1163.5 L 739.1 1164.9 L 742.8 1164.2 L 746.5 1161.9 L 815.1 1100.6 L 812.1 1087.5 Z" fill="#d4ebbd"/>
+<path d="M 949.2 1004.6 L 951.5 1007.1 L 954.8 1008.5 L 994.9 999.0 L 993.6 993.8 L 949.2 1004.6 Z" fill="#d4ebbd"/>
+<path d="M 103.8 612.2 L 156.5 565.5 L 156.8 573.4 L 153.0 579.3 L 114.4 614.1 L 103.8 612.2 Z" fill="#d4ebbd"/>
+<path d="M 407.6 333.4 L 415.3 341.8 L 329.6 418.5 L 294.6 380.0 L 491.0 204.2 L 518.3 234.3 L 407.6 333.4 Z" fill="#c6e5a8"/>
+<path d="M 878.9 506.3 L 1001.0 980.3 L 1009.2 979.0 L 886.7 504.0 L 878.9 506.3 Z" fill="#b5d99a"/>
+<path d="M 378.5 656.7 L 421.3 706.1 L 456.9 675.6 L 414.1 626.2 L 378.5 656.7 Z" fill="#9fd27f" stroke="#ffffff" stroke-width="1.6"/>
+<path d="M 762.8 925.7 L 705.3 976.5 L 734.3 1008.9 L 791.8 958.0 L 762.8 925.7 Z" fill="#9fd27f" stroke="#ffffff" stroke-width="1.6"/>
+<path d="M 744.5 1240.5 L 774.9 1274.9 L 763.8 1285.0 L 759.4 1288.9 L 771.3 1301.5 L 784.4 1315.5 L 798.5 1302.9 L 819.8 1283.9 L 761.7 1219.0 L 744.5 1240.5 Z" fill="#e6e3dc" stroke="#d2cdc2" stroke-width="1"/>
+<path d="M 978.7 1219.5 L 1009.6 1199.8 L 1038.8 1245.2 L 1020.4 1256.9 L 1007.8 1264.8 L 978.7 1219.5 Z" fill="#9fd27f" stroke="#ffffff" stroke-width="1.6"/>
+<path d="M 675.1 963.9 L 682.0 973.6 L 686.9 985.1 L 689.3 997.3 L 689.1 1009.7 L 686.4 1021.8 L 681.1 1033.1 L 673.6 1043.0 L 664.2 1051.2 L 653.2 1057.2 L 641.3 1060.9 L 628.8 1062.0 L 616.4 1060.5 L 604.6 1056.5 L 593.8 1050.2 L 585.1 1042.1 L 490.4 934.5 L 483.5 924.8 L 478.6 913.4 L 476.2 901.2 L 476.4 888.8 L 479.1 876.6 L 484.4 865.4 L 491.9 855.4 L 501.3 847.2 L 512.3 841.2 L 524.2 837.5 L 536.7 836.4 L 549.1 837.9 L 561.0 841.9 L 571.7 848.3 L 580.4 856.3 L 675.1 963.9 Z" fill="#a9d58c" stroke="#e39a73" stroke-width="9" stroke-linejoin="round"/>
+<path d="M 675.1 963.9 L 682.0 973.6 L 686.9 985.1 L 689.3 997.3 L 689.1 1009.7 L 686.4 1021.8 L 681.1 1033.1 L 673.6 1043.0 L 664.2 1051.2 L 653.2 1057.2 L 641.3 1060.9 L 628.8 1062.0 L 616.4 1060.5 L 604.6 1056.5 L 593.8 1050.2 L 585.1 1042.1 L 490.4 934.5 L 483.5 924.8 L 478.6 913.4 L 476.2 901.2 L 476.4 888.8 L 479.1 876.6 L 484.4 865.4 L 491.9 855.4 L 501.3 847.2 L 512.3 841.2 L 524.2 837.5 L 536.7 836.4 L 549.1 837.9 L 561.0 841.9 L 571.7 848.3 L 580.4 856.3 L 675.1 963.9 Z" fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="6,5" opacity="0.8"/>
+<path d="M 46.5 551.6 L 7.2 586.4 L 56.6 641.5 L 90.5 611.8 L 81.0 601.9 L 83.5 595.1 L 46.5 551.6 Z" fill="#e6e3dc" stroke="#d2cdc2" stroke-width="1"/>
+<path d="M -243.0 -897.0 L -221.4 -872.8 L -205.7 -855.3 L -144.4 -786.9 L -105.5 -743.6 L -72.5 -706.9 L 6.2 -619.2 L 147.1 -462.0 L 313.1 -276.7 L 341.9 -244.9 L 464.7 -108.0 L 495.9 -73.2 L 500.6 -68.0 L 656.9 106.2" fill="none" stroke="#d9d3c6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 745.1 1183.1 L 769.2 1209.5 L 843.7 1291.5 L 883.4 1335.2 L 903.8 1357.7 L 938.6 1395.9 L 957.8 1417.1 L 1042.0 1509.7 L 1045.1 1513.1 L 1050.1 1518.6 L 1109.9 1584.4 L 1191.0 1673.7 L 1193.3 1676.2 L 1292.9 1785.7 L 1311.4 1806.2 L 1344.1 1842.1 L 1454.3 1963.4 L 1468.0 1978.5" fill="none" stroke="#d9d3c6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -68.2 833.6 L -39.8 808.0 L 153.6 634.2" fill="none" stroke="#f2b453" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -90.5 853.6 L -52.8 895.3 L 13.3 968.4 L 116.0 1082.1 L 258.0 1239.3 L 424.8 1424.2 L 439.4 1440.1 L 457.5 1460.1 L 483.2 1488.7 L 613.8 1633.3 L 723.1 1754.2 L 747.2 1780.9 L 873.0 1920.1 L 1044.4 2109.9 L 1056.1 2122.8 L 1200.2 2282.4 L 1219.8 2304.1 L 1234.7 2320.6 L 1358.6 2457.8 L 1372.5 2473.1 L 1388.9 2491.3 L 1532.7 2650.6 L 1651.2 2781.7 L 1661.9 2793.5" fill="none" stroke="#f6cf7b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 64.1 163.3 L 80.6 181.5 L 183.2 295.2" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 105.9 57.0 L 222.5 186.0" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 802.0 403.6 L 772.0 430.8 L 737.6 462.1 L 665.5 527.5 L 661.2 531.4 L 602.1 585.1 L 595.4 591.1 L 535.9 645.2 L 500.4 677.3" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 361.2 898.2 L 208.0 726.1 L 205.2 714.7 L 202.3 694.2 L 201.0 687.5 L 195.8 680.8 L 175.3 657.3 L 170.0 651.6 L 153.6 634.2" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 942.4 1022.3 L 937.4 1004.5" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 772.0 430.8 L 793.6 463.9 L 800.7 473.9 L 814.1 532.9 L 817.3 551.3 L 826.5 591.9 L 826.5 610.9 L 822.9 628.8 L 813.3 657.8 L 796.6 672.1 L 749.9 713.8" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 257.1 403.0 L 262.6 398.1 L 280.0 382.6" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 109.8 498.9 L 119.3 472.7 L 137.7 421.4 L 173.1 323.3 L 183.2 295.2 L 211.1 217.8 L 222.5 186.0 L 241.7 132.8 L 261.4 77.9 L 291.6 -6.0 L 304.0 -40.5" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 27.2 298.9 L 137.7 421.4" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 565.6 122.0 L 604.2 86.8" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 127.7 518.4 L 109.8 498.9 L -26.8 346.9 L -104.7 260.3 L -128.5 233.8 L -154.6 204.7 L -195.2 159.5 L -229.0 121.4 L -260.4 87.0 L -267.6 79.2 L -302.3 40.3 L -352.6 -15.6 L -363.0 -27.2 L -378.5 -44.4 L -469.9 -146.1 L -499.1 -178.5 L -720.0 -424.3 L -739.5 -445.4" fill="none" stroke="#d9d3c6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1130.1 915.5 L 1073.7 929.7 L 1028.3 755.3 L 982.0 577.6 L 972.8 542.2 L 943.1 428.0 L 935.6 399.1 L 902.5 267.7 L 842.7 200.6 L 808.1 161.8" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 520.3 1171.0 L 511.6 1158.1 L 509.3 1145.7 L 454.9 1081.7 L 429.3 1050.4 L 422.4 1027.3 L 416.2 1007.0 L 416.9 992.8 L 414.9 958.5 L 379.8 919.7 L 361.2 898.2" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 914.8 594.0 L 939.2 588.2 L 982.0 577.6" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 959.8 772.2 L 985.0 766.0 L 1028.3 755.3" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 937.4 1004.5 L 884.1 797.7" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 200.7 549.0 L 175.3 570.9" fill="none" stroke="#f2b453" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 961.1 1102.4 L 956.7 1096.6 L 923.5 1055.6 L 906.7 1037.1" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1171.8 1996.3 L 1120.4 1939.5 L 1049.0 1860.5 L 1021.1 1829.6 L 875.1 1668.1 L 813.5 1599.9 L 753.4 1532.7 L 741.7 1520.5 L 712.2 1487.8 L 709.4 1484.7 L 690.6 1463.9 L 667.2 1438.1 L 642.6 1410.8 L 770.4 1296.4 L 731.7 1253.7 L 702.6 1221.5" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 138.4 1062.3 L 116.0 1082.1" fill="none" stroke="#f6cf7b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1037.6 -46.6 L 1125.5 72.3 L 955.6 207.3 L 989.9 265.5" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 827.7 981.9 L 699.4 1095.5" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 722.5 1159.1 L 623.5 1144.5" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 699.4 1095.5 L 722.5 1159.1 L 745.1 1183.1" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 623.5 1144.5 L 550.9 1072.8 L 528.5 1044.1 L 462.3 971.5" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 109.8 498.9 L 63.1 539.2 L 32.4 565.9 L 67.9 606.5 L 82.2 628.7 L 94.8 644.0" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 116.0 1082.1 L 98.8 1092.4 L 54.4 1118.8 L 24.5 1145.3" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 280.4 1219.3 L 258.0 1239.3" fill="none" stroke="#f6cf7b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 258.0 1239.3 L 241.6 1249.3 L 198.7 1275.5 L 197.6 1277.4 L 168.0 1303.8" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 829.8 211.2 L 808.5 230.1" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 842.7 200.6 L 829.8 211.2" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 869.8 415.5 L 893.2 409.7 L 935.6 399.1" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 808.5 230.1 L 798.8 239.0 L 786.0 250.4" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 512.1 1194.2 L 569.8 1259.7 L 577.2 1268.1 L 587.6 1279.7 L 610.1 1304.9" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 656.9 106.2 L 673.0 124.2 L 682.8 135.1 L 687.1 139.9 L 694.7 148.2 L 709.4 164.8 L 786.0 250.4 L 844.8 316.1 L 855.0 357.8 L 869.8 415.5 L 914.8 594.0 L 959.8 772.2 L 1017.2 986.6 L 1021.7 1001.9" fill="none" stroke="#d9d3c6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 257.1 403.0 L 145.7 502.3 L 127.7 518.4" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 843.7 1291.5 L 836.6 1297.8 L 778.1 1350.2" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 471.4 1430.8 L 501.2 1403.8 L 610.1 1304.9 L 702.6 1221.5 L 745.1 1183.1" fill="none" stroke="#d9d3c6" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1021.7 1001.9 L 1066.9 990.2 L 1144.9 970.1 L 1185.7 959.6 L 1234.6 947.0 L 1476.7 884.6 L 1509.9 876.1" fill="none" stroke="#d9d3c6" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 788.3 285.4 L 764.2 306.7 L 761.4 310.7 L 760.5 312.7 L 761.0 315.3 L 784.2 343.8 L 806.8 371.4 L 812.7 374.8 L 821.7 374.8 L 838.6 371.9" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 802.0 403.6 L 838.6 371.9 L 855.0 357.8" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 623.5 1144.5 L 592.5 1174.1" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 246.0 -231.6 L 319.0 -150.8 L 325.4 -143.8 L 420.2 -38.9 L 427.6 -30.7 L 441.8 -15.0 L 455.3 -0.1 L 497.3 46.4 L 565.6 122.0 L 497.5 182.7 L 473.1 155.8 L 356.4 259.9 L 351.6 264.2" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 662.3 651.5 L 602.1 585.1" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 598.2 306.9 L 616.9 327.8 L 656.0 371.4 L 737.6 462.1 L 763.4 491.1 L 817.3 551.3" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 961.1 1102.4 L 973.2 1093.2 L 1068.2 1069.2 L 1088.5 1064.1 L 1116.2 1057.0 L 1254.4 1022.1 L 1270.2 1018.1 L 1387.1 988.5 L 1442.7 974.5" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 856.2 1196.4 L 954.4 1108.4 L 961.1 1102.4" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1246.8 1626.5 L 1099.9 1457.4 L 1110.8 1446.3 L 1086.6 1418.2 L 977.9 1300.7 L 973.6 1295.9 L 956.5 1310.6 L 933.2 1284.0 L 856.2 1196.4" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 182.1 1319.7 L 211.9 1293.3 L 245.6 1253.8 L 258.0 1239.3" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 40.9 1163.5 L 70.8 1137.0 L 103.4 1097.4 L 116.0 1082.1" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 808.1 161.8 L 877.8 98.5" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1067.0 2089.9 L 895.1 1899.6 L 769.8 1761.0 L 745.7 1734.3 L 636.4 1613.3 L 505.5 1468.5 L 471.4 1430.8 L 447.2 1404.0 L 280.4 1219.3 L 138.4 1062.3" fill="none" stroke="#f6cf7b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 745.1 1183.1 L 906.7 1037.1 L 942.4 1022.3" fill="none" stroke="#d9d3c6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 942.4 1022.3 L 1004.7 1006.3 L 1021.7 1001.9" fill="none" stroke="#d9d3c6" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 461.2 799.3 L 389.1 864.1 L 382.7 878.2 L 361.2 898.2" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 382.7 878.2 L 393.5 889.6 L 397.8 909.9 L 423.9 938.6 L 443.7 948.7 L 462.3 971.5" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 462.3 971.5 L 416.9 992.8" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 241.7 132.8 L 318.4 217.8" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 351.6 264.2 L 331.9 281.7 L 229.9 372.8 L 257.1 403.0" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 280.0 382.6 L 311.2 417.4 L 327.7 435.3" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 327.7 435.3 L 200.7 549.0" fill="none" stroke="#f2b453" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 153.6 634.2 L 197.1 595.2" fill="none" stroke="#f2b453" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 598.1 235.6 L 667.5 172.4 L 694.7 148.2" fill="none" stroke="#f2b453" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 197.1 595.2 L 189.9 587.2 L 185.2 582.0 L 175.3 570.9" fill="none" stroke="#d9d3c6" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 94.8 644.0 L -62.8 783.6 L -90.9 808.7" fill="none" stroke="#f2b453" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 673.0 124.2 L 646.0 148.5 L 327.7 435.3" fill="none" stroke="#f2b453" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 356.5 269.6 L 351.6 264.2" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 197.1 595.2 L 222.6 572.2" fill="none" stroke="#f2b453" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 175.3 570.9 L 159.8 553.6" fill="none" stroke="#d9d3c6" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 159.8 553.6 L 127.7 518.4" fill="none" stroke="#d9d3c6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 222.6 572.2 L 598.1 235.6" fill="none" stroke="#f2b453" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 512.1 1194.2 L 413.8 1281.8 L 473.5 1345.6 L 569.8 1259.7" fill="none" stroke="#ddd7ca" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 175.3 570.9 L 94.8 644.0" fill="none" stroke="#f2b453" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 836.3 -22.8 L 693.0 106.2 L 673.0 124.2" fill="none" stroke="#f2b453" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 138.4 1062.3 L -30.4 875.4 L -68.2 833.6" fill="none" stroke="#f6cf7b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 694.7 148.2 L 714.7 130.2 L 820.5 35.1" fill="none" stroke="#f2b453" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -243.0 -897.0 L -221.4 -872.8 L -205.7 -855.3 L -144.4 -786.9 L -105.5 -743.6 L -72.5 -706.9 L 6.2 -619.2 L 147.1 -462.0 L 313.1 -276.7 L 341.9 -244.9 L 464.7 -108.0 L 495.9 -73.2 L 500.6 -68.0 L 656.9 106.2" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 745.1 1183.1 L 769.2 1209.5 L 843.7 1291.5 L 883.4 1335.2 L 903.8 1357.7 L 938.6 1395.9 L 957.8 1417.1 L 1042.0 1509.7 L 1045.1 1513.1 L 1050.1 1518.6 L 1109.9 1584.4 L 1191.0 1673.7 L 1193.3 1676.2 L 1292.9 1785.7 L 1311.4 1806.2 L 1344.1 1842.1 L 1454.3 1963.4 L 1468.0 1978.5" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -68.2 833.6 L -39.8 808.0 L 153.6 634.2" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -90.5 853.6 L -52.8 895.3 L 13.3 968.4 L 116.0 1082.1 L 258.0 1239.3 L 424.8 1424.2 L 439.4 1440.1 L 457.5 1460.1 L 483.2 1488.7 L 613.8 1633.3 L 723.1 1754.2 L 747.2 1780.9 L 873.0 1920.1 L 1044.4 2109.9 L 1056.1 2122.8 L 1200.2 2282.4 L 1219.8 2304.1 L 1234.7 2320.6 L 1358.6 2457.8 L 1372.5 2473.1 L 1388.9 2491.3 L 1532.7 2650.6 L 1651.2 2781.7 L 1661.9 2793.5" fill="none" stroke="#ffffff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 64.1 163.3 L 80.6 181.5 L 183.2 295.2" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 105.9 57.0 L 222.5 186.0" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 802.0 403.6 L 772.0 430.8 L 737.6 462.1 L 665.5 527.5 L 661.2 531.4 L 602.1 585.1 L 595.4 591.1 L 535.9 645.2 L 500.4 677.3" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 361.2 898.2 L 208.0 726.1 L 205.2 714.7 L 202.3 694.2 L 201.0 687.5 L 195.8 680.8 L 175.3 657.3 L 170.0 651.6 L 153.6 634.2" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 942.4 1022.3 L 937.4 1004.5" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 772.0 430.8 L 793.6 463.9 L 800.7 473.9 L 814.1 532.9 L 817.3 551.3 L 826.5 591.9 L 826.5 610.9 L 822.9 628.8 L 813.3 657.8 L 796.6 672.1 L 749.9 713.8" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 257.1 403.0 L 262.6 398.1 L 280.0 382.6" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 109.8 498.9 L 119.3 472.7 L 137.7 421.4 L 173.1 323.3 L 183.2 295.2 L 211.1 217.8 L 222.5 186.0 L 241.7 132.8 L 261.4 77.9 L 291.6 -6.0 L 304.0 -40.5" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 27.2 298.9 L 137.7 421.4" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 565.6 122.0 L 604.2 86.8" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 127.7 518.4 L 109.8 498.9 L -26.8 346.9 L -104.7 260.3 L -128.5 233.8 L -154.6 204.7 L -195.2 159.5 L -229.0 121.4 L -260.4 87.0 L -267.6 79.2 L -302.3 40.3 L -352.6 -15.6 L -363.0 -27.2 L -378.5 -44.4 L -469.9 -146.1 L -499.1 -178.5 L -720.0 -424.3 L -739.5 -445.4" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1130.1 915.5 L 1073.7 929.7 L 1028.3 755.3 L 982.0 577.6 L 972.8 542.2 L 943.1 428.0 L 935.6 399.1 L 902.5 267.7 L 842.7 200.6 L 808.1 161.8" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 520.3 1171.0 L 511.6 1158.1 L 509.3 1145.7 L 454.9 1081.7 L 429.3 1050.4 L 422.4 1027.3 L 416.2 1007.0 L 416.9 992.8 L 414.9 958.5 L 379.8 919.7 L 361.2 898.2" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 914.8 594.0 L 939.2 588.2 L 982.0 577.6" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 959.8 772.2 L 985.0 766.0 L 1028.3 755.3" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 937.4 1004.5 L 884.1 797.7" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 200.7 549.0 L 175.3 570.9" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 961.1 1102.4 L 956.7 1096.6 L 923.5 1055.6 L 906.7 1037.1" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1171.8 1996.3 L 1120.4 1939.5 L 1049.0 1860.5 L 1021.1 1829.6 L 875.1 1668.1 L 813.5 1599.9 L 753.4 1532.7 L 741.7 1520.5 L 712.2 1487.8 L 709.4 1484.7 L 690.6 1463.9 L 667.2 1438.1 L 642.6 1410.8 L 770.4 1296.4 L 731.7 1253.7 L 702.6 1221.5" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 138.4 1062.3 L 116.0 1082.1" fill="none" stroke="#ffffff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1037.6 -46.6 L 1125.5 72.3 L 955.6 207.3 L 989.9 265.5" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 827.7 981.9 L 699.4 1095.5" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 722.5 1159.1 L 623.5 1144.5" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 699.4 1095.5 L 722.5 1159.1 L 745.1 1183.1" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 623.5 1144.5 L 550.9 1072.8 L 528.5 1044.1 L 462.3 971.5" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 109.8 498.9 L 63.1 539.2 L 32.4 565.9 L 67.9 606.5 L 82.2 628.7 L 94.8 644.0" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 116.0 1082.1 L 98.8 1092.4 L 54.4 1118.8 L 24.5 1145.3" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 280.4 1219.3 L 258.0 1239.3" fill="none" stroke="#ffffff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 258.0 1239.3 L 241.6 1249.3 L 198.7 1275.5 L 197.6 1277.4 L 168.0 1303.8" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 829.8 211.2 L 808.5 230.1" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 842.7 200.6 L 829.8 211.2" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 869.8 415.5 L 893.2 409.7 L 935.6 399.1" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 808.5 230.1 L 798.8 239.0 L 786.0 250.4" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 512.1 1194.2 L 569.8 1259.7 L 577.2 1268.1 L 587.6 1279.7 L 610.1 1304.9" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 656.9 106.2 L 673.0 124.2 L 682.8 135.1 L 687.1 139.9 L 694.7 148.2 L 709.4 164.8 L 786.0 250.4 L 844.8 316.1 L 855.0 357.8 L 869.8 415.5 L 914.8 594.0 L 959.8 772.2 L 1017.2 986.6 L 1021.7 1001.9" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 257.1 403.0 L 145.7 502.3 L 127.7 518.4" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 843.7 1291.5 L 836.6 1297.8 L 778.1 1350.2" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 471.4 1430.8 L 501.2 1403.8 L 610.1 1304.9 L 702.6 1221.5 L 745.1 1183.1" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1021.7 1001.9 L 1066.9 990.2 L 1144.9 970.1 L 1185.7 959.6 L 1234.6 947.0 L 1476.7 884.6 L 1509.9 876.1" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 788.3 285.4 L 764.2 306.7 L 761.4 310.7 L 760.5 312.7 L 761.0 315.3 L 784.2 343.8 L 806.8 371.4 L 812.7 374.8 L 821.7 374.8 L 838.6 371.9" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 802.0 403.6 L 838.6 371.9 L 855.0 357.8" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 623.5 1144.5 L 592.5 1174.1" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 246.0 -231.6 L 319.0 -150.8 L 325.4 -143.8 L 420.2 -38.9 L 427.6 -30.7 L 441.8 -15.0 L 455.3 -0.1 L 497.3 46.4 L 565.6 122.0 L 497.5 182.7 L 473.1 155.8 L 356.4 259.9 L 351.6 264.2" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 662.3 651.5 L 602.1 585.1" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 598.2 306.9 L 616.9 327.8 L 656.0 371.4 L 737.6 462.1 L 763.4 491.1 L 817.3 551.3" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 961.1 1102.4 L 973.2 1093.2 L 1068.2 1069.2 L 1088.5 1064.1 L 1116.2 1057.0 L 1254.4 1022.1 L 1270.2 1018.1 L 1387.1 988.5 L 1442.7 974.5" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 856.2 1196.4 L 954.4 1108.4 L 961.1 1102.4" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1246.8 1626.5 L 1099.9 1457.4 L 1110.8 1446.3 L 1086.6 1418.2 L 977.9 1300.7 L 973.6 1295.9 L 956.5 1310.6 L 933.2 1284.0 L 856.2 1196.4" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 182.1 1319.7 L 211.9 1293.3 L 245.6 1253.8 L 258.0 1239.3" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 40.9 1163.5 L 70.8 1137.0 L 103.4 1097.4 L 116.0 1082.1" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 808.1 161.8 L 877.8 98.5" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1067.0 2089.9 L 895.1 1899.6 L 769.8 1761.0 L 745.7 1734.3 L 636.4 1613.3 L 505.5 1468.5 L 471.4 1430.8 L 447.2 1404.0 L 280.4 1219.3 L 138.4 1062.3" fill="none" stroke="#ffffff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 745.1 1183.1 L 906.7 1037.1 L 942.4 1022.3" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 942.4 1022.3 L 1004.7 1006.3 L 1021.7 1001.9" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 461.2 799.3 L 389.1 864.1 L 382.7 878.2 L 361.2 898.2" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 382.7 878.2 L 393.5 889.6 L 397.8 909.9 L 423.9 938.6 L 443.7 948.7 L 462.3 971.5" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 462.3 971.5 L 416.9 992.8" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 241.7 132.8 L 318.4 217.8" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 351.6 264.2 L 331.9 281.7 L 229.9 372.8 L 257.1 403.0" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 280.0 382.6 L 311.2 417.4 L 327.7 435.3" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 327.7 435.3 L 200.7 549.0" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 153.6 634.2 L 197.1 595.2" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 598.1 235.6 L 667.5 172.4 L 694.7 148.2" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 197.1 595.2 L 189.9 587.2 L 185.2 582.0 L 175.3 570.9" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 94.8 644.0 L -62.8 783.6 L -90.9 808.7" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 673.0 124.2 L 646.0 148.5 L 327.7 435.3" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 356.5 269.6 L 351.6 264.2" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 197.1 595.2 L 222.6 572.2" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 175.3 570.9 L 159.8 553.6" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 159.8 553.6 L 127.7 518.4" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 222.6 572.2 L 598.1 235.6" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 512.1 1194.2 L 413.8 1281.8 L 473.5 1345.6 L 569.8 1259.7" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 175.3 570.9 L 94.8 644.0" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 836.3 -22.8 L 693.0 106.2 L 673.0 124.2" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 138.4 1062.3 L -30.4 875.4 L -68.2 833.6" fill="none" stroke="#ffffff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 694.7 148.2 L 714.7 130.2 L 820.5 35.1" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 221.9 926.4 L 288.3 1000.5 L 394.1 1120.6 L 404.9 1132.8 L 453.5 1141.8" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 454.9 1081.7 L 453.5 1141.8 L 449.2 1197.4" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 390.7 1215.7 L 404.9 1132.8" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 616.9 327.8 L 561.6 377.0 L 533.6 401.9" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 39.2 893.5 L 155.1 903.4" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 367.8 930.1 L 316.4 925.9 L 227.9 918.8" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 219.5 1061.4 L 214.5 932.1" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 367.8 930.1 L 288.3 1000.5 L 219.5 1061.4" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 192.0 859.7 L 199.8 860.1 L 207.7 862.1 L 211.2 863.6 L 214.3 865.3 L 220.1 869.4 L 225.5 875.3 L 229.8 882.4 L 232.4 889.8 L 233.4 897.3 L 232.7 906.4 L 230.2 914.4 L 227.9 918.8 L 226.2 921.4 L 221.9 926.4 L 221.2 927.1 L 215.1 931.8 L 214.5 932.1 L 208.3 935.2 L 200.6 937.3 L 193.5 937.8 L 185.7 936.9 L 178.5 934.6 L 171.7 930.9 L 165.6 925.7 L 161.0 919.9 L 157.7 913.5 L 155.5 906.4 L 155.1 903.4 L 154.8 899.7 L 155.3 892.2 L 157.1 885.5 L 160.3 878.8 L 164.1 873.5 L 169.2 868.5 L 175.3 864.5 L 183.3 861.2 L 192.0 859.7" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 602.6 1265.6 L 588.9 1249.9 L 520.3 1171.0" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 749.9 713.8 L 594.9 712.0" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 219.5 1061.4 L 204.6 1076.2" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 879.6 1023.7 L 835.0 975.6 L 768.6 904.2 L 665.1 789.5 L 594.9 712.0 L 578.9 693.6 L 535.9 645.2 L 522.6 631.6 L 410.9 507.8" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 367.8 930.1 L 379.8 919.7" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 803.7 1064.2 L 816.5 1078.3" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 578.9 693.6 L 461.2 799.3" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 461.2 799.3 L 404.8 733.3 L 522.6 631.6" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1000.9 990.4 L 984.2 992.1 L 937.4 1004.5 L 879.6 1023.7" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 879.6 1023.7 L 816.5 1078.3 L 722.5 1159.1" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 665.1 789.5 L 749.9 713.8" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 595.4 591.1 L 539.7 529.8 L 605.9 470.6 L 661.2 531.4" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 763.4 491.1 L 793.6 463.9" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 238.5 589.8 L 241.4 593.2 L 254.5 607.6 L 274.3 629.4" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 561.6 377.0 L 635.5 389.4 L 656.0 371.4" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 371.0 503.8 L 390.8 525.7" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 467.4 419.9 L 371.0 503.8 L 254.5 607.6" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 208.0 726.1 L 209.3 778.9 L 211.2 863.6" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 485.9 441.0 L 410.9 507.8 L 390.8 525.7 L 274.3 629.4 L 292.1 648.9 L 216.2 718.5 L 208.0 726.1" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 577.5 283.8 L 581.1 287.8 L 598.2 306.9" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 533.6 401.9 L 537.1 406.1 L 536.5 413.3 L 498.9 446.0 L 491.3 447.1 L 485.9 441.0 L 467.4 419.9" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 367.7 1466.0 L 211.9 1293.3 L 197.6 1277.4 L 70.8 1137.0 L 54.4 1118.8 L -105.8 942.3" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 185.1 530.8 L 200.7 549.0 L 210.7 559.1 L 215.4 564.2 L 222.6 572.2 L 238.5 589.8" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1000.9 990.4 L 1017.2 986.6 L 1040.3 980.4" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 693.2 179.4 L 788.3 285.4 L 811.6 321.5 L 838.6 371.9 L 853.3 420.7 L 849.9 451.5 L 858.7 483.8 L 873.3 491.2 L 1000.9 990.4" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1482.8 908.6 L 1373.0 935.9 L 1240.0 969.1 L 1185.7 982.6 L 1072.8 1010.8 L 1072.8 1010.8 L 1010.5 1026.8 L 958.1 1040.2 L 937.8 1047.1 L 923.5 1055.6" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 170.0 651.6 L 238.5 589.8 L 494.4 358.9 L 577.5 283.8 L 682.5 189.0 L 693.2 179.4 L 709.4 164.8 L 722.1 153.4 L 729.6 146.6 L 835.2 51.4 L 1002.4 -99.5 L 1127.0 -212.0 L 1137.6 -221.5 L 1162.0 -243.5 L 1178.0 -257.9 L 1340.1 -403.3" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 682.5 189.0 L 667.5 172.4 L 660.1 164.2 L 655.7 159.4 L 646.0 148.5 L 629.9 130.7" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 409.9 328.5 L 375.8 290.6" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -77.9 767.5 L 82.2 628.7 L 159.8 553.6 L 177.7 537.5 L 185.1 530.8 L 311.2 417.4 L 409.9 328.5 L 504.7 242.5 L 629.9 130.7" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 629.9 130.7 L 643.7 118.2 L 656.9 106.2 L 669.5 94.9" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 722.5 1159.1 L 602.6 1265.6 L 587.6 1279.7 L 477.0 1377.1" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 421.5 1221.6 L 390.7 1215.7 L 378.5 1218.5 L 368.4 1225.3 L 357.3 1244.8" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 676.9 88.3 L 693.0 106.2 L 702.9 117.1 L 707.2 121.9 L 714.7 130.2 L 729.6 146.6" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -230.6 -864.8 L -209.8 -841.5 L -196.5 -826.6 L -117.3 -733.0 L 134.8 -451.0 L 293.2 -273.9 L 300.5 -265.6 L 371.6 -186.2 L 487.7 -56.4 L 610.6 81.1 L 643.7 118.2" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 535.3 1441.4 L 547.7 1417.0 L 557.1 1408.7 L 731.7 1253.7 L 762.3 1215.5 L 769.2 1209.5 L 780.4 1199.6 L 791.1 1172.8 L 923.5 1055.6" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 954.4 1108.4 L 932.1 1231.4 L 936.1 1281.6" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 933.2 1284.0 L 936.1 1281.6 L 999.5 1226.7" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 762.3 1215.5 L 806.8 1264.9 L 821.5 1281.1" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1167.4 469.6 L 1087.8 454.9 L 1056.5 449.2 L 943.1 428.0" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -703.5 -439.1 L -597.8 -322.0 L -464.1 -173.7 L -335.6 -31.2 L -211.7 106.0 L -174.4 147.3 L -94.7 235.6 L -86.8 244.4 L -8.6 330.8 L 119.3 472.7 L 145.7 502.3 L 177.7 537.5" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 827.7 981.9 L 835.0 975.6" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1040.3 980.4 L 985.0 766.0 L 939.2 588.2 L 893.2 409.7 L 868.8 315.1" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 973.6 1295.9 L 999.5 1226.7 L 1015.5 1183.8 L 1029.1 1147.4" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 513.3 380.8 L 598.2 306.9" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 811.6 321.5 L 784.2 343.8" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1085.1 1132.2 L 1029.1 1147.4" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 497.5 182.7 L 481.3 206.7 L 479.7 210.0 L 480.1 211.9 L 499.5 236.8 L 504.7 242.5" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 27.2 298.9 L 142.8 327.6 L 173.1 323.3" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 137.7 421.4 L 257.1 403.0" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 467.4 419.9 L 478.8 410.0 L 495.7 395.2 L 513.3 380.8" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 513.3 380.8 L 510.0 377.1 L 494.4 358.9" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 594.9 712.0 L 662.3 651.5" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1056.5 449.2 L 1006.3 463.0 L 972.8 542.2" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 956.7 1096.6 L 966.7 1069.7 L 958.1 1040.2" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 868.8 315.1 L 798.8 239.0 L 722.1 153.4" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 796.6 672.1 L 665.5 527.5" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 477.0 1377.1 L 357.3 1244.8 L 204.6 1076.2 L 39.2 893.5 L -1.4 848.6 L -23.1 825.8" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1015.5 1183.8 L 961.1 1102.4" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 780.4 1199.6 L 814.8 1238.2" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 411.8 1436.5 L 409.5 1433.9 L 262.5 1272.3 L 245.6 1253.8 L 241.6 1249.3 L 230.3 1236.9 L 117.5 1112.9 L 103.4 1097.4 L 98.8 1092.4 L 79.8 1071.5 L -66.3 910.9 L -68.1 908.8" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1029.1 1147.4 L 1069.9 1074.6" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 973.2 1093.2 L 1029.1 1147.4 L 1117.4 1254.4" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 902.5 267.7 L 908.3 188.1 L 1029.1 -38.9" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 173.1 323.3 L 252.5 311.9 L 331.9 281.7" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 497.3 46.4 L 409.7 124.0 L 335.6 127.9 L 241.7 132.8" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 337.8 -3.1 L 328.3 5.2 L 335.6 127.9 L 342.4 244.4" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 375.8 290.6 L 356.5 269.6" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 821.5 1281.1 L 836.6 1297.8 L 876.1 1341.7 L 896.4 1364.3 L 909.8 1379.1 L 930.8 1402.5 L 949.9 1423.8 L 1036.9 1520.4 L 1184.3 1684.1 L 1283.4 1794.2 L 1302.1 1815.0 L 1334.4 1850.8 L 1444.1 1972.7" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 209.3 778.9 L 294.1 884.8 L 302.5 911.0 L 316.4 925.9" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 770.4 1296.4 L 806.8 1264.9" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 80.6 181.5 L 175.8 208.0 L 211.1 217.8" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 175.8 208.0 L 69.1 89.8" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 142.8 327.6 L 25.5 197.6" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 356.4 259.9 L 342.4 244.4 L 318.4 217.8" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 241.7 132.8 L 106.3 -17.1" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -23.1 825.8 L -0.3 805.2 L 150.2 669.4" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 150.2 669.4 L 170.0 651.6" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 665.0 213.0 L 676.0 238.0 L 683.0 262.0" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 683.0 262.0 L 662.0 292.0 L 638.0 314.0 L 617.0 328.0" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 683.0 262.0 L 720.0 266.0 L 762.0 260.0" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 301.9 49.9 L 279.0 113.4 L 279.0 112.1 L 301.9 48.5 Z M 279.0 113.4 L 268.6 109.8 L 268.6 108.4 L 279.0 112.1 Z M 268.6 109.8 L 291.6 46.1 L 291.6 44.7 L 268.6 108.4 Z M 291.6 46.1 L 301.9 49.9 L 301.9 48.5 L 291.6 44.7 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 301.9 48.5 L 279.0 112.1 L 268.6 108.4 L 291.6 44.7 L 301.9 48.5 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 852.5 173.6 L 862.0 166.0 L 862.0 164.7 L 852.5 172.2 Z M 862.0 166.0 L 851.5 153.0 L 851.5 151.6 L 862.0 164.7 Z M 851.5 153.0 L 842.0 160.6 L 842.0 159.3 L 851.5 151.6 Z M 842.0 160.6 L 852.5 173.6 L 852.5 172.2 L 842.0 159.3 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 852.5 172.2 L 862.0 164.7 L 851.5 151.6 L 842.0 159.3 L 852.5 172.2 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 84.6 90.6 L 105.1 72.4 L 105.1 65.6 L 84.6 83.9 Z M 105.1 72.4 L 212.5 191.3 L 212.5 184.6 L 105.1 65.6 Z M 212.5 191.3 L 192.0 209.6 L 192.0 202.8 L 212.5 184.6 Z M 192.0 209.6 L 84.6 90.6 L 84.6 83.9 L 192.0 202.8 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 84.6 83.9 L 105.1 65.6 L 212.5 184.6 L 192.0 202.8 L 84.6 83.9 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 969.1 203.2 L 1121.7 83.7 L 1121.7 82.3 L 969.1 201.9 Z M 1121.7 83.7 L 1130.0 96.4 L 1130.0 95.1 L 1121.7 82.3 Z M 1130.0 96.4 L 999.3 200.2 L 999.3 198.9 L 1130.0 95.1 Z M 999.3 200.2 L 979.1 216.3 L 979.1 214.9 L 999.3 198.9 Z M 979.1 216.3 L 969.1 203.2 L 969.1 201.9 L 979.1 214.9 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 969.1 201.9 L 1121.7 82.3 L 1130.0 95.1 L 999.3 198.9 L 979.1 214.9 L 969.1 201.9 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 510.0 223.0 L 514.4 227.6 L 514.4 226.3 L 510.0 221.6 Z M 514.4 227.6 L 505.2 236.1 L 505.2 234.8 L 514.4 226.3 Z M 505.2 236.1 L 500.8 231.5 L 500.8 230.1 L 505.2 234.8 Z M 500.8 231.5 L 510.0 223.0 L 510.0 221.6 L 500.8 230.1 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 510.0 221.6 L 514.4 226.3 L 505.2 234.8 L 500.8 230.1 L 510.0 221.6 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 995.3 224.8 L 1044.0 211.2 L 1044.0 209.8 L 995.3 223.4 Z M 1044.0 211.2 L 1048.2 226.0 L 1048.2 224.7 L 1044.0 209.8 Z M 1048.2 226.0 L 1037.7 229.0 L 1037.7 227.6 L 1048.2 224.7 Z M 1037.7 229.0 L 1049.2 269.6 L 1049.2 268.3 L 1037.7 227.6 Z M 1049.2 269.6 L 1019.9 277.8 L 1019.9 276.5 L 1049.2 268.3 Z M 1019.9 277.8 L 1008.9 239.3 L 1008.9 238.0 L 1019.9 276.5 Z M 1008.9 239.3 L 1000.2 241.8 L 1000.2 240.5 L 1008.9 238.0 Z M 1000.2 241.8 L 995.3 224.8 L 995.3 223.4 L 1000.2 240.5 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 995.3 223.4 L 1044.0 209.8 L 1048.2 224.7 L 1037.7 227.6 L 1049.2 268.3 L 1019.9 276.5 L 1008.9 238.0 L 1000.2 240.5 L 995.3 223.4 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 1000.3 295.0 L 939.7 198.3 L 939.7 197.0 L 1000.3 293.6 Z M 939.7 198.3 L 1096.9 72.5 L 1096.9 71.2 L 939.7 197.0 Z M 1096.9 72.5 L 1085.9 58.0 L 1085.9 56.7 L 1096.9 71.2 Z M 1085.9 58.0 L 1089.6 55.2 L 1089.6 53.8 L 1085.9 56.7 Z M 1089.6 55.2 L 1073.9 34.7 L 1073.9 33.3 L 1089.6 53.8 Z M 1073.9 34.7 L 1031.1 66.3 L 1031.1 64.9 L 1073.9 33.3 Z M 1031.1 66.3 L 1044.8 84.2 L 1044.8 82.9 L 1031.1 64.9 Z M 1044.8 84.2 L 911.7 188.5 L 911.7 187.2 L 1044.8 82.9 Z M 911.7 188.5 L 921.3 203.8 L 921.3 202.5 L 911.7 187.2 Z M 921.3 203.8 L 940.1 233.5 L 940.1 232.2 L 921.3 202.5 Z M 940.1 233.5 L 985.1 304.8 L 985.1 303.5 L 940.1 232.2 Z M 985.1 304.8 L 1000.3 295.0 L 1000.3 293.6 L 985.1 303.5 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 1000.3 293.6 L 939.7 197.0 L 1096.9 71.2 L 1085.9 56.7 L 1089.6 53.8 L 1073.9 33.3 L 1031.1 64.9 L 1044.8 82.9 L 911.7 187.2 L 921.3 202.5 L 940.1 232.2 L 985.1 303.5 L 1000.3 293.6 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 41.0 198.5 L 63.2 178.7 L 63.2 171.9 L 41.0 191.7 Z M 63.2 178.7 L 171.4 298.5 L 171.4 291.8 L 63.2 171.9 Z M 171.4 298.5 L 149.2 318.3 L 149.2 311.5 L 171.4 291.8 Z M 149.2 318.3 L 41.0 198.5 L 41.0 191.7 L 149.2 311.5 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 41.0 191.7 L 63.2 171.9 L 171.4 291.8 L 149.2 311.5 L 41.0 191.7 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 778.5 303.1 L 782.2 307.4 L 782.2 306.1 L 778.5 301.7 Z M 782.2 307.4 L 795.9 323.6 L 795.9 322.3 L 782.2 306.1 Z M 795.9 323.6 L 799.3 327.7 L 799.3 326.3 L 795.9 322.3 Z M 799.3 327.7 L 789.1 336.2 L 789.1 334.9 L 799.3 326.3 Z M 789.1 336.2 L 768.3 311.5 L 768.3 310.2 L 789.1 334.9 Z M 768.3 311.5 L 778.5 303.1 L 778.5 301.7 L 768.3 310.2 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 778.5 301.7 L 782.2 306.1 L 795.9 322.3 L 799.3 326.3 L 789.1 334.9 L 768.3 310.2 L 778.5 301.7 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 802.4 332.0 L 805.4 335.5 L 805.4 334.2 L 802.4 330.7 Z M 805.4 335.5 L 820.1 352.9 L 820.1 351.5 L 805.4 334.2 Z M 820.1 352.9 L 823.0 356.3 L 823.0 355.0 L 820.1 351.5 Z M 823.0 356.3 L 812.8 364.9 L 812.8 363.5 L 823.0 355.0 Z M 812.8 364.9 L 792.2 340.5 L 792.2 339.2 L 812.8 363.5 Z M 792.2 340.5 L 802.4 332.0 L 802.4 330.7 L 792.2 339.2 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 802.4 330.7 L 805.4 334.2 L 820.1 351.5 L 823.0 355.0 L 812.8 363.5 L 792.2 339.2 L 802.4 330.7 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 816.1 238.6 L 837.4 219.7 L 837.4 212.9 L 816.1 231.8 Z M 837.4 219.7 L 855.5 239.8 L 855.5 233.1 L 837.4 212.9 Z M 855.5 239.8 L 881.0 268.2 L 881.0 261.5 L 855.5 233.1 Z M 881.0 268.2 L 897.9 287.0 L 897.9 280.3 L 881.0 261.5 Z M 897.9 287.0 L 904.2 299.0 L 904.2 292.3 L 897.9 280.3 Z M 904.2 299.0 L 909.8 321.2 L 909.8 314.5 L 904.2 292.3 Z M 909.8 321.2 L 917.4 351.3 L 917.4 344.5 L 909.8 314.5 Z M 917.4 351.3 L 926.4 387.0 L 926.4 380.2 L 917.4 344.5 Z M 926.4 387.0 L 898.7 393.9 L 898.7 387.1 L 926.4 380.2 Z M 898.7 393.9 L 876.5 305.9 L 876.5 299.2 L 898.7 387.1 Z M 876.5 305.9 L 816.1 238.6 L 816.1 231.8 L 876.5 299.2 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 816.1 231.8 L 837.4 212.9 L 855.5 233.1 L 881.0 261.5 L 897.9 280.3 L 904.2 292.3 L 909.8 314.5 L 917.4 344.5 L 926.4 380.2 L 898.7 387.1 L 876.5 299.2 L 816.1 231.8 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 1006.6 376.3 L 1110.2 351.3 L 1110.2 347.2 L 1006.6 372.2 Z M 1110.2 351.3 L 1117.3 380.6 L 1117.3 376.6 L 1110.2 347.2 Z M 1117.3 380.6 L 1013.8 405.6 L 1013.8 401.5 L 1117.3 376.6 Z M 1013.8 405.6 L 1006.6 376.3 L 1006.6 372.2 L 1013.8 401.5 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 1006.6 372.2 L 1110.2 347.2 L 1117.3 376.6 L 1013.8 401.5 L 1006.6 372.2 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 748.5 324.8 L 687.4 376.9 L 687.4 375.6 L 748.5 323.4 Z M 687.4 376.9 L 715.4 409.3 L 715.4 408.0 L 687.4 375.6 Z M 715.4 409.3 L 776.5 357.1 L 776.5 355.8 L 715.4 408.0 Z M 776.5 357.1 L 760.2 338.3 L 760.2 336.9 L 776.5 355.8 Z M 760.2 338.3 L 748.5 324.8 L 748.5 323.4 L 760.2 336.9 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 748.5 323.4 L 687.4 375.6 L 715.4 408.0 L 776.5 355.8 L 760.2 336.9 L 748.5 323.4 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 717.4 410.2 L 769.7 366.5 L 769.7 362.4 L 717.4 406.1 Z M 769.7 366.5 L 774.8 372.4 L 774.8 368.4 L 769.7 362.4 Z M 774.8 372.4 L 785.3 363.6 L 785.3 359.5 L 774.8 368.4 Z M 785.3 363.6 L 792.0 371.5 L 792.0 367.4 L 785.3 359.5 Z M 792.0 371.5 L 781.4 380.3 L 781.4 376.2 L 792.0 367.4 Z M 781.4 380.3 L 787.3 387.3 L 787.3 383.2 L 781.4 376.2 Z M 787.3 387.3 L 735.0 431.0 L 735.0 426.9 L 787.3 383.2 Z M 735.0 431.0 L 717.4 410.2 L 717.4 406.1 L 735.0 426.9 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 717.4 406.1 L 769.7 362.4 L 774.8 368.4 L 785.3 359.5 L 792.0 367.4 L 781.4 376.2 L 787.3 383.2 L 735.0 426.9 L 717.4 406.1 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 5.3 333.0 L 26.3 314.3 L 26.3 307.6 L 5.3 326.3 Z M 26.3 314.3 L 129.0 428.1 L 129.0 421.3 L 26.3 307.6 Z M 129.0 428.1 L 108.0 446.8 L 108.0 440.0 L 129.0 421.3 Z M 108.0 446.8 L 56.7 390.0 L 56.7 383.2 L 108.0 440.0 Z M 56.7 390.0 L 5.3 333.0 L 5.3 326.3 L 56.7 383.2 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 5.3 326.3 L 26.3 307.6 L 129.0 421.3 L 108.0 440.0 L 56.7 383.2 L 5.3 326.3 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 140.6 478.7 L 132.7 485.6 L 132.7 482.9 L 140.6 476.0 Z M 132.7 485.6 L 127.3 472.7 L 127.3 470.0 L 132.7 482.9 Z M 127.3 472.7 L 128.0 458.3 L 128.0 455.6 L 127.3 470.0 Z M 128.0 458.3 L 132.6 463.5 L 132.6 460.8 L 128.0 455.6 Z M 132.6 463.5 L 153.7 445.6 L 153.7 442.9 L 132.6 460.8 Z M 153.7 445.6 L 171.5 466.3 L 171.5 463.6 L 153.7 442.9 Z M 171.5 466.3 L 147.4 486.6 L 147.4 483.9 L 171.5 463.6 Z M 147.4 486.6 L 140.6 478.7 L 140.6 476.0 L 147.4 483.9 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 140.6 476.0 L 132.7 482.9 L 127.3 470.0 L 128.0 455.6 L 132.6 460.8 L 153.7 442.9 L 171.5 463.6 L 147.4 483.9 L 140.6 476.0 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 908.6 429.2 L 936.4 422.3 L 936.4 416.9 L 908.6 423.8 Z M 936.4 422.3 L 941.2 441.3 L 941.2 435.9 L 936.4 416.9 Z M 941.2 441.3 L 950.2 477.3 L 950.2 471.9 L 941.2 435.9 Z M 950.2 477.3 L 959.3 513.2 L 959.3 507.8 L 950.2 471.9 Z M 959.3 513.2 L 966.9 543.2 L 966.9 537.8 L 959.3 507.8 Z M 966.9 543.2 L 972.9 567.3 L 972.9 561.9 L 966.9 537.8 Z M 972.9 567.3 L 945.2 574.2 L 945.2 568.8 L 972.9 561.9 Z M 945.2 574.2 L 908.6 429.2 L 908.6 423.8 L 945.2 568.8 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 908.6 423.8 L 936.4 416.9 L 941.2 435.9 L 950.2 471.9 L 959.3 507.8 L 966.9 537.8 L 972.9 561.9 L 945.2 568.8 L 908.6 423.8 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 87.8 531.6 L 70.4 551.3 L 70.4 547.3 L 87.8 527.6 Z M 70.4 551.3 L 70.6 551.5 L 70.6 547.5 L 70.4 547.3 Z M 70.6 551.5 L 60.2 560.8 L 60.2 556.8 L 70.6 547.5 Z M 60.2 560.8 L 61.3 562.1 L 61.3 558.0 L 60.2 556.8 Z M 61.3 562.1 L 60.4 563.1 L 60.4 559.0 L 61.3 558.0 Z M 60.4 563.1 L 69.8 571.4 L 69.8 567.3 L 60.4 559.0 Z M 69.8 571.4 L 77.7 580.1 L 77.7 576.0 L 69.8 567.3 Z M 77.7 580.1 L 74.2 584.1 L 74.2 580.1 L 77.7 576.0 Z M 74.2 584.1 L 99.7 606.1 L 99.7 602.1 L 74.2 580.1 Z M 99.7 606.1 L 129.7 570.9 L 129.7 566.9 L 99.7 602.1 Z M 129.7 570.9 L 109.3 553.4 L 109.3 549.4 L 129.7 566.9 Z M 109.3 553.4 L 91.0 533.2 L 91.0 529.1 L 109.3 549.4 Z M 91.0 533.2 L 90.1 533.9 L 90.1 529.9 L 91.0 529.1 Z M 90.1 533.9 L 87.8 531.6 L 87.8 527.6 L 90.1 529.9 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 87.8 527.6 L 70.4 547.3 L 70.6 547.5 L 60.2 556.8 L 61.3 558.0 L 60.4 559.0 L 69.8 567.3 L 77.7 576.0 L 74.2 580.1 L 99.7 602.1 L 129.7 566.9 L 109.3 549.4 L 91.0 529.1 L 90.1 529.9 L 87.8 527.6 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<g data-b="b1"><path d="M 538.4 613.4 L 568.0 587.1 L 568.0 581.7 L 538.4 608.0 Z M 568.0 587.1 L 508.7 521.4 L 508.7 516.0 L 568.0 581.7 Z M 508.7 521.4 L 607.0 433.8 L 607.0 428.4 L 508.7 516.0 Z M 607.0 433.8 L 667.5 500.8 L 667.5 495.4 L 607.0 428.4 Z M 667.5 500.8 L 696.0 475.5 L 696.0 470.1 L 667.5 495.4 Z M 696.0 475.5 L 619.3 390.5 L 619.3 385.1 L 696.0 470.1 Z M 619.3 390.5 L 598.9 408.7 L 598.9 403.3 L 619.3 385.1 Z M 598.9 408.7 L 590.1 398.9 L 590.1 393.5 L 598.9 403.3 Z M 590.1 398.9 L 558.8 426.8 L 558.8 421.4 L 590.1 393.5 Z M 558.8 426.8 L 520.8 460.8 L 520.8 455.4 L 558.8 421.4 Z M 520.8 460.8 L 505.7 474.0 L 505.7 468.6 L 520.8 455.4 Z M 505.7 474.0 L 474.1 502.1 L 474.1 496.7 L 505.7 468.6 Z M 474.1 502.1 L 481.6 510.5 L 481.6 505.1 L 474.1 496.7 Z M 481.6 510.5 L 461.6 528.3 L 461.6 522.9 L 481.6 505.1 Z M 461.6 528.3 L 538.4 613.4 L 538.4 608.0 L 461.6 522.9 Z" fill="#9c93cf" stroke="#7e74b8" stroke-width="0.6" stroke-linejoin="round"/><path id="shape-b1" data-fill="#d3cdf0" data-stroke="#7e74b8" d="M 538.4 608.0 L 568.0 581.7 L 508.7 516.0 L 607.0 428.4 L 667.5 495.4 L 696.0 470.1 L 619.3 385.1 L 598.9 403.3 L 590.1 393.5 L 558.8 421.4 L 520.8 455.4 L 505.7 468.6 L 474.1 496.7 L 481.6 505.1 L 461.6 522.9 L 538.4 608.0 Z" fill="#d3cdf0" stroke="#7e74b8" stroke-width="1"/></g>
+<path d="M 684.8 617.4 L 699.3 605.5 L 699.3 604.2 L 684.8 616.1 Z M 699.3 605.5 L 707.1 614.9 L 707.1 613.6 L 699.3 604.2 Z M 707.1 614.9 L 692.6 626.8 L 692.6 625.5 L 707.1 613.6 Z M 692.6 626.8 L 686.2 619.1 L 686.2 617.8 L 692.6 625.5 Z M 686.2 619.1 L 684.8 617.4 L 684.8 616.1 L 686.2 617.8 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 684.8 616.1 L 699.3 604.2 L 707.1 613.6 L 692.6 625.5 L 686.2 617.8 L 684.8 616.1 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<g data-b="dorm3"><path d="M 838.6 485.4 L 855.2 481.3 L 855.2 474.6 L 838.6 478.6 Z M 855.2 481.3 L 857.2 489.3 L 857.2 482.5 L 855.2 474.6 Z M 857.2 489.3 L 890.9 625.5 L 890.9 618.7 L 857.2 482.5 Z M 890.9 625.5 L 862.3 632.5 L 862.3 625.7 L 890.9 618.7 Z M 862.3 632.5 L 852.1 591.5 L 852.1 584.8 L 862.3 625.7 Z M 852.1 591.5 L 849.3 580.0 L 849.3 573.2 L 852.1 584.8 Z M 849.3 580.0 L 837.5 532.4 L 837.5 525.7 L 849.3 573.2 Z M 837.5 532.4 L 835.0 522.2 L 835.0 515.4 L 837.5 525.7 Z M 835.0 522.2 L 826.5 488.3 L 826.5 481.6 L 835.0 515.4 Z M 826.5 488.3 L 838.6 485.4 L 838.6 478.6 L 826.5 481.6 Z" fill="#d8a865" stroke="#b98a4c" stroke-width="0.6" stroke-linejoin="round"/><path id="shape-dorm3" data-fill="#f7d9a8" data-stroke="#b98a4c" d="M 838.6 478.6 L 855.2 474.6 L 857.2 482.5 L 890.9 618.7 L 862.3 625.7 L 852.1 584.8 L 849.3 573.2 L 837.5 525.7 L 835.0 515.4 L 826.5 481.6 L 838.6 478.6 Z" fill="#f7d9a8" stroke="#b98a4c" stroke-width="1"/></g>
+<g data-b="b5"><path d="M 560.7 652.9 L 567.3 647.3 L 567.3 644.6 L 560.7 650.2 Z M 567.3 647.3 L 562.4 641.6 L 562.4 638.9 L 567.3 644.6 Z M 562.4 641.6 L 602.6 607.4 L 602.6 604.7 L 562.4 638.9 Z M 602.6 607.4 L 647.9 660.0 L 647.9 657.3 L 602.6 604.7 Z M 647.9 660.0 L 601.1 699.8 L 601.1 697.1 L 647.9 657.3 Z M 601.1 699.8 L 560.7 652.9 L 560.7 650.2 L 601.1 697.1 Z" fill="#9c93cf" stroke="#7e74b8" stroke-width="0.6" stroke-linejoin="round"/><path id="shape-b5" data-fill="#d3cdf0" data-stroke="#7e74b8" d="M 560.7 650.2 L 567.3 644.6 L 562.4 638.9 L 602.6 604.7 L 647.9 657.3 L 601.1 697.1 L 560.7 650.2 Z" fill="#d3cdf0" stroke="#7e74b8" stroke-width="1"/></g>
+<path d="M 391.7 700.6 L 402.0 691.7 L 402.0 690.4 L 391.7 699.3 Z M 402.0 691.7 L 418.1 710.1 L 418.1 708.7 L 402.0 690.4 Z M 418.1 710.1 L 407.7 719.0 L 407.7 717.7 L 418.1 708.7 Z M 407.7 719.0 L 391.7 700.6 L 391.7 699.3 L 407.7 717.7 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 391.7 699.3 L 402.0 690.4 L 418.1 708.7 L 407.7 717.7 L 391.7 699.3 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 954.6 610.8 L 982.4 603.9 L 982.4 597.2 L 954.6 604.1 Z M 982.4 603.9 L 986.7 621.2 L 986.7 614.4 L 982.4 597.2 Z M 986.7 621.2 L 995.5 655.9 L 995.5 649.1 L 986.7 614.4 Z M 995.5 655.9 L 1004.1 690.2 L 1004.1 683.5 L 995.5 649.1 Z M 1004.1 690.2 L 1013.6 728.0 L 1013.6 721.2 L 1004.1 683.5 Z M 1013.6 728.0 L 1018.8 748.2 L 1018.8 741.5 L 1013.6 721.2 Z M 1018.8 748.2 L 991.0 755.1 L 991.0 748.4 L 1018.8 741.5 Z M 991.0 755.1 L 954.6 610.8 L 954.6 604.1 L 991.0 748.4 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 954.6 604.1 L 982.4 597.2 L 986.7 614.4 L 995.5 649.1 L 1004.1 683.5 L 1013.6 721.2 L 1018.8 741.5 L 991.0 748.4 L 954.6 604.1 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 415.9 731.0 L 485.6 671.4 L 485.6 668.7 L 415.9 728.3 Z M 485.6 671.4 L 499.9 687.9 L 499.9 685.2 L 485.6 668.7 Z M 499.9 687.9 L 516.4 673.6 L 516.4 670.9 L 499.9 685.2 Z M 516.4 673.6 L 548.0 710.0 L 548.0 707.3 L 516.4 670.9 Z M 548.0 710.0 L 472.0 774.5 L 472.0 771.8 L 548.0 707.3 Z M 472.0 774.5 L 466.9 768.6 L 466.9 765.9 L 472.0 771.8 Z M 466.9 768.6 L 456.3 777.7 L 456.3 775.0 L 466.9 765.9 Z M 456.3 777.7 L 415.9 731.0 L 415.9 728.3 L 456.3 775.0 Z" fill="#9c93cf" stroke="#7e74b8" stroke-width="0.6" stroke-linejoin="round"/><path d="M 415.9 728.3 L 485.6 668.7 L 499.9 685.2 L 516.4 670.9 L 548.0 707.3 L 472.0 771.8 L 466.9 765.9 L 456.3 775.0 L 415.9 728.3 Z" fill="#d3cdf0" stroke="#7e74b8" stroke-width="1"/>
+<text x="481" y="725" text-anchor="middle" font-size="15" font-weight="700" fill="#4b4590" id="svgGymLbl">27к1 · спортзал</text>
+<g data-b="b3"><path d="M 254.1 746.8 L 308.6 698.3 L 308.6 692.9 L 254.1 741.4 Z M 308.6 698.3 L 414.2 815.1 L 414.2 809.7 L 308.6 692.9 Z M 414.2 815.1 L 423.9 806.5 L 423.9 801.1 L 414.2 809.7 Z M 423.9 806.5 L 441.0 791.3 L 441.0 785.9 L 423.9 801.1 Z M 441.0 791.3 L 335.1 674.1 L 335.1 668.7 L 441.0 785.9 Z M 335.1 674.1 L 450.8 571.0 L 450.8 565.6 L 335.1 668.7 Z M 450.8 571.0 L 410.2 526.2 L 410.2 520.8 L 450.8 565.6 Z M 410.2 526.2 L 382.7 550.7 L 382.7 545.3 L 410.2 520.8 Z M 382.7 550.7 L 399.0 568.7 L 399.0 563.3 L 382.7 545.3 Z M 399.0 568.7 L 321.1 638.1 L 321.1 632.7 L 399.0 563.3 Z M 321.1 638.1 L 303.3 654.0 L 303.3 648.6 L 321.1 632.7 Z M 303.3 654.0 L 254.3 697.6 L 254.3 692.2 L 303.3 648.6 Z M 254.3 697.6 L 229.6 719.7 L 229.6 714.3 L 254.3 692.2 Z M 229.6 719.7 L 254.1 746.8 L 254.1 741.4 L 229.6 714.3 Z" fill="#9c93cf" stroke="#7e74b8" stroke-width="0.6" stroke-linejoin="round"/><path id="shape-b3" data-fill="#d3cdf0" data-stroke="#7e74b8" d="M 254.1 741.4 L 308.6 692.9 L 414.2 809.7 L 423.9 801.1 L 441.0 785.9 L 335.1 668.7 L 450.8 565.6 L 410.2 520.8 L 382.7 545.3 L 399.0 563.3 L 321.1 632.7 L 303.3 648.6 L 254.3 692.2 L 229.6 714.3 L 254.1 741.4 Z" fill="#d3cdf0" stroke="#7e74b8" stroke-width="1"/></g>
+<g data-b="b2"><path d="M 900.6 767.6 L 767.5 882.5 L 767.5 878.5 L 900.6 763.5 Z M 767.5 882.5 L 734.3 844.6 L 734.3 840.6 L 767.5 878.5 Z M 734.3 844.6 L 782.5 803.1 L 782.5 799.0 L 734.3 840.6 Z M 782.5 803.1 L 755.6 772.4 L 755.6 768.4 L 782.5 799.0 Z M 755.6 772.4 L 707.4 813.9 L 707.4 809.9 L 755.6 768.4 Z M 707.4 813.9 L 683.9 787.0 L 683.9 783.0 L 707.4 809.9 Z M 683.9 787.0 L 754.2 726.5 L 754.2 722.4 L 683.9 783.0 Z M 754.2 726.5 L 816.4 672.8 L 816.4 668.7 L 754.2 722.4 Z M 816.4 672.8 L 840.0 699.7 L 840.0 695.6 L 816.4 668.7 Z M 840.0 699.7 L 800.2 734.0 L 800.2 729.9 L 840.0 695.6 Z M 800.2 734.0 L 769.4 760.6 L 769.4 756.6 L 800.2 729.9 Z M 769.4 760.6 L 794.7 789.6 L 794.7 785.5 L 769.4 756.6 Z M 794.7 789.6 L 825.8 762.7 L 825.8 758.6 L 794.7 785.5 Z M 825.8 762.7 L 866.0 728.0 L 866.0 724.0 L 825.8 758.6 Z M 866.0 728.0 L 886.9 752.0 L 886.9 747.9 L 866.0 724.0 Z M 886.9 752.0 L 900.6 767.6 L 900.6 763.5 L 886.9 747.9 Z" fill="#9c93cf" stroke="#7e74b8" stroke-width="0.6" stroke-linejoin="round"/><path id="shape-b2" data-fill="#d3cdf0" data-stroke="#7e74b8" d="M 900.6 763.5 L 767.5 878.5 L 734.3 840.6 L 782.5 799.0 L 755.6 768.4 L 707.4 809.9 L 683.9 783.0 L 754.2 722.4 L 816.4 668.7 L 840.0 695.6 L 800.2 729.9 L 769.4 756.6 L 794.7 785.5 L 825.8 758.6 L 866.0 724.0 L 886.9 747.9 L 900.6 763.5 Z" fill="#d3cdf0" stroke="#7e74b8" stroke-width="1"/></g>
+<path d="M 1002.2 791.0 L 1030.0 784.1 L 1030.0 777.3 L 1002.2 784.2 Z M 1030.0 784.1 L 1034.9 803.6 L 1034.9 796.9 L 1030.0 777.3 Z M 1034.9 803.6 L 1043.6 838.0 L 1043.6 831.3 L 1034.9 796.9 Z M 1043.6 838.0 L 1052.3 872.8 L 1052.3 866.0 L 1043.6 831.3 Z M 1052.3 872.8 L 1061.3 908.4 L 1061.3 901.6 L 1052.3 866.0 Z M 1061.3 908.4 L 1066.7 930.0 L 1066.7 923.2 L 1061.3 901.6 Z M 1066.7 930.0 L 1039.0 936.9 L 1039.0 930.2 L 1066.7 923.2 Z M 1039.0 936.9 L 1002.2 791.0 L 1002.2 784.2 L 1039.0 930.2 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 1002.2 784.2 L 1030.0 777.3 L 1034.9 796.9 L 1043.6 831.3 L 1052.3 866.0 L 1061.3 901.6 L 1066.7 923.2 L 1039.0 930.2 L 1002.2 784.2 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 805.6 930.0 L 815.7 941.1 L 815.7 939.8 L 805.6 928.6 Z M 815.7 941.1 L 832.8 926.0 L 832.8 924.7 L 815.7 939.8 Z M 832.8 926.0 L 822.7 914.8 L 822.7 913.5 L 832.8 924.7 Z M 822.7 914.8 L 805.6 930.0 L 805.6 928.6 L 822.7 913.5 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 805.6 928.6 L 815.7 939.8 L 832.8 924.7 L 822.7 913.5 L 805.6 928.6 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 921.8 856.8 L 917.4 839.6 L 917.4 832.8 L 921.8 850.0 Z M 917.4 839.6 L 945.1 832.6 L 945.1 825.8 L 917.4 832.8 Z M 945.1 832.6 L 984.4 986.1 L 984.4 979.4 L 945.1 825.8 Z M 984.4 986.1 L 970.1 989.8 L 970.1 983.0 L 984.4 979.4 Z M 970.1 989.8 L 956.7 993.1 L 956.7 986.4 L 970.1 983.0 Z M 956.7 993.1 L 949.4 964.4 L 949.4 957.6 L 956.7 986.4 Z M 949.4 964.4 L 948.4 960.8 L 948.4 954.0 L 949.4 957.6 Z M 948.4 960.8 L 947.6 957.7 L 947.6 950.9 L 948.4 954.0 Z M 947.6 957.7 L 940.4 929.4 L 940.4 922.7 L 947.6 950.9 Z M 940.4 929.4 L 939.6 926.2 L 939.6 919.5 L 940.4 922.7 Z M 939.6 926.2 L 938.6 922.5 L 938.6 915.8 L 939.6 919.5 Z M 938.6 922.5 L 932.5 898.6 L 932.5 891.8 L 938.6 915.8 Z M 932.5 898.6 L 931.7 895.5 L 931.7 888.8 L 932.5 891.8 Z M 931.7 895.5 L 931.0 892.5 L 931.0 885.7 L 931.7 888.8 Z M 931.0 892.5 L 923.5 863.2 L 923.5 856.4 L 931.0 885.7 Z M 923.5 863.2 L 922.7 860.2 L 922.7 853.5 L 923.5 856.4 Z M 922.7 860.2 L 921.8 856.8 L 921.8 850.0 L 922.7 853.5 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 921.8 850.0 L 917.4 832.8 L 945.1 825.8 L 984.4 979.4 L 970.1 983.0 L 956.7 986.4 L 949.4 957.6 L 948.4 954.0 L 947.6 950.9 L 940.4 922.7 L 939.6 919.5 L 938.6 915.8 L 932.5 891.8 L 931.7 888.8 L 931.0 885.7 L 923.5 856.4 L 922.7 853.5 L 921.8 850.0 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 792.5 970.8 L 807.5 987.7 L 807.5 986.3 L 792.5 969.4 Z M 807.5 987.7 L 714.8 1068.8 L 714.8 1067.4 L 807.5 986.3 Z M 714.8 1068.8 L 702.8 1055.3 L 702.8 1054.0 L 714.8 1067.4 Z M 702.8 1055.3 L 699.8 1051.9 L 699.8 1050.5 L 702.8 1054.0 Z M 699.8 1051.9 L 792.5 970.8 L 792.5 969.4 L 699.8 1050.5 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 792.5 969.4 L 807.5 986.3 L 714.8 1067.4 L 702.8 1054.0 L 699.8 1050.5 L 792.5 969.4 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 549.5 1054.0 L 558.7 1045.5 L 558.7 1044.2 L 549.5 1052.7 Z M 558.7 1045.5 L 578.0 1066.2 L 578.0 1064.8 L 558.7 1044.2 Z M 578.0 1066.2 L 568.7 1074.7 L 568.7 1073.3 L 578.0 1064.8 Z M 568.7 1074.7 L 549.5 1054.0 L 549.5 1052.7 L 568.7 1073.3 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 549.5 1052.7 L 558.7 1044.2 L 578.0 1064.8 L 568.7 1073.3 L 549.5 1052.7 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 968.3 1056.9 L 1043.9 1037.5 L 1043.9 1033.4 L 968.3 1052.8 Z M 1043.9 1037.5 L 1062.9 1032.7 L 1062.9 1028.6 L 1043.9 1033.4 Z M 1062.9 1032.7 L 1069.4 1058.2 L 1069.4 1054.1 L 1062.9 1028.6 Z M 1069.4 1058.2 L 1048.4 1063.5 L 1048.4 1059.5 L 1069.4 1054.1 Z M 1048.4 1063.5 L 1021.0 1070.4 L 1021.0 1066.3 L 1048.4 1059.5 Z M 1021.0 1070.4 L 994.2 1077.2 L 994.2 1073.2 L 1021.0 1066.3 Z M 994.2 1077.2 L 975.0 1082.2 L 975.0 1078.2 L 994.2 1073.2 Z M 975.0 1082.2 L 971.7 1069.6 L 971.7 1065.6 L 975.0 1078.2 Z M 971.7 1069.6 L 968.3 1056.9 L 968.3 1052.8 L 971.7 1065.6 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 968.3 1052.8 L 1043.9 1033.4 L 1062.9 1028.6 L 1069.4 1054.1 L 1048.4 1059.5 L 1021.0 1066.3 L 994.2 1073.2 L 975.0 1078.2 L 971.7 1065.6 L 968.3 1052.8 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 473.8 1052.6 L 468.4 1046.6 L 468.4 1034.5 L 473.8 1040.4 Z M 468.4 1046.6 L 436.1 1011.4 L 436.1 999.3 L 468.4 1034.5 Z M 436.1 1011.4 L 457.7 992.0 L 457.7 979.8 L 436.1 999.3 Z M 457.7 992.0 L 502.2 1040.6 L 502.2 1028.4 L 457.7 979.8 Z M 502.2 1040.6 L 507.2 1036.1 L 507.2 1023.9 L 502.2 1028.4 Z M 507.2 1036.1 L 512.1 1041.5 L 512.1 1029.4 L 507.2 1023.9 Z M 512.1 1041.5 L 488.8 1062.6 L 488.8 1050.4 L 512.1 1029.4 Z M 488.8 1062.6 L 496.8 1071.2 L 496.8 1059.1 L 488.8 1050.4 Z M 496.8 1071.2 L 501.7 1066.8 L 501.7 1054.6 L 496.8 1059.1 Z M 501.7 1066.8 L 526.8 1094.2 L 526.8 1082.1 L 501.7 1054.6 Z M 526.8 1094.2 L 523.5 1097.2 L 523.5 1085.0 L 526.8 1082.1 Z M 523.5 1097.2 L 504.5 1114.4 L 504.5 1102.2 L 523.5 1085.0 Z M 504.5 1114.4 L 464.9 1071.1 L 464.9 1059.0 L 504.5 1102.2 Z M 464.9 1071.1 L 461.1 1074.6 L 461.1 1062.5 L 464.9 1059.0 Z M 461.1 1074.6 L 455.8 1068.9 L 455.8 1056.7 L 461.1 1062.5 Z M 455.8 1068.9 L 473.8 1052.6 L 473.8 1040.4 L 455.8 1056.7 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 473.8 1040.4 L 468.4 1034.5 L 436.1 999.3 L 457.7 979.8 L 502.2 1028.4 L 507.2 1023.9 L 512.1 1029.4 L 488.8 1050.4 L 496.8 1059.1 L 501.7 1054.6 L 526.8 1082.1 L 523.5 1085.0 L 504.5 1102.2 L 464.9 1059.0 L 461.1 1062.5 L 455.8 1056.7 L 473.8 1040.4 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<g data-b="b4"><path d="M 720.9 1099.2 L 749.9 1073.2 L 749.9 1067.8 L 720.9 1093.8 Z M 749.9 1073.2 L 756.6 1067.2 L 756.6 1061.8 L 749.9 1067.8 Z M 756.6 1067.2 L 807.9 1021.3 L 807.9 1015.9 L 756.6 1061.8 Z M 807.9 1021.3 L 813.8 1015.9 L 813.8 1010.5 L 807.9 1015.9 Z M 813.8 1015.9 L 838.8 993.6 L 838.8 988.2 L 813.8 1010.5 Z M 838.8 993.6 L 858.4 1015.2 L 858.4 1009.8 L 838.8 988.2 Z M 858.4 1015.2 L 811.8 1057.0 L 811.8 1051.6 L 858.4 1009.8 Z M 811.8 1057.0 L 803.7 1064.2 L 803.7 1058.8 L 811.8 1051.6 Z M 803.7 1064.2 L 792.5 1074.3 L 792.5 1068.9 L 803.7 1058.8 Z M 792.5 1074.3 L 740.5 1120.8 L 740.5 1115.4 L 792.5 1068.9 Z M 740.5 1120.8 L 720.9 1099.2 L 720.9 1093.8 L 740.5 1115.4 Z" fill="#9c93cf" stroke="#7e74b8" stroke-width="0.6" stroke-linejoin="round"/><path id="shape-b4" data-fill="#d3cdf0" data-stroke="#7e74b8" d="M 720.9 1093.8 L 749.9 1067.8 L 756.6 1061.8 L 807.9 1015.9 L 813.8 1010.5 L 838.8 988.2 L 858.4 1009.8 L 811.8 1051.6 L 803.7 1058.8 L 792.5 1068.9 L 740.5 1115.4 L 720.9 1093.8 Z" fill="#d3cdf0" stroke="#7e74b8" stroke-width="1"/></g>
+<path d="M 910.5 1077.7 L 932.5 1102.5 L 932.5 1099.8 L 910.5 1075.0 Z M 932.5 1102.5 L 825.5 1196.7 L 825.5 1194.0 L 932.5 1099.8 Z M 825.5 1196.7 L 819.3 1201.7 L 819.3 1199.0 L 825.5 1194.0 Z M 819.3 1201.7 L 797.1 1176.3 L 797.1 1173.6 L 819.3 1199.0 Z M 797.1 1176.3 L 823.2 1153.6 L 823.2 1150.9 L 797.1 1173.6 Z M 823.2 1153.6 L 910.5 1077.7 L 910.5 1075.0 L 823.2 1150.9 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 910.5 1075.0 L 932.5 1099.8 L 825.5 1194.0 L 819.3 1199.0 L 797.1 1173.6 L 823.2 1150.9 L 910.5 1075.0 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<g data-b="dorm2"><path d="M 504.5 1114.4 L 548.3 1162.1 L 548.3 1150.0 L 504.5 1102.2 Z M 548.3 1162.1 L 542.8 1167.1 L 542.8 1154.9 L 548.3 1150.0 Z M 542.8 1167.1 L 533.3 1175.6 L 533.3 1163.4 L 542.8 1154.9 Z M 533.3 1175.6 L 578.4 1224.9 L 578.4 1212.7 L 533.3 1163.4 Z M 578.4 1224.9 L 582.0 1221.6 L 582.0 1209.4 L 578.4 1212.7 Z M 582.0 1221.6 L 584.9 1224.8 L 584.9 1212.6 L 582.0 1209.4 Z M 584.9 1224.8 L 600.7 1210.6 L 600.7 1198.5 L 584.9 1212.6 Z M 600.7 1210.6 L 596.3 1205.9 L 596.3 1193.7 L 600.7 1198.5 Z M 596.3 1205.9 L 599.8 1202.8 L 599.8 1190.6 L 596.3 1193.7 Z M 599.8 1202.8 L 574.8 1175.5 L 574.8 1163.3 L 599.8 1190.6 Z M 574.8 1175.5 L 570.9 1179.0 L 570.9 1166.8 L 574.8 1163.3 Z M 570.9 1179.0 L 562.8 1170.1 L 562.8 1157.9 L 570.9 1166.8 Z M 562.8 1170.1 L 584.8 1150.3 L 584.8 1138.2 L 562.8 1157.9 Z M 584.8 1150.3 L 581.0 1146.2 L 581.0 1134.0 L 584.8 1138.2 Z M 581.0 1146.2 L 578.1 1148.8 L 578.1 1136.7 L 581.0 1134.0 Z M 578.1 1148.8 L 536.9 1103.7 L 536.9 1091.5 L 578.1 1136.7 Z M 536.9 1103.7 L 532.8 1107.4 L 532.8 1095.2 L 536.9 1091.5 Z M 532.8 1107.4 L 523.5 1097.2 L 523.5 1085.0 L 532.8 1095.2 Z M 523.5 1097.2 L 504.5 1114.4 L 504.5 1102.2 L 523.5 1085.0 Z" fill="#d8a865" stroke="#b98a4c" stroke-width="0.6" stroke-linejoin="round"/><path id="shape-dorm2" data-fill="#f7d9a8" data-stroke="#b98a4c" d="M 504.5 1102.2 L 548.3 1150.0 L 542.8 1154.9 L 533.3 1163.4 L 578.4 1212.7 L 582.0 1209.4 L 584.9 1212.6 L 600.7 1198.5 L 596.3 1193.7 L 599.8 1190.6 L 574.8 1163.3 L 570.9 1166.8 L 562.8 1157.9 L 584.8 1138.2 L 581.0 1134.0 L 578.1 1136.7 L 536.9 1091.5 L 532.8 1095.2 L 523.5 1085.0 L 504.5 1102.2 Z" fill="#f7d9a8" stroke="#b98a4c" stroke-width="1"/></g>
+<path d="M 719.9 1270.6 L 726.1 1264.9 L 726.1 1262.2 L 719.9 1267.9 Z M 726.1 1264.9 L 731.9 1271.2 L 731.9 1268.5 L 726.1 1262.2 Z M 731.9 1271.2 L 725.7 1276.9 L 725.7 1274.2 L 731.9 1268.5 Z M 725.7 1276.9 L 719.9 1270.6 L 719.9 1267.9 L 725.7 1274.2 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 719.9 1267.9 L 726.1 1262.2 L 731.9 1268.5 L 725.7 1274.2 L 719.9 1267.9 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 907.4 1329.1 L 927.8 1311.1 L 927.8 1304.4 L 907.4 1322.3 Z M 927.8 1311.1 L 913.3 1294.9 L 913.3 1288.1 L 927.8 1304.4 Z M 913.3 1294.9 L 890.2 1269.0 L 890.2 1262.3 L 913.3 1288.1 Z M 890.2 1269.0 L 865.1 1241.0 L 865.1 1234.2 L 890.2 1262.3 Z M 865.1 1241.0 L 841.2 1214.3 L 841.2 1207.6 L 865.1 1234.2 Z M 841.2 1214.3 L 825.5 1196.7 L 825.5 1190.0 L 841.2 1207.6 Z M 825.5 1196.7 L 842.4 1181.9 L 842.4 1175.1 L 825.5 1190.0 Z M 842.4 1181.9 L 867.5 1159.7 L 867.5 1153.0 L 842.4 1175.1 Z M 867.5 1159.7 L 893.6 1136.7 L 893.6 1130.0 L 867.5 1153.0 Z M 893.6 1136.7 L 921.1 1112.4 L 921.1 1105.7 L 893.6 1130.0 Z M 921.1 1112.4 L 932.5 1102.5 L 932.5 1095.8 L 921.1 1105.7 Z M 932.5 1102.5 L 910.5 1077.7 L 910.5 1071.0 L 932.5 1095.8 Z M 910.5 1077.7 L 829.2 1148.7 L 829.2 1142.0 L 910.5 1071.0 Z M 829.2 1148.7 L 797.1 1176.3 L 797.1 1169.5 L 829.2 1142.0 Z M 797.1 1176.3 L 819.3 1201.7 L 819.3 1195.0 L 797.1 1169.5 Z M 819.3 1201.7 L 805.0 1214.0 L 805.0 1207.2 L 819.3 1195.0 Z M 805.0 1214.0 L 814.1 1224.4 L 814.1 1217.6 L 805.0 1207.2 Z M 814.1 1224.4 L 894.8 1315.0 L 894.8 1308.2 L 814.1 1217.6 Z M 894.8 1315.0 L 907.4 1329.1 L 907.4 1322.3 L 894.8 1308.2 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 907.4 1322.3 L 927.8 1304.4 L 913.3 1288.1 L 890.2 1262.3 L 865.1 1234.2 L 841.2 1207.6 L 825.5 1190.0 L 842.4 1175.1 L 867.5 1153.0 L 893.6 1130.0 L 921.1 1105.7 L 932.5 1095.8 L 910.5 1071.0 L 829.2 1142.0 L 797.1 1169.5 L 819.3 1195.0 L 805.0 1207.2 L 814.1 1217.6 L 894.8 1308.2 L 907.4 1322.3 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<path d="M 730.3 1301.5 L 710.5 1279.5 L 710.5 1267.4 L 730.3 1289.3 Z M 710.5 1279.5 L 703.9 1285.3 L 703.9 1273.2 L 710.5 1267.4 Z M 703.9 1285.3 L 680.0 1306.6 L 680.0 1294.4 L 703.9 1273.2 Z M 680.0 1306.6 L 630.0 1351.0 L 630.0 1338.9 L 680.0 1294.4 Z M 630.0 1351.0 L 602.2 1375.7 L 602.2 1363.5 L 630.0 1338.9 Z M 602.2 1375.7 L 593.2 1383.5 L 593.2 1371.4 L 602.2 1363.5 Z M 593.2 1383.5 L 587.7 1388.5 L 587.7 1376.4 L 593.2 1371.4 Z M 587.7 1388.5 L 589.9 1391.0 L 589.9 1378.8 L 587.7 1376.4 Z M 589.9 1391.0 L 580.1 1399.7 L 580.1 1387.5 L 589.9 1378.8 Z M 580.1 1399.7 L 567.4 1411.0 L 567.4 1398.9 L 580.1 1387.5 Z M 567.4 1411.0 L 591.2 1437.4 L 591.2 1425.3 L 567.4 1398.9 Z M 591.2 1437.4 L 615.9 1464.8 L 615.9 1452.7 L 591.2 1425.3 Z M 615.9 1464.8 L 629.2 1479.7 L 629.2 1467.5 L 615.9 1452.7 Z M 629.2 1479.7 L 631.1 1478.0 L 631.1 1465.8 L 629.2 1467.5 Z M 631.1 1478.0 L 644.4 1492.6 L 644.4 1480.5 L 631.1 1465.8 Z M 644.4 1492.6 L 650.1 1499.0 L 650.1 1486.8 L 644.4 1480.5 Z M 650.1 1499.0 L 669.1 1520.0 L 669.1 1507.9 L 650.1 1486.8 Z M 669.1 1520.0 L 695.9 1549.9 L 695.9 1537.7 L 669.1 1507.9 Z M 695.9 1549.9 L 701.5 1556.1 L 701.5 1543.9 L 695.9 1537.7 Z M 701.5 1556.1 L 715.9 1572.0 L 715.9 1559.8 L 701.5 1543.9 Z M 715.9 1572.0 L 713.4 1574.2 L 713.4 1562.0 L 715.9 1559.8 Z M 713.4 1574.2 L 810.8 1682.2 L 810.8 1670.1 L 713.4 1562.0 Z M 810.8 1682.2 L 823.6 1696.5 L 823.6 1684.3 L 810.8 1670.1 Z M 823.6 1696.5 L 830.0 1690.8 L 830.0 1678.6 L 823.6 1684.3 Z M 830.0 1690.8 L 838.7 1700.4 L 838.7 1688.2 L 830.0 1678.6 Z M 838.7 1700.4 L 842.7 1704.8 L 842.7 1692.6 L 838.7 1688.2 Z M 842.7 1704.8 L 845.5 1707.9 L 845.5 1695.7 L 842.7 1692.6 Z M 845.5 1707.9 L 867.1 1731.8 L 867.1 1719.7 L 845.5 1695.7 Z M 867.1 1731.8 L 860.8 1737.4 L 860.8 1725.3 L 867.1 1719.7 Z M 860.8 1737.4 L 899.7 1780.5 L 899.7 1768.4 L 860.8 1725.3 Z M 899.7 1780.5 L 910.6 1792.7 L 910.6 1780.5 L 899.7 1768.4 Z M 910.6 1792.7 L 939.5 1824.7 L 939.5 1812.6 L 910.6 1780.5 Z M 939.5 1824.7 L 960.5 1848.0 L 960.5 1835.9 L 939.5 1812.6 Z M 960.5 1848.0 L 986.8 1877.3 L 986.8 1865.1 L 960.5 1835.9 Z M 986.8 1877.3 L 1010.4 1903.4 L 1010.4 1891.3 L 986.8 1865.1 Z M 1010.4 1903.4 L 1026.7 1921.5 L 1026.7 1909.4 L 1010.4 1891.3 Z M 1026.7 1921.5 L 1050.6 1948.0 L 1050.6 1935.8 L 1026.7 1909.4 Z M 1050.6 1948.0 L 1057.8 1941.6 L 1057.8 1929.4 L 1050.6 1935.8 Z M 1057.8 1941.6 L 1070.1 1955.3 L 1070.1 1943.1 L 1057.8 1929.4 Z M 1070.1 1955.3 L 1094.7 1982.9 L 1094.7 1970.8 L 1070.1 1943.1 Z M 1094.7 1982.9 L 1116.6 1963.8 L 1116.6 1951.6 L 1094.7 1970.8 Z M 1116.6 1963.8 L 1097.3 1943.1 L 1097.3 1930.9 L 1116.6 1951.6 Z M 1097.3 1943.1 L 1079.5 1923.2 L 1079.5 1911.0 L 1097.3 1930.9 Z M 1079.5 1923.2 L 1073.7 1928.3 L 1073.7 1916.1 L 1079.5 1911.0 Z M 1073.7 1928.3 L 1048.2 1899.8 L 1048.2 1887.7 L 1073.7 1916.1 Z M 1048.2 1899.8 L 1007.8 1855.1 L 1007.8 1843.0 L 1048.2 1887.7 Z M 1007.8 1855.1 L 970.3 1813.5 L 970.3 1801.4 L 1007.8 1843.0 Z M 970.3 1813.5 L 931.1 1770.0 L 931.1 1757.9 L 970.3 1801.4 Z M 931.1 1770.0 L 895.0 1729.9 L 895.0 1717.8 L 931.1 1757.9 Z M 895.0 1729.9 L 883.1 1716.7 L 883.1 1704.5 L 895.0 1717.8 Z M 883.1 1716.7 L 888.3 1712.1 L 888.3 1699.9 L 883.1 1704.5 Z M 888.3 1712.1 L 860.5 1681.2 L 860.5 1669.1 L 888.3 1699.9 Z M 860.5 1681.2 L 852.5 1672.3 L 852.5 1660.2 L 860.5 1669.1 Z M 852.5 1672.3 L 846.2 1677.9 L 846.2 1665.7 L 852.5 1660.2 Z M 846.2 1677.9 L 817.2 1645.7 L 817.2 1633.5 L 846.2 1665.7 Z M 817.2 1645.7 L 779.8 1604.2 L 779.8 1592.1 L 817.2 1633.5 Z M 779.8 1604.2 L 747.7 1568.6 L 747.7 1556.5 L 779.8 1592.1 Z M 747.7 1568.6 L 730.9 1550.0 L 730.9 1537.8 L 747.7 1556.5 Z M 730.9 1550.0 L 734.9 1546.4 L 734.9 1534.3 L 730.9 1537.8 Z M 734.9 1546.4 L 725.0 1535.4 L 725.0 1523.2 L 734.9 1534.3 Z M 725.0 1535.4 L 692.5 1499.4 L 692.5 1487.2 L 725.0 1523.2 Z M 692.5 1499.4 L 673.8 1478.6 L 673.8 1466.4 L 692.5 1487.2 Z M 673.8 1478.6 L 659.8 1463.1 L 659.8 1451.0 L 673.8 1466.4 Z M 659.8 1463.1 L 655.4 1467.0 L 655.4 1454.9 L 659.8 1451.0 Z M 655.4 1467.0 L 630.8 1439.8 L 630.8 1427.6 L 655.4 1454.9 Z M 630.8 1439.8 L 602.7 1408.8 L 602.7 1396.7 L 630.8 1427.6 Z M 602.7 1408.8 L 611.3 1401.2 L 611.3 1389.0 L 602.7 1396.7 Z M 611.3 1401.2 L 614.2 1404.3 L 614.2 1392.2 L 611.3 1389.0 Z M 614.2 1404.3 L 629.5 1390.6 L 629.5 1378.4 L 614.2 1392.2 Z M 629.5 1390.6 L 646.6 1375.4 L 646.6 1363.2 L 629.5 1378.4 Z M 646.6 1375.4 L 644.5 1373.1 L 644.5 1360.9 L 646.6 1363.2 Z M 644.5 1373.1 L 655.6 1363.2 L 655.6 1351.1 L 644.5 1360.9 Z M 655.6 1363.2 L 657.7 1365.5 L 657.7 1353.4 L 655.6 1351.1 Z M 657.7 1365.5 L 669.9 1354.6 L 669.9 1342.5 L 657.7 1353.4 Z M 669.9 1354.6 L 688.1 1338.4 L 688.1 1326.3 L 669.9 1342.5 Z M 688.1 1338.4 L 686.8 1336.9 L 686.8 1324.8 L 688.1 1326.3 Z M 686.8 1336.9 L 697.8 1327.1 L 697.8 1315.0 L 686.8 1324.8 Z M 697.8 1327.1 L 699.4 1328.9 L 699.4 1316.7 L 697.8 1315.0 Z M 699.4 1328.9 L 714.1 1315.9 L 714.1 1303.7 L 699.4 1316.7 Z M 714.1 1315.9 L 730.3 1301.5 L 730.3 1289.3 L 714.1 1303.7 Z" fill="#c8c0b1" stroke="#b3aa98" stroke-width="0.6" stroke-linejoin="round"/><path d="M 730.3 1289.3 L 710.5 1267.4 L 703.9 1273.2 L 680.0 1294.4 L 630.0 1338.9 L 602.2 1363.5 L 593.2 1371.4 L 587.7 1376.4 L 589.9 1378.8 L 580.1 1387.5 L 567.4 1398.9 L 591.2 1425.3 L 615.9 1452.7 L 629.2 1467.5 L 631.1 1465.8 L 644.4 1480.5 L 650.1 1486.8 L 669.1 1507.9 L 695.9 1537.7 L 701.5 1543.9 L 715.9 1559.8 L 713.4 1562.0 L 810.8 1670.1 L 823.6 1684.3 L 830.0 1678.6 L 838.7 1688.2 L 842.7 1692.6 L 845.5 1695.7 L 867.1 1719.7 L 860.8 1725.3 L 899.7 1768.4 L 910.6 1780.5 L 939.5 1812.6 L 960.5 1835.9 L 986.8 1865.1 L 1010.4 1891.3 L 1026.7 1909.4 L 1050.6 1935.8 L 1057.8 1929.4 L 1070.1 1943.1 L 1094.7 1970.8 L 1116.6 1951.6 L 1097.3 1930.9 L 1079.5 1911.0 L 1073.7 1916.1 L 1048.2 1887.7 L 1007.8 1843.0 L 970.3 1801.4 L 931.1 1757.9 L 895.0 1717.8 L 883.1 1704.5 L 888.3 1699.9 L 860.5 1669.1 L 852.5 1660.2 L 846.2 1665.7 L 817.2 1633.5 L 779.8 1592.1 L 747.7 1556.5 L 730.9 1537.8 L 734.9 1534.3 L 725.0 1523.2 L 692.5 1487.2 L 673.8 1466.4 L 659.8 1451.0 L 655.4 1454.9 L 630.8 1427.6 L 602.7 1396.7 L 611.3 1389.0 L 614.2 1392.2 L 629.5 1378.4 L 646.6 1363.2 L 644.5 1360.9 L 655.6 1351.1 L 657.7 1353.4 L 669.9 1342.5 L 688.1 1326.3 L 686.8 1324.8 L 697.8 1315.0 L 699.4 1316.7 L 714.1 1303.7 L 730.3 1289.3 Z" fill="#e4dfd5" stroke="#b3aa98" stroke-width="1"/>
+<text id="svgStadiumLbl" x="583" y="954" text-anchor="middle" font-size="19" font-weight="800" fill="#ffffff" stroke="#2f5a1c" stroke-width="3.5" paint-order="stroke"></text>
+<g class="gate"><rect x="488" y="353" width="16" height="16" rx="4" fill="#ffffff" stroke="#0f7a3d" stroke-width="2.5"/><path d="M 492 365 V 358 M 500 365 V 358 M 492 360 H 500" stroke="#0f7a3d" stroke-width="2" fill="none"/></g>
+<g class="gate"><rect x="231" y="585" width="16" height="16" rx="4" fill="#ffffff" stroke="#0f7a3d" stroke-width="2.5"/><path d="M 235 597 V 590 M 243 597 V 590 M 235 592 H 243" stroke="#0f7a3d" stroke-width="2" fill="none"/></g>
+<g class="gate"><rect x="657" y="203" width="16" height="16" rx="4" fill="#ffffff" stroke="#0f7a3d" stroke-width="2.5"/><path d="M 661 215 V 208 M 669 215 V 208 M 661 210 H 669" stroke="#0f7a3d" stroke-width="2" fill="none"/></g>
+<g class="gate"><rect x="829" y="365" width="16" height="16" rx="4" fill="#ffffff" stroke="#0f7a3d" stroke-width="2.5"/><path d="M 833 377 V 370 M 841 377 V 370 M 833 372 H 841" stroke="#0f7a3d" stroke-width="2" fill="none"/></g>
+<g class="gate"><rect x="375" y="870" width="16" height="16" rx="4" fill="#ffffff" stroke="#0f7a3d" stroke-width="2.5"/><path d="M 379 882 V 875 M 387 882 V 875 M 379 877 H 387" stroke="#0f7a3d" stroke-width="2" fill="none"/></g>
+<g class="gate"><rect x="445" y="941" width="16" height="16" rx="4" fill="#ffffff" stroke="#0f7a3d" stroke-width="2.5"/><path d="M 449 953 V 946 M 457 953 V 946 M 449 948 H 457" stroke="#0f7a3d" stroke-width="2" fill="none"/></g>
+<g class="gate"><rect x="748" y="883" width="16" height="16" rx="4" fill="#ffffff" stroke="#0f7a3d" stroke-width="2.5"/><path d="M 752 895 V 888 M 760 895 V 888 M 752 890 H 760" stroke="#0f7a3d" stroke-width="2" fill="none"/></g>
+<text id="svgAveMain" x="264" y="497" text-anchor="middle" font-size="19" font-weight="800" fill="#334155" stroke="#ffffff" stroke-width="3.5" paint-order="stroke" transform="rotate(-41.8 264 492)"></text>
+<text id="svgAveSide" x="209" y="1146" text-anchor="middle" font-size="17" font-weight="800" fill="#334155" stroke="#ffffff" stroke-width="3.5" paint-order="stroke" transform="rotate(47.9 209 1141)"></text>
+<text id="svgStreetKot" x="937" y="688" text-anchor="middle" font-size="17" font-weight="800" fill="#334155" stroke="#ffffff" stroke-width="3.5" paint-order="stroke" transform="rotate(75.8 937 683)"></text>
+<text id="svgStreetKom" x="925" y="1035" text-anchor="middle" font-size="17" font-weight="800" fill="#334155" stroke="#ffffff" stroke-width="3.5" paint-order="stroke" transform="rotate(-22.5 925 1030)"></text>
+<path id="routeHalo" d="" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="routeBase" d="" fill="none" stroke="#93c5fd" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="routeFlow" class="route-flow" d="" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#navHead)"/>
+<g data-b="b1"><rect x="518" y="464" width="96" height="30" rx="15" fill="#ffffff" stroke="#7e74b8" stroke-width="2"/><text id="lbl-b1-t" x="566" y="485" text-anchor="middle" font-size="16" font-weight="800" fill="#0f294a"></text><text id="lbl-b1-s" x="566" y="478.81858993289586" display="none"></text><text id="tag-b1" x="566" y="513" text-anchor="middle" font-size="14" font-weight="800" stroke="#ffffff" stroke-width="4" paint-order="stroke"></text></g>
+<g data-b="dorm3"><rect x="733" y="491" width="112" height="30" rx="15" fill="#ffffff" stroke="#b98a4c" stroke-width="2"/><text id="lbl-dorm3-t" x="789" y="512" text-anchor="middle" font-size="16" font-weight="800" fill="#0f294a"></text><text id="lbl-dorm3-s" x="789" y="506.1407424166666" display="none"></text><text id="tag-dorm3" x="789" y="540" text-anchor="middle" font-size="14" font-weight="800" stroke="#ffffff" stroke-width="4" paint-order="stroke"></text></g>
+<g data-b="b5"><rect x="628" y="636" width="96" height="30" rx="15" fill="#ffffff" stroke="#7e74b8" stroke-width="2"/><text id="lbl-b5-t" x="676" y="657" text-anchor="middle" font-size="16" font-weight="800" fill="#0f294a"></text><text id="lbl-b5-s" x="676" y="650.98980839558" display="none"></text><text id="tag-b5" x="676" y="685" text-anchor="middle" font-size="14" font-weight="800" stroke="#ffffff" stroke-width="4" paint-order="stroke"></text></g>
+<g data-b="b3"><rect x="302" y="655" width="96" height="30" rx="15" fill="#ffffff" stroke="#7e74b8" stroke-width="2"/><text id="lbl-b3-t" x="350" y="676" text-anchor="middle" font-size="16" font-weight="800" fill="#0f294a"></text><text id="lbl-b3-s" x="350" y="669.5132104252397" display="none"></text><text id="tag-b3" x="350" y="704" text-anchor="middle" font-size="14" font-weight="800" stroke="#ffffff" stroke-width="4" paint-order="stroke"></text></g>
+<g data-b="b2"><rect x="746" y="761" width="96" height="30" rx="15" fill="#ffffff" stroke="#7e74b8" stroke-width="2"/><text id="lbl-b2-t" x="794" y="782" text-anchor="middle" font-size="16" font-weight="800" fill="#0f294a"></text><text id="lbl-b2-s" x="794" y="775.8765520380516" display="none"></text><text id="tag-b2" x="794" y="810" text-anchor="middle" font-size="14" font-weight="800" stroke="#ffffff" stroke-width="4" paint-order="stroke"></text></g>
+<g data-b="b4"><rect x="736" y="1031" width="96" height="30" rx="15" fill="#ffffff" stroke="#7e74b8" stroke-width="2"/><text id="lbl-b4-t" x="784" y="1052" text-anchor="middle" font-size="16" font-weight="800" fill="#0f294a"></text><text id="lbl-b4-s" x="784" y="1045.801916360128" display="none"></text><text id="tag-b4" x="784" y="1080" text-anchor="middle" font-size="14" font-weight="800" stroke="#ffffff" stroke-width="4" paint-order="stroke"></text></g>
+<g data-b="dorm2"><rect x="421" y="1128" width="112" height="30" rx="15" fill="#ffffff" stroke="#b98a4c" stroke-width="2"/><text id="lbl-dorm2-t" x="477" y="1149" text-anchor="middle" font-size="16" font-weight="800" fill="#0f294a"></text><text id="lbl-dorm2-s" x="477" y="1142.5238361683857" display="none"></text><text id="tag-dorm2" x="477" y="1177" text-anchor="middle" font-size="14" font-weight="800" stroke="#ffffff" stroke-width="4" paint-order="stroke"></text></g>
+<circle id="startPulse" class="pulse-ring" cx="-30" cy="-30" r="10" fill="#f59e0b"/>
+<circle id="startDot" cx="-30" cy="-30" r="8.5" fill="#d97706" stroke="#ffffff" stroke-width="3"/>
+<circle id="walkerDot" cx="-30" cy="-30" r="9" fill="#16a34a" stroke="#ffffff" stroke-width="3"/>
+<text x="972" y="1232" text-anchor="end" font-size="12" fill="#6b7280" stroke="#f2efe9" stroke-width="3" paint-order="stroke" id="svgOsmCredit">© участники OpenStreetMap</text>
           </svg>
         </div>
 
@@ -1219,16 +1502,7 @@ const CITY_POINTS = [
     title: { ru: 'ЛДЦ «Альтернатива» (медкомиссия)', zh: '“Альтернатива”医疗中心（法定体检）', en: 'Alternativa Medical Center (162-FZ)' },
     addr: { ru: 'ул. Пирогова, 20', zh: 'ул. Пирогова, 20（皮罗戈夫街20号）', en: '20 Pirogova St.' },
     mapQ: 'Альтернатива, улица Пирогова, 20',
-    meta: { ru: 'Пн–Пт 09:00–15:00 · Рег. медкомиссий: +7 (4217) 23-17-00 · Пример адреса, уточняется в ОМД (404/1)', zh: '周一至周五 09:00–15:00 · 体检前台：+7 (4217) 23-17-00 · 示例地址，以404/1国际处通知为准', en: 'Mon–Fri 09:00–15:00 · Desk: +7 (4217) 23-17-00 · Sample address, confirm at OMD (404/1)' }
-  },
-  {
-    id: 'tkdc',
-    badge: { ru: 'Флюорография', zh: '胸透检查', en: 'Chest X-Ray' },
-    badgeClass: 'pill-amber',
-    title: { ru: 'КГБУЗ «ТКДЦ» (кабинет флюорографии № 122)', zh: '区域诊断中心 ТКДЦ（122室胸透）', en: 'Regional Diagnostic Center TKDC (Room 122)' },
-    addr: { ru: 'ул. Димитрова, 12', zh: 'ул. Димитрова, 12（季米特洛夫街12号）', en: '12 Dimitrova St.' },
-    mapQ: 'улица Димитрова, 12',
-    meta: { ru: 'Регистратура: +7 (4217) 24-16-71 · Часы кабинета № 122 уточняются в регистратуре · Пример адреса, уточняется в ОМД', zh: '前台电话：+7 (4217) 24-16-71 · 122室开放时间请咨询前台 · 示例地址，以国际处通知为准', en: 'Reception: +7 (4217) 24-16-71 · Room 122 hours: confirm at reception · Sample address, confirm at OMD' }
+    meta: { ru: 'Медкомиссию проходят группой вместе с сотрудником ОМД (404/1) · часы и телефон — в 2ГИС', zh: '与国际处（404/1）工作人员集体前往体检 · 营业时间和电话请查 2ГИС', en: 'Students go as a group with OMD staff (404/1) · hours and phone: see 2GIS' }
   },
   {
     id: 'mfc',
@@ -1262,25 +1536,22 @@ const ACTION_CARDS = {
       { k: { ru: 'Порядок сдачи (с 01.12):', zh: '提交规范（12月1日起）：', en: 'Submission Rule (Dec 1):' }, v: { ru: 'Распечатать → получить подпись и дату на титуле → загрузить фото в ЛК → сдать бумагу на кафедру', zh: '打印纸质版 → 找老师封面签字写日期 → 拍照上传ЛК → 纸质版交教研室', en: 'Print → get wet signature & date on cover → upload photo to LK → submit paper' } }
     ],
     pdfDemo: true,
-    phraseRu: null,
+    phraseKey: null,
     maps: [{ lbl: { ru: 'Корп. 4', zh: '4号楼', en: 'Bldg 4' }, q: 'КнАГУ корпус 4, Комсомольск-на-Амуре' }]
   },
   med: {
-    btn: { ru: 'Медосмотр 162-ФЗ (медкомиссия и флюорография)', zh: '162-ФЗ体检（体检与胸透）', en: '162-FZ medical check (exam & X-ray)' },
-    title: { ru: 'Карточка: Медосмотр (162-ФЗ) и флюорография', zh: '办事卡：30天法定体检与胸透攻略', en: 'Action Card: Medical Exam (162-FZ) & X-Ray' },
+    btn: { ru: 'Медосмотр 162-ФЗ (медкомиссия)', zh: '162-ФЗ法定体检', en: '162-FZ medical exam' },
+    title: { ru: 'Карточка: медосвидетельствование (162-ФЗ)', zh: '办事卡：法定体检（162-ФЗ）', en: 'Action Card: medical examination (162-FZ)' },
     rows: [
-      { k: { ru: 'Медкомиссия (≤ 30 дн.):', zh: '法定体检地点：', en: 'Medical Exam (≤ 30d):' }, v: { ru: 'ЛДЦ «Альтернатива», ул. Пирогова, 20 · Пн–Пт 09:00–15:00 · (4217) 23-17-00 (пример, уточнить в ОМД)', zh: '“Альтернатива”中心，ул. Пирогова, 20 · 周一至周五 09:00–15:00 · (4217) 23-17-00（示例，请与国际处确认）', en: 'Alternativa Clinic, 20 Pirogova St. · Mon–Fri 09:00–15:00 · (4217) 23-17-00 (sample, confirm at OMD)' } },
-      { k: { ru: 'Флюорография:', zh: '胸透检查地点：', en: 'Chest X-Ray:' }, v: { ru: 'ТКДЦ, ул. Димитрова, 12, каб. 122 · рег. (4217) 24-16-71 (часы уточняются в регистратуре)', zh: 'ТКДЦ诊断中心，ул. Димитрова, 12，122室 · 前台 (4217) 24-16-71（时间请询前台）', en: 'TKDC, 12 Dimitrova St., Room 122 · (4217) 24-16-71 (confirm hours at desk)' } },
+      { k: { ru: 'Срок:', zh: '期限：', en: 'Deadline:' }, v: { ru: 'Не позднее 30 календарных дней с даты въезда', zh: '入境后30个自然日内', en: 'Within 30 calendar days after entry' } },
+      { k: { ru: 'Как проходить:', zh: '怎么办理：', en: 'How:' }, v: { ru: 'Группой вместе с сотрудником ОМД — запишитесь в ОМД, Корп. 1, каб. 404/1', zh: '与国际处工作人员集体前往——请到1号楼404/1室国际处报名', en: 'As a group with OMD staff — sign up at OMD, Bldg 1, Room 404/1' } },
+      { k: { ru: 'Где:', zh: '地点：', en: 'Where:' }, v: { ru: 'ЛДЦ «Альтернатива», ул. Пирогова, 20 — всё обследование в одном месте', zh: '“Альтернатива”医疗中心，ул. Пирогова, 20——全部检查在同一地点完成', en: 'Alternativa Medical Center, 20 Pirogova St. — the whole examination in one place' } },
       { k: { ru: 'Взять с собой:', zh: '必带材料：', en: 'Bring With You:' }, v: { ru: 'Паспорт + нотариальный перевод, виза, миграционная карта, регистрация (МУ)', zh: '护照原件 + 俄语公证翻译件、签证、入境卡、住宿登记单', en: 'Passport + notarized translation, visa, migration card, registration slip' } },
-      { k: { ru: 'Куда сдать результат:', zh: '结果交至何处：', en: 'Where to Submit:' }, v: { ru: 'Показать справку в ОМД — Корп. 1, каб. 404/1 (временно, ремонт 3 эт.) для отметки срока', zh: '将结果出示给国际处 1号楼 404/1室（3楼装修期间）核销截止期', en: 'Show certificate at OMD — Bldg 1, Room 404/1 (3rd floor repair) to clear deadline' } }
+      { k: { ru: 'Куда сдать результат:', zh: '结果交至何处：', en: 'Where to Submit:' }, v: { ru: 'Справку — в ОМД (404/1): там отметят «пройдено»', zh: '把证明交到国际处（404/1）：登记为“已完成”', en: 'Bring the certificate to OMD (404/1): they mark it "completed"' } }
     ],
     pdfDemo: false,
-    phraseRu: 'Здравствуйте! Я иностранный студент КнАГУ. Мне нужно пройти медосвидетельствование по 162-ФЗ и флюорографию. Вот паспорт, перевод и регистрация.',
-    phraseHint: { ru: 'Покажите эту фразу в регистратуре клиники', zh: '请在体检中心前台直接出示以下俄语', en: 'Show this Russian sentence at the clinic reception' },
-    maps: [
-      { lbl: { ru: 'Альтернатива', zh: '体检中心', en: 'Alternativa' }, q: 'Альтернатива, улица Пирогова, 20' },
-      { lbl: { ru: 'ТКДЦ (Димитрова, 12)', zh: '胸透 ТКДЦ', en: 'TKDC (12 Dimitrova)' }, q: 'улица Димитрова, 12' }
-    ]
+    phraseKey: 'med',
+    maps: [{ lbl: { ru: 'Альтернатива', zh: '体检中心', en: 'Alternativa' }, q: 'Альтернатива, улица Пирогова, 20' }]
   },
   sim: {
     btn: { ru: 'СНИЛС → Госуслуги → SIM-карта', zh: 'СНИЛС → 政务网 → 手机卡', en: 'SNILS → Gosuslugi → SIM card' },
@@ -1291,21 +1562,19 @@ const ACTION_CARDS = {
       { k: { ru: 'Шаг 3–4 (ЕБС и SIM):', zh: '第3–4步（生物识别与办卡）：', en: 'Steps 3–4 (EBS & SIM):' }, v: { ru: 'Сдать лицо и голос (ЕБС) в уполномоченном банке → салон связи со смартфоном (привязка IMEI, ≤ 10 номеров)', zh: '持СНИЛС去授权银行采集人脸与声纹(ЕБС) → 带手机去运营商绑定IMEI办卡', en: 'Submit face+voice EBS at authorized bank → mobile store with phone (IMEI binding)' } }
     ],
     pdfDemo: false,
-    phraseRu: 'Здравствуйте! Я иностранный студент КнАГУ. Мне нужно оформить СНИЛС и подтвердить учётную запись Госуслуг (ЕСИА) для оформления SIM-карты.',
-    phraseHint: { ru: 'Покажите в окне МФЦ «Мои документы»', zh: '请在МФЦ办理窗口直接出示以下俄语', en: 'Show at the MFC service counter' },
+    phraseKey: 'sim',
     maps: [{ lbl: { ru: 'МФЦ (Интернац., 10/2)', zh: 'МФЦ政务中心', en: 'MFC (10/2 Internats.)' }, q: 'Интернациональный проспект, 10 корпус 2' }]
   },
   dms: {
     btn: { ru: 'Полис ДМС', zh: '医疗保险 (ДМС)', en: 'DMS health insurance' },
-    title: { ru: 'Карточка: полис ДМС', zh: '办事卡：医疗保险 (ДМС)', en: 'Action Card: DMS health insurance' },
+    title: { ru: 'Карточка: полис ДМС — оформляет ОМД', zh: '办事卡：医疗保险 (ДМС)——由国际处办理', en: 'Action Card: DMS policy — arranged by OMD' },
     rows: [
       { k: { ru: 'Что нужно:', zh: '需要什么：', en: 'What you need:' }, v: { ru: 'Действующий полис добровольного медицинского страхования (ДМС) на весь срок обучения', zh: '在整个学习期间有效的自愿医疗保险 (ДМС) 保单', en: 'A valid voluntary health insurance (DMS) policy for the whole study period' } },
-      { k: { ru: 'Где оформить:', zh: '在哪里办理：', en: 'Where:' }, v: { ru: 'В страховой компании (с какими компаниями работает вуз — уточняется в ОМД)', zh: '在保险公司办理（学校合作的保险公司请向国际处咨询）', en: 'At an insurance company (ask OMD which companies the university works with)' } },
-      { k: { ru: 'После оформления:', zh: '办好以后：', en: 'After that:' }, v: { ru: 'Принесите копию полиса в ОМД — Корп. 1, каб. 404/1', zh: '把保单复印件交到国际处——1号楼404/1室', en: 'Bring a copy of the policy to OMD — Bldg 1, Room 404/1' } }
+      { k: { ru: 'Где оформить:', zh: '在哪里办理：', en: 'Where:' }, v: { ru: 'Через ОМД — Корп. 1, каб. 404/1. Возьмите паспорт', zh: '通过国际处办理——1号楼404/1室。请带护照', en: 'Through OMD — Bldg 1, Room 404/1. Bring your passport' } },
+      { k: { ru: 'К врачу:', zh: '看病：', en: 'Seeing a doctor:' }, v: { ru: 'Первый раз — вместе с сотрудником ОМД, дальше сами: паспорт + полис', zh: '第一次由国际处工作人员陪同，以后自己去：带护照和保单', en: 'First time with OMD staff, then on your own: passport + policy' } }
     ],
     pdfDemo: false,
-    phraseRu: 'Здравствуйте! Я иностранный студент КнАГУ. Мне нужен полис ДМС на срок обучения.',
-    phraseHint: { ru: 'Покажите в страховой компании', zh: '请在保险公司出示以下俄语', en: 'Show at the insurance company' },
+    phraseKey: 'doctor',
     maps: [{ lbl: { ru: 'Корп. 1 (ОМД 404/1)', zh: '1号楼国际处', en: 'Bldg 1 (OMD)' }, q: 'КнАГУ, проспект Ленина, 27' }]
   },
   visa: {
@@ -1317,9 +1586,66 @@ const ACTION_CARDS = {
       { k: { ru: 'Взять с собой:', zh: '必带材料：', en: 'Bring With You:' }, v: { ru: 'Паспорт, миграционная карта, отрывная часть уведомления о прибытии, полис ДМС', zh: '护照、入境卡、入境登记回执联、医疗保险(ДМС)', en: 'Passport, migration card, arrival notification slip, DMS policy' } }
     ],
     pdfDemo: false,
-    phraseRu: 'Здравствуйте! Мне нужно продлить миграционный учёт. Вот мой паспорт, миграционная карта, отрывная часть уведомления и полис ДМС.',
-    phraseHint: { ru: 'Покажите в ОМД, каб. 404/1', zh: '请在国际处404/1室出示以下俄语', en: 'Show at OMD, Room 404/1' },
+    phraseKey: 'visa',
     maps: [{ lbl: { ru: 'Корп. 1 (ОМД 404/1)', zh: '1号楼国际处', en: 'Bldg 1 (OMD)' }, q: 'КнАГУ, проспект Ленина, 27' }]
+  }
+};
+
+// v7: фразы для показа в окне. Сотруднику показываем русский текст, студенту — перевод на его язык.
+const PHRASES = {
+  notary: {
+    ru: 'Здравствуйте! Я иностранный студент КнАГУ. Мне нужен перевод паспорта на русский язык с нотариальным заверением.',
+    zh: '您好！我是阿穆尔河畔共青城国立大学的外国留学生。我需要把护照翻译成俄语并办理公证。',
+    en: 'Hello! I am an international student of KNASTU. I need a Russian translation of my passport, certified by a notary.',
+    hint: { ru: 'Покажите в бюро переводов', zh: '请在翻译公证处出示', en: 'Show at the translation office' }
+  },
+  med: {
+    ru: 'Здравствуйте! Я иностранный студент КнАГУ. Я пришёл(ла) с группой ОМД на медицинское освидетельствование. Вот мой паспорт, перевод паспорта и регистрация.',
+    zh: '您好！我是阿穆尔河畔共青城国立大学的外国留学生，跟国际处的小组一起来做体检。这是我的护照、护照翻译件和住宿登记。',
+    en: 'Hello! I am an international student of KNASTU. I came with the OMD group for the medical examination. Here are my passport, its translation and my registration.',
+    hint: { ru: 'Покажите в регистратуре «Альтернативы»', zh: '请在“Альтернатива”前台出示', en: 'Show at the Alternativa reception' }
+  },
+  sim: {
+    ru: 'Здравствуйте! Я иностранный студент КнАГУ. Мне нужно оформить СНИЛС и подтвердить учётную запись Госуслуг (ЕСИА) для оформления SIM-карты.',
+    zh: '您好！我是阿穆尔河畔共青城国立大学的外国留学生。我需要办理 СНИЛС，并确认国家服务网站（Госуслуги）账号，用来办理手机卡。',
+    en: 'Hello! I am an international student of KNASTU. I need to get SNILS and verify my Gosuslugi (ESIA) account to get a SIM card.',
+    hint: { ru: 'Покажите в окне МФЦ «Мои документы»', zh: '请在 МФЦ 办理窗口出示', en: 'Show at the MFC service counter' }
+  },
+  visa: {
+    ru: 'Здравствуйте! Я иностранный студент КнАГУ. Мне нужно продлить миграционный учёт. Вот мой паспорт, миграционная карта, отрывная часть уведомления и полис ДМС.',
+    zh: '您好！我是阿穆尔河畔共青城国立大学的外国留学生。我需要延长移民登记。这是我的护照、入境卡、登记回执联和医疗保险（ДМС）。',
+    en: 'Hello! I am an international student of KNASTU. I need to extend my migration registration. Here are my passport, migration card, notification slip and DMS policy.',
+    hint: { ru: 'Покажите в ОМД, каб. 404/1', zh: '请在国际处404/1室出示', en: 'Show at OMD, Room 404/1' }
+  },
+  doctor: {
+    ru: 'Здравствуйте! Я иностранный студент КнАГУ, у меня полис ДМС. Мне нужно записаться к врачу.',
+    zh: '您好！我是阿穆尔河畔共青城国立大学的外国留学生，我有医疗保险（ДМС）。我需要预约看医生。',
+    en: 'Hello! I am an international student of KNASTU and I have a DMS policy. I need an appointment with a doctor.',
+    hint: { ru: 'Покажите в регистратуре поликлиники', zh: '请在诊所前台出示', en: 'Show at the clinic reception' }
+  },
+  photo: {
+    ru: 'Здравствуйте! Я иностранный студент КнАГУ. Мне нужны фотографии на документы, размер 3×4.',
+    zh: '您好！我是阿穆尔河畔共青城国立大学的外国留学生。我需要拍证件照，尺寸3×4。',
+    en: 'Hello! I am an international student of KNASTU. I need document photos, size 3×4.',
+    hint: { ru: 'Покажите в фотосалоне', zh: '请在照相馆出示', en: 'Show at the photo studio' }
+  },
+  bank: {
+    ru: 'Здравствуйте! Я иностранный студент КнАГУ. Я хочу открыть банковскую карту. Вот мой паспорт, перевод паспорта и регистрация.',
+    zh: '您好！我是阿穆尔河畔共青城国立大学的外国留学生。我想办一张银行卡。这是我的护照、护照翻译件和住宿登记。',
+    en: 'Hello! I am an international student of KNASTU. I would like to open a bank card. Here are my passport, its translation and my registration.',
+    hint: { ru: 'Покажите сотруднику банка', zh: '请向银行工作人员出示', en: 'Show to the bank staff' }
+  },
+  internet: {
+    ru: 'Здравствуйте! Я студент КнАГУ, живу в общежитии № 3 (ул. Котовского, 3). Я хочу подключить интернет в комнату.',
+    zh: '您好！我是阿穆尔河畔共青城国立大学的学生，住在3号宿舍（ул. Котовского, 3）。我想在房间里开通网络。',
+    en: 'Hello! I am a KNASTU student living in Dormitory No. 3 (3 Kotovskogo St.). I would like to connect internet in my room.',
+    hint: { ru: 'Покажите коменданту или в «Элком»', zh: '请向宿管或 Элком 工作人员出示', en: 'Show to the dorm manager or at Elkom' }
+  },
+  taxi: {
+    ru: 'Здравствуйте! Мне нужно в КнАГУ: проспект Ленина, 27.',
+    zh: '您好！我要去阿穆尔河畔共青城国立大学：列宁大街27号（проспект Ленина, 27）。',
+    en: 'Hello! I need to get to KNASTU: 27 Lenina Avenue.',
+    hint: { ru: 'Покажите водителю такси', zh: '请向出租车司机出示', en: 'Show to the taxi driver' }
   }
 };
 
@@ -1376,96 +1702,249 @@ const DEMO_STUDENTS = [
 
 // Step-by-step City Guides by Student Need (Tab 1 -> City)
 const CITY_NEEDS = {
-  sim: {
-    title: { ru: 'Оформить российскую SIM-карту (303-ФЗ)', zh: '办理俄罗斯手机卡（303-ФЗ全流程）', en: 'Get a Russian SIM Card (Law 303-FZ)' },
-    sub: { ru: 'По закону с 2025 г. нельзя просто купить SIM — нужно пройти 3 шага строго по порядку', zh: '根据法规不能直接买卡，必须按以下3个步骤依次办理', en: 'By law you must complete 3 steps strictly in order before buying a SIM' },
-    badge: { ru: '3 шага · связь', zh: '3步 · 办手机卡', en: '3 steps · SIM' },
+  // ---------------- Документы
+  notary: {
+    group: 'docs',
+    title: { ru: 'Сделать нотариальный перевод паспорта', zh: '办理护照公证翻译', en: 'Notarized passport translation' },
+    sub: { ru: 'Нужен почти везде: медкомиссия, СНИЛС, банк. Сделайте его первым', zh: '体检、СНИЛС、银行几乎都需要——请最先办理', en: 'Needed almost everywhere: medical check, SNILS, bank. Do it first' },
+    badge: { ru: '1 шаг · документы', zh: '1步 · 证件', en: '1 step · documents' },
     steps: [
       {
-        name: { ru: 'Шаг 1. Оформить СНИЛС и подтвердить Госуслуги (ЕСИА)', zh: '第1步：办理 СНИЛС 并实名确认 Госуслуги (ЕСИА)', en: 'Step 1. Get SNILS & Verify Gosuslugi (ESIA)' },
-        place: { ru: 'МФЦ «Мои документы» · Интернациональный пр., д. 10, корп. 2', zh: '多功能政务中心 МФЦ · Интернациональный пр., 10, корп. 2', en: 'MFC "Moi Dokumenty" · 10/2 Internatsionalny Ave' },
-        docs: { ru: 'Взять с собой: оригинал паспорта, нотариально заверенный перевод паспорта на русский, миграционную карту, регистрацию (МУ). Бесплатно.', zh: '必带材料：护照原件、护照俄语公证翻译件、入境卡、住宿登记单（免费办理）。', en: 'Bring: passport, notarized Russian translation, migration card, registration slip (Free).' },
-        hours: { ru: 'Справочная: 8-800-100-42-12 · Часы работы уточняйте на mfc27.ru', zh: '咨询电话：8-800-100-42-12 · 办公时间请查 mfc27.ru', en: 'Hotline: 8-800-100-42-12 · Confirm hours on mfc27.ru' },
-        mapQ: 'МФЦ, Интернациональный проспект, 10к2',
-        phraseKey: 'sim'
-      },
-      {
-        name: { ru: 'Шаг 2. Сдать биометрию (лицо и голос) в ЕБС', zh: '第2步：去银行网点采集人脸与声纹生物识别 (ЕБС)', en: 'Step 2. Submit Face & Voice Biometrics (EBS)' },
-        place: { ru: 'Уполномоченное отделение банка (Сбербанк, ВТБ и др. в центре города)', zh: '市中心授权银行网点（Сбербанк、ВТБ等）', en: 'Authorized Bank Branch (Sberbank, VTB, etc.)' },
-        docs: { ru: 'Взять с собой: паспорт + нотариальный перевод + уже полученный на Шаге 1 СНИЛС + e-mail для ЕСИА.', zh: '必带材料：护照、公证翻译件、第1步拿到的 СНИЛС 及电子邮箱。', en: 'Bring: passport + notarized translation + SNILS from Step 1 + email.' },
-        hours: { ru: 'Подойти к администратору зала и сказать «биометрия ЕБС для иностранного гражданина».', zh: '进入银行后向大堂经理说明“外国公民采集ЕБС生物识别”。', en: 'Ask lobby staff for "EBS biometric registration for foreign citizen".' },
-        mapQ: 'Сбербанк, проспект Ленина, Комсомольск-на-Амуре',
-        phraseKey: 'sim'
-      },
-      {
-        name: { ru: 'Шаг 3. Получить SIM-карту с привязкой IMEI телефона', zh: '第3步：前往运营商门店绑定手机 IMEI 并领卡', en: 'Step 3. Get SIM Card with Phone IMEI Binding' },
-        place: { ru: 'Официальный салон связи (МТС, МегаФон, Билайн, Т2 на пр. Ленина)', zh: '列宁大街官方运营商营业厅（МТС、МегаФон、Билайн、Т2）', en: 'Official Carrier Store (MTS, MegaFon, Beeline, T2 on Lenina Ave)' },
-        docs: { ru: 'Взять с собой: паспорт + перевод, смартфон (оператор сверит IMEI) и подтверждённый статус ЕБС в Госуслугах.', zh: '必带材料：护照与翻译件、本人智能手机（需核验IMEI码）及已通过的ЕБС记录。', en: 'Bring: passport + translation, your smartphone (IMEI required), verified EBS.' },
-        hours: { ru: 'Лимит по закону 303-ФЗ — не более 10 SIM-карт на одного иностранного гражданина.', zh: '303-ФЗ规定：每位外国公民名下最多登记10张俄手机卡。', en: 'Law 303-FZ limit: max 10 SIM cards per foreign citizen.' },
-        mapQ: 'салон связи, проспект Ленина, Комсомольск-на-Амуре',
-        phraseKey: null
+        name: { ru: 'Заказать перевод паспорта на русский с нотариальным заверением', zh: '办理护照俄语翻译并公证', en: 'Order a Russian translation of your passport, certified by a notary' },
+        place: { ru: 'Бюро переводов · ул. Мира, 29, офис 15', zh: '翻译公证处 · ул. Мира, 29，15号办公室', en: 'Translation office · 29 Mira St., office 15' },
+        docs: { ru: 'Взять с собой: паспорт. Цена: примерно 1000–1500 ₽ (паспорта стран СНГ), около 2000 ₽ (китайский паспорт).', zh: '必带：护照。费用：独联体国家护照约1000–1500卢布，中国护照约2000卢布。', en: 'Bring: passport. Price: about 1,000–1,500 ₽ (CIS passports), about 2,000 ₽ (Chinese passport).' },
+        hours: { ru: 'Адрес подсказал ОМД КнАГУ · сроки готовности уточняйте на месте', zh: '地址由国际处提供 · 办理时间请当场确认', en: 'Address recommended by KNASTU OMD · ask how long it takes on site' },
+        mapQ: 'улица Мира, 29',
+        phraseKey: 'notary'
       }
     ]
   },
   med: {
-    title: { ru: 'Пройти медкомиссию (162-ФЗ ≤ 30 дн.) и флюорографию', zh: '完成30天法定体检 (162-ФЗ) 与胸透', en: 'Complete 30-Day Medical Exam & Chest X-Ray' },
-    sub: { ru: 'Обязательно в течение 30 календарных дней с даты въезда — адреса ниже (пример, уточняются в ОМД)', zh: '须在入境30个自然日内完成 — 以下为示例地址（以404/1室通知为准）', en: 'Mandatory within 30 calendar days of arrival — sample addresses (confirm at OMD)' },
-    badge: { ru: '3 шага · 162-ФЗ', zh: '3步 · 30天体检', en: '3 steps · 162-FZ' },
+    group: 'docs',
+    title: { ru: 'Пройти медкомиссию (162-ФЗ, ≤ 30 дней)', zh: '完成法定体检（162-ФЗ，30天内）', en: 'Medical examination (162-FZ, within 30 days)' },
+    sub: { ru: 'Идёте группой вместе с сотрудником ОМД — всё обследование в «Альтернативе»', zh: '与国际处工作人员集体前往——全部检查都在“Альтернатива”完成', en: 'You go as a group with OMD staff — the whole examination is at Alternativa' },
+    badge: { ru: '3 шага · 162-ФЗ', zh: '3步 · 法定体检', en: '3 steps · 162-FZ' },
     steps: [
       {
-        name: { ru: 'Шаг 1. Обязательное медосвидетельствование иностранного гражданина', zh: '第1步：外国公民法定医学体检', en: 'Step 1. Mandatory Foreign Citizen Medical Check' },
-        place: { ru: 'ЛДЦ «Альтернатива» · ул. Пирогова, 20 (пример, уточняется в ОМД)', zh: '“Альтернатива”医疗中心 · ул. Пирогова, 20（示例，请与国际处确认）', en: 'Alternativa Medical Center · 20 Pirogova St. (sample)' },
-        docs: { ru: 'Взять с собой: паспорт, нотариальный перевод паспорта, визу/миграционную карту, регистрацию.', zh: '必带材料：护照原件、公证翻译件、签证/入境卡、住宿登记单。', en: 'Bring: passport, notarized translation, visa/migration card, registration.' },
-        hours: { ru: 'Пн–Пт 09:00–15:00 · Регистратура медкомиссий: +7 (4217) 23-17-00', zh: '周一至周五 09:00–15:00 · 体检前台：+7 (4217) 23-17-00', en: 'Mon–Fri 09:00–15:00 · Desk: +7 (4217) 23-17-00' },
+        name: { ru: 'Шаг 1. Записаться в группу на медкомиссию', zh: '第1步：在国际处报名参加集体体检', en: 'Step 1. Join the OMD medical exam group' },
+        place: { ru: 'ОМД КнАГУ · Корпус № 1, 4-й этаж, каб. 404/1', zh: 'КнАГУ国际处 · 1号楼4层 404/1室', en: 'KNASTU OMD · Building 1, 4th floor, Room 404/1' },
+        docs: { ru: 'ОМД собирает группу и называет дату. Сделайте это в первые дни: срок — 30 календарных дней с даты въезда.', zh: '国际处组织小组并通知日期。请在刚到的几天内报名：期限为入境后30个自然日。', en: 'OMD forms a group and tells you the date. Do it in your first days: the deadline is 30 calendar days after entry.' },
+        hours: { ru: 'interdept@knastu.ru', zh: 'interdept@knastu.ru', en: 'interdept@knastu.ru' },
+        mapQ: 'КнАГУ, проспект Ленина, 27',
+        phraseKey: null
+      },
+      {
+        name: { ru: 'Шаг 2. Пройти медкомиссию в «Альтернативе» вместе с группой', zh: '第2步：随小组在“Альтернатива”完成体检', en: 'Step 2. Have the examination at Alternativa with the group' },
+        place: { ru: 'ЛДЦ «Альтернатива» · ул. Пирогова, 20', zh: '“Альтернатива”医疗中心 · ул. Пирогова, 20', en: 'Alternativa Medical Center · 20 Pirogova St.' },
+        docs: { ru: 'Взять с собой: паспорт, нотариальный перевод паспорта, миграционную карту, регистрацию. Всё обследование — в одном месте.', zh: '必带材料：护照、护照公证翻译件、入境卡、住宿登记。全部检查在同一个地方完成。', en: 'Bring: passport, notarized translation, migration card, registration. The whole examination is in one place.' },
+        hours: { ru: 'Часы работы и телефон — в 2ГИС', zh: '营业时间和电话请查 2ГИС', en: 'Hours and phone: see 2GIS' },
         mapQ: 'Альтернатива, улица Пирогова, 20',
         phraseKey: 'med'
       },
       {
-        name: { ru: 'Шаг 2. Пройти флюорографию', zh: '第2步：完成胸部X光检查（胸透）', en: 'Step 2. Complete Chest X-Ray (Fluorography)' },
-        place: { ru: 'КГБУЗ «ТКДЦ» · ул. Димитрова, 12, кабинет № 122 (пример)', zh: '区域诊断中心 ТКДЦ · ул. Димитрова, 12，122室（示例）', en: 'Regional Diagnostic Center TKDC · 12 Dimitrova St., Rm 122' },
-        docs: { ru: 'Взять с собой: паспорт, перевод паспорта, регистрацию и направление (если выдано).', zh: '必带材料：护照、翻译件、住宿登记及转诊单（如有）。', en: 'Bring: passport, translation, registration & referral (if issued).' },
-        hours: { ru: 'Регистратура: +7 (4217) 24-16-71 · Часы кабинета № 122 уточняются в регистратуре', zh: '前台：+7 (4217) 24-16-71 · 122室开放时间请咨询前台', en: 'Reception: +7 (4217) 24-16-71 · Confirm Rm 122 hours' },
-        mapQ: 'улица Димитрова, 12',
-        phraseKey: 'med'
-      },
-      {
-        name: { ru: 'Шаг 3. Подтвердить прохождение в ОМД КнАГУ', zh: '第3步：到校国际处登记确认已体检', en: 'Step 3. Confirm Completion at KNASTU OMD' },
-        place: { ru: 'КнАГУ, Корпус № 1 (пр. Ленина, 27), 4-й этаж, каб. 404/1', zh: 'КнАГУ 1号楼（列宁大街27号）4层 404/1 室', en: 'KNASTU Building 1 (27 Lenina Ave), 4th Floor, Room 404/1' },
-        docs: { ru: 'Показать отметку/справку о прохождении (диагнозы в базу не загружаются — ставится только статус «Пройдено»).', zh: '出示体检完成回执（系统按152-ФЗ仅记录“已完成”状态，不上传病历）。', en: 'Show completion receipt (only "Completed" status is recorded per Law 152-FZ).' },
-        hours: { ru: 'Временно в 404/1 на период ремонта 3-го этажа · interdept@knastu.ru', zh: '3层装修期间暂驻404/1室 · interdept@knastu.ru', en: 'Temporarily in 404/1 during 3rd-floor repair · interdept@knastu.ru' },
-        mapQ: 'проспект Ленина, 27',
+        name: { ru: 'Шаг 3. Отдать справку в ОМД', zh: '第3步：把体检证明交到国际处', en: 'Step 3. Bring the certificate to OMD' },
+        place: { ru: 'ОМД КнАГУ · Корпус № 1, 4-й этаж, каб. 404/1', zh: 'КнАГУ国际处 · 1号楼4层 404/1室', en: 'KNASTU OMD · Building 1, 4th floor, Room 404/1' },
+        docs: { ru: 'ОМД ставит отметку «пройдено». Диагнозы никуда не загружаются — только статус (152-ФЗ).', zh: '国际处登记为“已完成”。不上传任何诊断信息，只记录状态（152-ФЗ）。', en: 'OMD marks it "completed". No diagnoses are uploaded — status only (Law 152-FZ).' },
+        hours: { ru: 'ОМД временно в 404/1 — на 3-м этаже Корпуса № 1 ремонт', zh: '国际处临时在404/1室办公——1号楼3层正在装修', en: 'OMD is temporarily in 404/1 — the 3rd floor of Building 1 is under repair' },
+        mapQ: 'КнАГУ, проспект Ленина, 27',
         phraseKey: null
       }
     ]
   },
   reg: {
-    title: { ru: 'Заселиться в общежитие и продлить миграционный учёт', zh: '办理宿舍入住与住宿/签证延期登记', en: 'Dormitory Check-In & Migration Registration' },
-    sub: { ru: 'Основное общежитие иностранцев — ул. Котовского, 3; учёт и его продление оформляет ОМД', zh: '留学生主要宿舍在 ул. Котовского, 3；住宿登记及延期由国际处办理', en: 'Primary dorm at 3 Kotovskogo St.; registration & renewal are handled by OMD' },
-    badge: { ru: '3 шага · учёт', zh: '3步 · 住宿登记', en: '3 steps · Reg' },
+    group: 'docs',
+    title: { ru: 'Заселиться в общежитие и продлить миграционный учёт', zh: '办理宿舍入住与移民登记延期', en: 'Dormitory check-in & migration registration' },
+    sub: { ru: 'Основное общежитие иностранцев — ул. Котовского, 3; учёт и его продление оформляет ОМД', zh: '留学生主要宿舍在 ул. Котовского, 3；登记及延期由国际处办理', en: 'Main dorm at 3 Kotovskogo St.; registration & renewal are handled by OMD' },
+    badge: { ru: '3 шага · учёт', zh: '3步 · 登记', en: '3 steps · registration' },
     steps: [
       {
-        name: { ru: 'Шаг 1. Заселение в общежитие КнАГУ', zh: '第1步：前往3号宿舍办理入住', en: 'Step 1. Check In at KNASTU Dormitory #3' },
-        place: { ru: 'Общежитие № 3 КнАГУ · ул. Котовского, 3', zh: 'КнАГУ 3号宿舍 · ул. Котовского, 3（紧邻主校区）', en: 'KNASTU Dormitory #3 · 3 Kotovskogo St.' },
+        name: { ru: 'Шаг 1. Заселение в общежитие КнАГУ', zh: '第1步：前往3号宿舍办理入住', en: 'Step 1. Check in at KNASTU Dormitory No. 3' },
+        place: { ru: 'Общежитие № 3 КнАГУ · ул. Котовского, 3', zh: 'КнАГУ 3号宿舍 · ул. Котовского, 3（紧邻主校区）', en: 'KNASTU Dormitory No. 3 · 3 Kotovskogo St.' },
         docs: { ru: 'Взять с собой: паспорт, направление на заселение, фото 3×4, справку о флюорографии (при наличии).', zh: '必带材料：护照、住宿分配单、3×4照片、胸透证明（如有）。', en: 'Bring: passport, housing slip, 3×4 photos, X-ray certificate (if available).' },
-        hours: { ru: 'Обратиться к коменданту общежития · В 3 минутах пешком от Корпусов № 1 и № 2', zh: '联系宿管老师 · 步行3分钟即可到达1号楼和2号楼', en: 'Visit the Dorm Manager · 3 min walk from Buildings 1 & 2' },
+        hours: { ru: 'Обратиться к коменданту общежития · 3 минуты пешком до Корпуса № 1', zh: '联系宿管老师 · 步行3分钟到1号楼', en: 'See the dorm manager · 3 min walk to Building 1' },
         mapQ: 'улица Котовского, 3',
         phraseKey: null
       },
       {
-        name: { ru: 'Шаг 2. Подать документы на постановку / продление учёта в ОМД', zh: '第2步：到国际处提交住宿登记与延期材料', en: 'Step 2. Submit Registration / Renewal Docs at OMD' },
-        place: { ru: 'КнАГУ, Корпус № 1, каб. 404/1 (временно из-за ремонта 3-го этажа)', zh: 'КнАГУ 1号楼 404/1 室（3层装修期间）', en: 'KNASTU Building 1, Room 404/1 (3rd floor repair)' },
-        docs: { ru: 'Взять с собой: паспорт, миграционную карту, отрывную часть текущей регистрации, действующий полис ДМС.', zh: '必带材料：护照、入境卡、现有住宿登记回执、有效医疗保险(ДМС)。', en: 'Bring: passport, migration card, current registration slip, valid DMS policy.' },
-        hours: { ru: 'Подавать не позднее чем за 14–20 дней до окончания срока регистрации или визы!', zh: '请务必在签证或登记到期前14–20天提交材料！', en: 'Submit at least 14–20 days before expiration!' },
-        mapQ: 'проспект Ленина, 27',
+        name: { ru: 'Шаг 2. Подать документы на постановку / продление учёта в ОМД', zh: '第2步：到国际处提交登记或延期材料', en: 'Step 2. Submit registration / renewal documents at OMD' },
+        place: { ru: 'ОМД КнАГУ · Корпус № 1, 4-й этаж, каб. 404/1', zh: 'КнАГУ国际处 · 1号楼4层 404/1室', en: 'KNASTU OMD · Building 1, 4th floor, Room 404/1' },
+        docs: { ru: 'Взять с собой: паспорт, миграционную карту, отрывную часть текущей регистрации, действующий полис ДМС.', zh: '必带材料：护照、入境卡、现有登记回执联、有效医疗保险（ДМС）。', en: 'Bring: passport, migration card, current registration slip, valid DMS policy.' },
+        hours: { ru: 'Подавать не позднее чем за 14–20 дней до окончания срока. Снимаете квартиру — документы на учёт подаются через ваш деканат.', zh: '请在到期前14–20天提交。如果在校外租房，登记材料通过所在学院教务办提交。', en: 'Submit at least 14–20 days before expiry. Renting a flat? Registration documents go through your deanery.' },
+        mapQ: 'КнАГУ, проспект Ленина, 27',
         phraseKey: 'visa'
       },
       {
         name: { ru: 'Шаг 3. Получить в ОМД подтверждение учёта', zh: '第3步：到国际处领取登记回执', en: 'Step 3. Collect the registration slip at OMD' },
-        place: { ru: 'КнАГУ, Корпус № 1, каб. 404/1 (временно из-за ремонта 3-го этажа)', zh: 'КнАГУ 1号楼 404/1 室（3层装修期间）', en: 'KNASTU Building 1, Room 404/1 (3rd floor repair)' },
+        place: { ru: 'ОМД КнАГУ · Корпус № 1, 4-й этаж, каб. 404/1', zh: 'КнАГУ国际处 · 1号楼4层 404/1室', en: 'KNASTU OMD · Building 1, 4th floor, Room 404/1' },
         docs: { ru: 'ОМД оформляет уведомление сам. Вам выдадут отрывную часть — храните её вместе с паспортом.', zh: '登记通知由国际处办理。您会拿到回执联——请与护照一起保管。', en: 'OMD files the notification. You receive the slip — keep it with your passport.' },
-        hours: { ru: 'Срок продления ОМД напомнит заранее (контрольная точка Т-14).', zh: '国际处会提前提醒延期时间（Т-14节点）。', en: 'OMD reminds you in advance (T-14 checkpoint).' },
+        hours: { ru: 'Срок продления ОМД напомнит заранее.', zh: '国际处会提前提醒延期时间。', en: 'OMD reminds you about the renewal in advance.' },
         mapQ: 'КнАГУ, проспект Ленина, 27',
         phraseKey: null
+      }
+    ]
+  },
+  sim: {
+    group: 'docs',
+    title: { ru: 'Оформить российскую SIM-карту (303-ФЗ)', zh: '办理俄罗斯手机卡（303-ФЗ）', en: 'Get a Russian SIM card (Law 303-FZ)' },
+    sub: { ru: 'Просто купить SIM нельзя — нужно пройти 3 шага строго по порядку', zh: '不能直接买卡，必须按以下3个步骤依次办理', en: 'You cannot just buy a SIM — complete 3 steps strictly in order' },
+    badge: { ru: '3 шага · связь', zh: '3步 · 手机卡', en: '3 steps · SIM' },
+    steps: [
+      {
+        name: { ru: 'Шаг 1. Оформить СНИЛС и подтвердить Госуслуги (ЕСИА)', zh: '第1步：办理 СНИЛС 并实名确认 Госуслуги (ЕСИА)', en: 'Step 1. Get SNILS & verify Gosuslugi (ESIA)' },
+        place: { ru: 'МФЦ «Мои документы» · Интернациональный пр., д. 10, корп. 2', zh: '多功能政务中心 МФЦ · Интернациональный пр., 10, корп. 2', en: 'MFC "Moi Dokumenty" · 10/2 Internatsionalny Ave' },
+        docs: { ru: 'Взять с собой: паспорт, нотариальный перевод паспорта, миграционную карту, регистрацию. Бесплатно.', zh: '必带材料：护照原件、护照公证翻译件、入境卡、住宿登记单（免费办理）。', en: 'Bring: passport, notarized translation, migration card, registration slip (free).' },
+        hours: { ru: 'Справочная: 8-800-100-42-12 · часы работы — на mfc27.ru', zh: '咨询电话：8-800-100-42-12 · 办公时间请查 mfc27.ru', en: 'Hotline: 8-800-100-42-12 · hours on mfc27.ru' },
+        mapQ: 'МФЦ, Интернациональный проспект, 10к2',
+        phraseKey: 'sim'
+      },
+      {
+        name: { ru: 'Шаг 2. Сдать биометрию (лицо и голос) в ЕБС', zh: '第2步：去银行采集人脸与声纹生物识别 (ЕБС)', en: 'Step 2. Submit face & voice biometrics (EBS)' },
+        place: { ru: 'Отделение банка с биометрией (например, Сбербанк · пр. Ленина, 60 или пр. Ленина, 13)', zh: '可采集生物识别的银行网点（例如 Сбербанк · пр. Ленина, 60 或 пр. Ленина, 13）', en: 'Bank branch with biometrics (e.g. Sberbank · 60 or 13 Lenina Ave)' },
+        docs: { ru: 'Взять с собой: паспорт + нотариальный перевод + СНИЛС с Шага 1 + e-mail для ЕСИА.', zh: '必带材料：护照、公证翻译件、第1步拿到的 СНИЛС 及电子邮箱。', en: 'Bring: passport + notarized translation + SNILS from Step 1 + email.' },
+        hours: { ru: 'Скажите администратору зала: «биометрия ЕБС для иностранного гражданина».', zh: '进入银行后向大堂经理说明“外国公民采集ЕБС生物识别”。', en: 'Tell the lobby staff: "EBS biometrics for a foreign citizen".' },
+        mapQ: 'Сбербанк, проспект Ленина, 60',
+        phraseKey: 'sim'
+      },
+      {
+        name: { ru: 'Шаг 3. Получить SIM-карту с привязкой IMEI телефона', zh: '第3步：前往运营商门店绑定手机 IMEI 并领卡', en: 'Step 3. Get the SIM card with your phone IMEI' },
+        place: { ru: 'Официальный салон связи (МТС, МегаФон, Билайн, Т2 на пр. Ленина)', zh: '列宁大街官方运营商营业厅（МТС、МегаФон、Билайн、Т2）', en: 'Official carrier store (MTS, MegaFon, Beeline, T2 on Lenina Ave)' },
+        docs: { ru: 'Взять с собой: паспорт + перевод, смартфон (оператор сверит IMEI) и подтверждённый статус ЕБС в Госуслугах.', zh: '必带材料：护照与翻译件、本人智能手机（需核验IMEI码）及已通过的ЕБС记录。', en: 'Bring: passport + translation, your smartphone (IMEI check), verified EBS.' },
+        hours: { ru: 'По закону 303-ФЗ — не более 10 SIM-карт на одного иностранного гражданина.', zh: '303-ФЗ规定：每位外国公民名下最多登记10张俄手机卡。', en: 'Law 303-FZ: max 10 SIM cards per foreign citizen.' },
+        mapQ: 'салон связи, проспект Ленина, Комсомольск-на-Амуре',
+        phraseKey: null
+      }
+    ]
+  },
+  dms: {
+    group: 'docs',
+    title: { ru: 'Полис ДМС и поход к врачу', zh: '医疗保险（ДМС）与看病', en: 'DMS insurance and seeing a doctor' },
+    sub: { ru: 'Полис оформляет ОМД. К врачу первый раз — вместе с сотрудником ОМД, дальше сами', zh: '保险由国际处办理。第一次看病有国际处工作人员陪同，以后自己去', en: 'OMD arranges the policy. First doctor visit with OMD staff, then on your own' },
+    badge: { ru: '2 шага · здоровье', zh: '2步 · 健康', en: '2 steps · health' },
+    steps: [
+      {
+        name: { ru: 'Шаг 1. Оформить полис ДМС через ОМД', zh: '第1步：通过国际处办理医疗保险（ДМС）', en: 'Step 1. Get a DMS policy through OMD' },
+        place: { ru: 'ОМД КнАГУ · Корпус № 1, 4-й этаж, каб. 404/1', zh: 'КнАГУ国际处 · 1号楼4层 404/1室', en: 'KNASTU OMD · Building 1, 4th floor, Room 404/1' },
+        docs: { ru: 'Возьмите паспорт — что ещё нужно, скажут в ОМД. Полис нужен на весь срок обучения.', zh: '请带上护照，其他材料国际处会告诉您。保险须覆盖整个学习期间。', en: 'Bring your passport — OMD will tell you what else is needed. The policy must cover your whole study period.' },
+        hours: { ru: 'Полис понадобится и при продлении миграционного учёта', zh: '延长移民登记时也需要这份保险', en: 'You will also need it to extend your registration' },
+        mapQ: 'КнАГУ, проспект Ленина, 27',
+        phraseKey: null
+      },
+      {
+        name: { ru: 'Шаг 2. Первый визит к врачу — вместе с сотрудником ОМД', zh: '第2步：第一次看病由国际处工作人员陪同', en: 'Step 2. First doctor visit together with OMD staff' },
+        place: { ru: 'Поликлиника по вашему полису ДМС (адрес указан в полисе)', zh: '医疗保险指定的诊所（地址写在保单上）', en: 'The clinic named in your DMS policy' },
+        docs: { ru: 'В первый раз сотрудник ОМД идёт с вами и показывает, как записаться. Дальше ходите сами: возьмите паспорт и полис.', zh: '第一次国际处工作人员会陪您去，教您如何挂号。以后您可以自己去：带上护照和保单。', en: 'The first time, OMD staff go with you and show how to book. After that you go on your own: bring your passport and policy.' },
+        hours: { ru: 'Не знаете, куда идти, — сначала напишите в ОМД: interdept@knastu.ru', zh: '不知道该去哪里时，请先联系国际处：interdept@knastu.ru', en: 'Not sure where to go? Contact OMD first: interdept@knastu.ru' },
+        mapQ: null,
+        phraseKey: 'doctor'
+      }
+    ]
+  },
+  photo: {
+    group: 'docs',
+    kind: 'places',
+    title: { ru: 'Сфотографироваться на документы', zh: '拍证件照', en: 'Get document photos' },
+    sub: { ru: 'Фото 3×4 нужны для общежития и документов', zh: '宿舍和各种证件需要3×4照片', en: '3×4 photos are needed for the dorm and documents' },
+    badge: { ru: '1 место', zh: '1个地点', en: '1 place' },
+    steps: [
+      {
+        name: { ru: 'Фотосалон', zh: '照相馆', en: 'Photo studio' },
+        place: { ru: 'пр. Ленина, 42', zh: 'пр. Ленина, 42（列宁大街42号）', en: '42 Lenina Ave' },
+        docs: { ru: 'Скажите, для какого документа фото: размер бывает разный.', zh: '请说明照片用于什么证件：尺寸可能不同。', en: 'Say which document the photo is for: sizes differ.' },
+        hours: { ru: 'Рядом с КнАГУ · часы работы — в 2ГИС', zh: '离学校很近 · 营业时间请查 2ГИС', en: 'Near KNASTU · opening hours: see 2GIS' },
+        mapQ: 'проспект Ленина, 42',
+        phraseKey: 'photo'
+      }
+    ]
+  },
+  // ---------------- Быт
+  bank: {
+    group: 'life',
+    kind: 'places',
+    title: { ru: 'Открыть банковскую карту', zh: '办理银行卡', en: 'Open a bank card' },
+    sub: { ru: 'Чаще всего иностранные студенты открывают карту в Сбербанке', zh: '留学生最常在 Сбербанк（俄罗斯储蓄银行）办卡', en: 'International students most often open a card at Sberbank' },
+    badge: { ru: '2 отделения', zh: '2个网点', en: '2 branches' },
+    steps: [
+      {
+        name: { ru: 'Сбербанк', zh: 'Сбербанк（俄罗斯储蓄银行）', en: 'Sberbank' },
+        place: { ru: 'пр. Ленина, 60', zh: 'пр. Ленина, 60（列宁大街60号）', en: '60 Lenina Ave' },
+        docs: { ru: 'Взять с собой: паспорт, нотариальный перевод паспорта, миграционную карту, регистрацию. Точный список уточните в банке.', zh: '必带材料：护照、护照公证翻译件、入境卡、住宿登记。具体材料请向银行确认。', en: 'Bring: passport, notarized translation, migration card, registration. Check the exact list at the bank.' },
+        hours: { ru: 'Часы работы — в 2ГИС', zh: '营业时间请查 2ГИС', en: 'Opening hours: see 2GIS' },
+        mapQ: 'Сбербанк, проспект Ленина, 60',
+        phraseKey: 'bank'
+      },
+      {
+        name: { ru: 'Сбербанк', zh: 'Сбербанк（俄罗斯储蓄银行）', en: 'Sberbank' },
+        place: { ru: 'пр. Ленина, 13', zh: 'пр. Ленина, 13（列宁大街13号）', en: '13 Lenina Ave' },
+        docs: { ru: 'Второе отделение на проспекте Ленина — выберите то, что ближе.', zh: '列宁大街上的另一个网点——选离您近的去。', en: 'Another branch on Lenina Ave — choose the nearer one.' },
+        hours: { ru: 'Часы работы — в 2ГИС', zh: '营业时间请查 2ГИС', en: 'Opening hours: see 2GIS' },
+        mapQ: 'Сбербанк, проспект Ленина, 13',
+        phraseKey: 'bank'
+      }
+    ]
+  },
+  internet: {
+    group: 'life',
+    title: { ru: 'Подключить интернет в общежитии', zh: '宿舍开通网络', en: 'Internet in the dormitory' },
+    sub: { ru: 'В общежитии интернет подключает провайдер «Элком»', zh: '宿舍网络由 Элком 公司提供', en: 'Dorm internet is provided by Elkom' },
+    badge: { ru: '1 шаг · связь', zh: '1步 · 网络', en: '1 step · internet' },
+    steps: [
+      {
+        name: { ru: 'Подать заявку в «Элком»', zh: '向 Элком 申请开通', en: 'Apply to Elkom' },
+        place: { ru: 'Провайдер «Элком» · контакты — у коменданта общежития № 3', zh: 'Элком 网络公司 · 联系方式请问3号宿舍宿管', en: 'Elkom provider · contacts from the Dorm No. 3 manager' },
+        docs: { ru: 'Назовите номер общежития и комнаты. Сколько стоит и как платить — уточните при подключении.', zh: '告诉对方宿舍楼号和房间号。费用和缴费方式请在开通时确认。', en: 'Give your dorm and room number. Ask about price and payment when connecting.' },
+        hours: { ru: 'Пока интернета нет — в корпусах работает Wi-Fi КнАГУ (кнопка на вкладке «Кампус»)', zh: '开通前可使用教学楼里的校园 Wi-Fi（见“校园”页按钮）', en: 'Until then, use KNASTU Wi-Fi in the campus buildings (button on the Campus tab)' },
+        mapQ: 'Элком',
+        phraseKey: 'internet'
+      }
+    ]
+  },
+  shop: {
+    group: 'life',
+    kind: 'places',
+    title: { ru: 'Купить посуду, постельное, одежду', zh: '购买餐具、床上用品、衣服', en: 'Buy dishes, bedding, clothes' },
+    sub: { ru: 'Ближайшие магазины, которые советует ОМД', zh: '国际处推荐的附近商店', en: 'Nearby shops recommended by OMD' },
+    badge: { ru: '2 места', zh: '2个地点', en: '2 places' },
+    steps: [
+      {
+        name: { ru: 'Самбери в ТЦ «Бум»', zh: '“Бум”商场里的 Самбери 超市', en: 'Samberi in the Bum mall' },
+        place: { ru: 'ул. Димитрова, 14', zh: 'ул. Димитрова, 14（季米特洛夫街14号）', en: '14 Dimitrova St.' },
+        docs: { ru: 'Продукты, посуда, постельное бельё, товары для дома.', zh: '食品、餐具、床上用品、家居用品。', en: 'Groceries, dishes, bedding, household goods.' },
+        hours: { ru: 'Часы работы — в 2ГИС', zh: '营业时间请查 2ГИС', en: 'Opening hours: see 2GIS' },
+        mapQ: 'Самбери, улица Димитрова, 14',
+        phraseKey: null
+      },
+      {
+        name: { ru: 'Магазин «Ксими»', zh: '“Ксими”商店', en: 'Ksimi store' },
+        place: { ru: 'пр. Ленина, 39', zh: 'пр. Ленина, 39（列宁大街39号）', en: '39 Lenina Ave' },
+        docs: { ru: 'Одежда, электроника, товары для дома.', zh: '服装、电子产品、家居用品。', en: 'Clothes, electronics, household goods.' },
+        hours: { ru: 'Часы работы — в 2ГИС', zh: '营业时间请查 2ГИС', en: 'Opening hours: see 2GIS' },
+        mapQ: 'проспект Ленина, 39',
+        phraseKey: null
+      }
+    ]
+  },
+  taxi: {
+    group: 'life',
+    kind: 'places',
+    title: { ru: 'Такси и карты города', zh: '打车和城市地图', en: 'Taxi and city maps' },
+    sub: { ru: 'Студенты пользуются 2ГИС и Яндекс Go', zh: '学生常用 2ГИС 和 Yandex Go', en: 'Students use 2GIS and Yandex Go' },
+    badge: { ru: '2 приложения', zh: '2个应用', en: '2 apps' },
+    steps: [
+      {
+        name: { ru: '2ГИС — карта города', zh: '2ГИС——城市地图', en: '2GIS — city map' },
+        place: { ru: 'Приложение 2ГИС', zh: '2ГИС 应用', en: '2GIS app' },
+        docs: { ru: 'Скачайте карту Комсомольска-на-Амуре заранее — она работает без интернета. Ищите по адресам из этой вкладки.', zh: '提前下载阿穆尔河畔共青城的地图——没有网络也能用。用本页的地址搜索。', en: 'Download the Komsomolsk-on-Amur map in advance — it works offline. Search by the addresses on this tab.' },
+        mapQ: null,
+        links: [{ lbl: { ru: 'Открыть 2ГИС', zh: '打开 2ГИС', en: 'Open 2GIS' }, url: 'https://2gis.ru/komsomolsk', cls: 'btn-2gis' }],
+        phraseKey: null
+      },
+      {
+        name: { ru: 'Яндекс Go — такси', zh: 'Yandex Go——打车', en: 'Yandex Go — taxi' },
+        place: { ru: 'Приложение Яндекс Go', zh: 'Yandex Go 应用', en: 'Yandex Go app' },
+        docs: { ru: 'Адрес пишите по-русски: КнАГУ — «проспект Ленина, 27», общежитие № 3 — «улица Котовского, 3». Способ оплаты выберите в приложении.', zh: '地址请用俄语输入：学校——“проспект Ленина, 27”，3号宿舍——“улица Котовского, 3”。在应用里选择付款方式。', en: 'Type addresses in Russian: KNASTU — "проспект Ленина, 27", Dorm No. 3 — "улица Котовского, 3". Choose payment in the app.' },
+        mapQ: null,
+        links: [{ lbl: { ru: 'Открыть Яндекс Go', zh: '打开 Yandex Go', en: 'Open Yandex Go' }, url: 'https://go.yandex/', cls: 'btn-ymap' }],
+        phraseKey: 'taxi'
       }
     ]
   }
@@ -1503,7 +1982,7 @@ const LK_ANNS = {
     }
   }],
   all: [{
-    id: 'a_opros', date: 'до 15.12.2026', from: { ru: 'КнАГУ', zh: 'КнАГУ', en: 'KNASTU' },
+    id: 'a_opros', date: { ru: 'до 15.12.2026', zh: '截至 15.12.2026', en: 'by 15.12.2026' }, from: { ru: 'КнАГУ', zh: 'КнАГУ', en: 'KNASTU' },
     title: { ru: 'Опрос «Качество образования»', zh: '“教育质量”问卷调查', en: '"Quality of education" survey' },
     body: {
       ru: 'До 15 декабря включительно пройдите опрос на платформе «Неравнодушный человек». Опрос анонимный, результаты используются только в обобщённом виде.',
@@ -1555,7 +2034,7 @@ const STATE = {
   lang: 'ru',
   tab: 'map',
   mapMode: 'campus', // 'campus' | 'city'
-  activeNeed: 'sim', // 'sim' | 'med' | 'reg'
+  activeNeed: 'notary', // ключ из CITY_NEEDS
   startB: 'dorm3',
   group: '6ГУмв-1',
   campusTarget: 'omd', // 'omd' | 'deanery' | 'medpoint' | 'class'
@@ -1563,6 +2042,7 @@ const STATE = {
   roomQ: null,
   accOpen: { personal: true, group: false, dept: false, faculty: false, all: false },
   annTrans: {},
+  annOrig: {},   // v7: на 中文/EN перевод включён сразу; здесь — объявления, где выбран «оригинал»
   annPlain: {},
   personal: INITIAL_PERSONAL.slice(),
   chat: INITIAL_CHAT.slice(),
@@ -1581,7 +2061,7 @@ const qs = new URLSearchParams(window.location.search);
 if (['map', 'chat', 'monitor'].includes(qs.get('tab'))) STATE.tab = qs.get('tab');
 if (['ru', 'zh', 'en'].includes(qs.get('lang'))) STATE.lang = qs.get('lang');
 if (qs.get('mode') === 'city') STATE.mapMode = 'city';
-if (['sim', 'med', 'reg'].includes(qs.get('need'))) STATE.activeNeed = qs.get('need');
+if (Object.keys(CITY_NEEDS).includes(qs.get('need'))) STATE.activeNeed = qs.get('need');
 if (qs.get('role') === 'sgf') STATE.monRole = 'sgf';
 if (qs.get('room')) { const m = qs.get('room').match(/^(\d{1,4})\/([1-5])$/); if (m) { STATE.roomInput = qs.get('room'); STATE.roomQ = { num: m[1], bn: m[2] }; STATE.campusTarget = 'room'; } }
 if (qs.get('tr') === '1') { ['p1', 'p2', 'p3'].forEach(id => { STATE.annTrans[id] = true; }); }
@@ -1737,19 +2217,18 @@ function resolveCampusTarget() {
 }
 
 // v5: граф пешеходных дорожек кампуса + кратчайший путь (как в навигаторе)
-const NAV_NODES = {
-  b1: [362, 140], b3: [248, 218], b5: [392, 204], b2: [474, 256], b4: [458, 348], dorm3: [528, 154], dorm2: [272, 356],
-  h_north: [330, 174], h_east: [448, 236], h_south: [440, 326], h_d3: [478, 176], h_d2: [340, 370]
-};
-const NAV_EDGES = [
-  ['b1', 'h_north', 65], ['b3', 'h_north', 95], ['b5', 'h_north', 70],
-  ['b5', 'h_east', 65], ['b2', 'h_east', 40], ['h_east', 'h_south', 95],
-  ['b4', 'h_south', 35], ['dorm3', 'h_d3', 60], ['h_d3', 'h_east', 75],
-  ['h_d3', 'b1', 120], ['dorm2', 'h_d2', 75], ['h_d2', 'h_south', 110]
-];
+const NAV_ENTR = {"b1": [532, 443], "b3": [295, 650], "b5": [568, 665], "b2": [763, 712], "b4": [805, 1066], "dorm3": [865, 502], "dorm2": [541, 1157]};
+const NAV_ROUTES = {"b1>b3":[189,[[532,443],[530,443],[527,443],[521,442],[514,442],[507,442],[500,443],[494,445],[488,447],[478,454],[465,463],[448,476],[428,493],[411,506],[396,514],[384,518],[374,518],[362,521],[349,527],[335,537],[318,551],[304,561],[292,568],[282,571],[274,571],[267,572],[262,573],[258,575],[255,578],[253,582],[252,586],[253,592],[254,598],[258,606],[264,614],[271,624],[281,634],[288,642],[293,647],[295,650]]],"b1>b5":[165,[[532,443],[530,443],[527,443],[521,442],[514,442],[507,442],[500,443],[494,445],[488,447],[479,453],[468,461],[454,472],[439,486],[428,497],[421,506],[418,513],[420,517],[423,522],[427,527],[432,532],[438,537],[447,546],[459,559],[474,576],[492,597],[508,616],[523,631],[537,643],[549,652],[559,658],[565,663],[568,665]]],"b1>b2":[267,[[532,443],[530,443],[527,443],[521,442],[514,442],[507,442],[500,443],[494,445],[488,447],[479,453],[468,461],[454,472],[439,486],[428,497],[421,506],[418,513],[420,517],[423,522],[427,527],[432,532],[438,537],[447,546],[459,559],[474,576],[492,597],[508,616],[523,631],[537,643],[549,652],[559,660],[567,669],[572,678],[574,686],[577,693],[580,699],[584,702],[588,705],[594,707],[601,709],[610,711],[620,712],[636,714],[657,714],[684,714],[715,713],[739,713],[755,712],[763,712]]],"b1>b4":[502,[[532,443],[530,443],[527,443],[521,442],[514,442],[507,442],[500,443],[494,445],[488,447],[479,453],[468,461],[454,472],[439,486],[428,497],[421,506],[418,513],[420,517],[423,522],[427,527],[432,532],[438,537],[447,546],[459,559],[474,576],[492,597],[508,616],[523,631],[537,643],[549,652],[559,660],[567,669],[572,678],[574,686],[577,693],[580,699],[584,702],[588,705],[605,722],[634,753],[676,799],[731,860],[772,908],[801,942],[816,964],[818,973],[812,986],[799,1003],[778,1024],[751,1049],[730,1070],[716,1087],[708,1099],[708,1106],[710,1114],[714,1120],[721,1126],[730,1132],[739,1134],[749,1132],[760,1126],[771,1117],[781,1108],[788,1098],[794,1089],[799,1080],[802,1073],[804,1068],[805,1066]]],"b1>dorm3":[250,[[532,443],[532,440],[533,435],[534,427],[535,416],[538,406],[542,398],[547,391],[554,386],[564,383],[576,381],[590,381],[608,383],[623,384],[635,384],[645,383],[652,380],[662,384],[675,394],[691,409],[710,431],[728,443],[746,447],[762,441],[777,426],[790,414],[800,404],[808,397],[815,392],[821,389],[826,386],[831,385],[835,384],[839,386],[843,390],[846,395],[848,403],[850,412],[852,421],[853,432],[853,444],[854,456],[856,467],[858,477],[861,487],[863,494],[864,500],[865,502]]],"b1>dorm2":[442,[[532,443],[530,443],[527,443],[521,442],[514,442],[507,442],[500,443],[494,445],[488,447],[479,453],[468,461],[454,472],[439,486],[428,497],[421,506],[418,513],[420,517],[423,522],[427,527],[432,532],[438,537],[447,546],[459,559],[474,576],[492,597],[504,615],[510,629],[510,639],[505,645],[496,654],[484,665],[469,678],[450,693],[435,705],[424,715],[416,722],[413,726],[414,734],[419,744],[428,758],[441,774],[450,795],[457,820],[460,850],[460,884],[458,911],[456,931],[453,945],[448,952],[444,958],[438,963],[432,967],[425,970],[421,976],[418,985],[418,997],[421,1012],[423,1025],[426,1036],[429,1044],[433,1051],[440,1061],[450,1075],[464,1092],[481,1112],[496,1129],[508,1141],[519,1148],[528,1152],[534,1154],[539,1156],[541,1157]]],"b3>b5":[227,[[295,650],[293,647],[288,642],[281,634],[271,624],[264,614],[258,606],[254,598],[253,592],[252,586],[253,582],[255,578],[258,575],[262,573],[267,572],[274,571],[282,571],[292,568],[304,561],[318,551],[335,537],[349,527],[362,521],[374,518],[384,518],[392,517],[399,516],[404,514],[409,511],[412,510],[416,510],[418,513],[420,517],[423,522],[427,527],[432,532],[438,537],[447,546],[459,559],[474,576],[492,597],[508,616],[523,631],[537,643],[549,652],[559,658],[565,663],[568,665]]],"b3>b2":[329,[[295,650],[293,647],[288,642],[281,634],[271,624],[264,614],[258,606],[254,598],[253,592],[252,586],[253,582],[255,578],[258,575],[262,573],[267,572],[274,571],[282,571],[292,568],[304,561],[318,551],[335,537],[349,527],[362,521],[374,518],[384,518],[392,517],[399,516],[404,514],[409,511],[412,510],[416,510],[418,513],[420,517],[423,522],[427,527],[432,532],[438,537],[447,546],[459,559],[474,576],[492,597],[508,616],[523,631],[537,643],[549,652],[559,660],[567,669],[572,678],[574,686],[577,693],[580,699],[584,702],[588,705],[594,707],[601,709],[610,711],[620,712],[636,714],[657,714],[684,714],[715,713],[739,713],[755,712],[763,712]]],"b3>b4":[553,[[295,650],[293,647],[288,642],[281,634],[271,624],[264,614],[258,606],[254,598],[253,592],[247,591],[238,595],[224,605],[207,621],[194,634],[185,643],[180,650],[179,654],[179,658],[181,662],[184,667],[189,672],[194,679],[198,688],[202,699],[206,713],[222,737],[248,771],[286,816],[335,871],[374,918],[401,958],[417,989],[422,1012],[430,1036],[442,1059],[458,1083],[477,1107],[493,1126],[505,1140],[513,1148],[518,1152],[522,1157],[527,1163],[530,1171],[534,1180],[539,1189],[545,1199],[553,1209],[562,1219],[573,1227],[585,1233],[599,1236],[614,1236],[635,1228],[662,1212],[694,1187],[732,1153],[761,1126],[782,1105],[794,1089],[799,1080],[802,1073],[804,1068],[805,1066]]],"b3>dorm3":[433,[[295,650],[293,647],[288,642],[281,634],[271,624],[264,614],[258,606],[254,598],[253,592],[252,586],[253,582],[255,578],[258,575],[262,573],[267,572],[274,571],[282,571],[292,568],[304,561],[318,551],[335,537],[349,527],[362,521],[374,518],[384,518],[396,514],[411,506],[428,493],[448,476],[466,463],[481,452],[494,446],[504,442],[513,438],[520,433],[527,428],[531,422],[535,417],[537,412],[538,408],[538,404],[539,400],[542,396],[547,391],[554,386],[564,383],[576,381],[590,381],[608,383],[623,384],[635,384],[645,383],[652,380],[662,384],[675,394],[691,409],[710,431],[728,443],[746,447],[762,441],[777,426],[790,414],[800,404],[808,397],[815,392],[821,389],[826,386],[831,385],[835,384],[839,386],[843,390],[846,395],[848,403],[850,412],[852,421],[853,432],[853,444],[854,456],[856,467],[858,477],[861,487],[863,494],[864,500],[865,502]]],"b3>dorm2":[377,[[295,650],[293,647],[288,642],[281,634],[271,624],[264,614],[258,606],[254,598],[253,592],[247,591],[238,595],[224,605],[207,621],[194,634],[185,643],[180,650],[179,654],[179,658],[181,662],[184,667],[189,672],[194,679],[198,688],[202,699],[206,713],[222,737],[248,771],[286,816],[335,871],[373,918],[400,955],[415,984],[418,1004],[423,1022],[428,1037],[433,1049],[439,1059],[447,1071],[458,1085],[470,1100],[484,1117],[497,1131],[509,1142],[519,1148],[528,1152],[534,1154],[539,1156],[541,1157]]],"b5>b2":[102,[[568,665],[569,667],[570,671],[572,678],[574,686],[578,694],[584,700],[591,704],[600,708],[616,710],[639,712],[669,713],[707,712],[735,712],[754,712],[763,712]]],"b5>b4":[337,[[568,665],[569,667],[570,671],[572,678],[574,686],[577,693],[580,699],[584,702],[588,705],[605,722],[634,753],[676,799],[731,860],[772,908],[801,942],[816,964],[818,973],[812,986],[799,1003],[778,1024],[751,1049],[730,1070],[716,1087],[708,1099],[708,1106],[710,1114],[714,1120],[721,1126],[730,1132],[739,1134],[749,1132],[760,1126],[771,1117],[781,1108],[788,1098],[794,1089],[799,1080],[802,1073],[804,1068],[805,1066]]],"b5>dorm3":[258,[[568,665],[566,664],[562,661],[556,657],[548,651],[559,631],[591,596],[644,546],[716,482],[771,434],[810,401],[831,385],[835,384],[839,386],[843,390],[846,395],[848,403],[850,412],[852,421],[853,432],[853,444],[854,456],[856,467],[858,477],[861,487],[863,494],[864,500],[865,502]]],"b5>dorm2":[278,[[568,665],[569,667],[570,671],[572,678],[574,686],[576,695],[577,703],[577,712],[576,720],[574,733],[569,751],[563,773],[554,801],[546,825],[539,846],[531,865],[523,880],[514,893],[504,904],[492,914],[479,922],[468,930],[459,937],[453,945],[448,952],[444,958],[438,963],[432,967],[425,970],[420,975],[417,980],[416,986],[416,994],[417,1003],[420,1014],[424,1026],[430,1040],[438,1056],[450,1073],[464,1092],[481,1112],[496,1129],[508,1141],[519,1148],[528,1152],[534,1154],[539,1156],[541,1157]]],"b2>b4":[314,[[763,712],[761,713],[757,715],[751,719],[742,723],[733,730],[723,738],[712,748],[700,760],[690,770],[684,780],[681,789],[681,797],[689,812],[706,834],[731,862],[764,898],[789,927],[806,949],[816,964],[818,973],[812,986],[799,1003],[778,1024],[751,1049],[730,1070],[716,1087],[708,1099],[708,1106],[710,1114],[714,1120],[721,1126],[730,1132],[739,1134],[749,1132],[760,1126],[771,1117],[781,1108],[788,1098],[794,1089],[799,1080],[802,1073],[804,1068],[805,1066]]],"b2>dorm3":[253,[[763,712],[766,709],[772,702],[781,692],[793,679],[803,667],[811,656],[817,645],[821,636],[824,628],[826,622],[827,616],[827,612],[827,607],[826,600],[825,591],[823,580],[821,570],[817,561],[812,551],[806,541],[797,530],[787,518],[775,503],[760,487],[754,472],[754,456],[762,441],[777,426],[790,414],[800,404],[808,397],[815,392],[821,389],[826,386],[831,385],[835,384],[839,386],[843,390],[846,395],[848,403],[850,412],[852,421],[853,432],[853,444],[854,456],[856,467],[858,477],[861,487],[863,494],[864,500],[865,502]]],"b2>dorm2":[308,[[763,712],[760,714],[754,718],[744,724],[731,733],[718,743],[703,756],[687,771],[670,789],[645,810],[614,833],[575,860],[528,890],[493,914],[468,932],[453,945],[448,952],[444,958],[438,963],[432,967],[425,970],[420,975],[417,980],[416,986],[416,994],[417,1003],[420,1014],[424,1026],[430,1040],[438,1056],[450,1073],[464,1092],[481,1112],[496,1129],[508,1141],[519,1148],[528,1152],[534,1154],[539,1156],[541,1157]]],"b4>dorm3":[566,[[805,1066],[804,1068],[802,1073],[799,1080],[794,1089],[788,1098],[781,1108],[771,1117],[760,1126],[749,1132],[739,1134],[730,1132],[721,1126],[714,1120],[710,1114],[708,1106],[708,1099],[716,1087],[730,1070],[751,1049],[778,1024],[799,1003],[812,986],[818,973],[816,964],[806,949],[789,927],[764,898],[731,862],[706,834],[689,812],[681,797],[681,789],[689,776],[706,757],[730,733],[762,703],[788,679],[806,660],[817,645],[821,636],[824,626],[825,614],[825,601],[823,586],[821,574],[817,562],[812,551],[806,541],[797,530],[787,518],[775,503],[760,487],[754,472],[754,456],[762,441],[777,426],[790,414],[800,404],[808,397],[815,392],[821,389],[826,386],[831,385],[835,384],[839,386],[843,390],[846,395],[848,403],[850,412],[852,421],[853,432],[853,444],[854,456],[856,467],[858,477],[861,487],[863,494],[864,500],[865,502]]],"b4>dorm2":[185,[[805,1066],[804,1068],[802,1073],[799,1080],[794,1089],[782,1105],[761,1126],[732,1153],[694,1187],[662,1212],[635,1228],[614,1236],[599,1236],[584,1232],[571,1225],[557,1214],[545,1201],[536,1189],[532,1179],[532,1172],[535,1166],[538,1161],[540,1158],[541,1157]]],"dorm3>dorm2":[535,[[865,502],[864,500],[863,494],[861,487],[858,477],[856,467],[854,456],[853,444],[853,432],[852,421],[850,412],[848,403],[846,395],[843,390],[839,386],[835,384],[831,385],[810,401],[771,434],[716,482],[644,546],[591,596],[559,631],[548,651],[556,657],[562,663],[568,670],[572,678],[574,686],[576,697],[576,710],[574,724],[572,741],[569,757],[566,772],[562,786],[558,799],[553,814],[546,831],[537,850],[527,871],[516,889],[505,903],[492,914],[479,922],[468,930],[459,937],[453,945],[448,952],[444,958],[438,963],[432,967],[425,970],[420,975],[417,980],[416,986],[416,994],[417,1003],[420,1014],[424,1026],[430,1040],[438,1056],[450,1073],[464,1092],[481,1112],[496,1129],[508,1141],[519,1148],[528,1152],[534,1154],[539,1156],[541,1157]]]};
 let NAV_ANIM = null;
 
 function computeRoute(a, b) {
+  // v7: готовые маршруты по дорожкам, которые отметил Фарид (tools/campus_routes_v7.py)
+  if (a === b) return { pts: [NAV_ENTR[a]], meters: 0, mins: 0 };
+  let r = NAV_ROUTES[a + '>' + b], pts;
+  if (r) pts = r[1]; else { r = NAV_ROUTES[b + '>' + a]; pts = r[1].slice().reverse(); }
+  return { pts, meters: r[0], mins: Math.max(1, Math.round(r[0] / 65)) };
+}
+function computeRouteOld(a, b) {
   if (a === b) return { nodes: [a], meters: 0, mins: 0 };
   const adj = {}; Object.keys(NAV_NODES).forEach(k => adj[k] = []);
   NAV_EDGES.forEach(([u, v, w]) => { adj[u].push([v, w]); adj[v].push([u, w]); });
@@ -1774,8 +2253,10 @@ function renderCampusSvg(startKey, endKey, roomCode) {
   document.getElementById('svgAveSide').textContent = T({ ru: 'пр. Первостроителей', zh: '建设者大道', en: 'Pervostroiteley Ave' });
   document.getElementById('svgStreetKot').textContent = T({ ru: 'ул. Котовского', zh: '科托夫斯基街', en: 'Kotovskogo St.' });
   document.getElementById('svgStreetKom').textContent = T({ ru: 'ул. Комсомольская', zh: '共青团街', en: 'Komsomolskaya St.' });
-  document.getElementById('svgBusStop').textContent = T({ ru: 'Ост. «Технический университет»', zh: '车站：技术大学', en: 'Stop: Technical University' });
+  // v7: подпись остановки убрана
   document.getElementById('svgStadiumLbl').textContent = T({ ru: 'Стадион КнАГУ', zh: '大学体育场', en: 'KNASTU Stadium' });
+  document.getElementById('svgGymLbl').textContent = T({ ru: '27к1 · спортзал', zh: '27к1 · 体育馆', en: '27k1 · Gym' });
+  document.getElementById('svgOsmCredit').textContent = T({ ru: '© участники OpenStreetMap', zh: '© OpenStreetMap 贡献者', en: '© OpenStreetMap contributors' });
 
   Object.entries(BUILDINGS).forEach(([k, b]) => {
     const shp = document.getElementById('shape-' + k);
@@ -1794,14 +2275,14 @@ function renderCampusSvg(startKey, endKey, roomCode) {
       shp.setAttribute('fill', '#dbeafe'); shp.setAttribute('stroke', '#1d4ed8'); shp.setAttribute('stroke-width', '3');
       tag.textContent = T({ ru: `ЦЕЛЬ · ${roomCode}`, zh: `目标 · ${roomCode}`, en: `TARGET · ${roomCode}` }); tag.setAttribute('fill', '#1d4ed8');
     } else {
-      shp.setAttribute('fill', '#ffffff'); shp.setAttribute('stroke', '#64748b'); shp.setAttribute('stroke-width', '1.8');
-      tag.textContent = k === 'b1' ? T({ ru: 'Инфокиоск в холле', zh: '大厅导览屏', en: 'Lobby kiosk' }) : '';
+      shp.setAttribute('fill', shp.dataset.fill || '#ffffff'); shp.setAttribute('stroke', shp.dataset.stroke || '#64748b'); shp.setAttribute('stroke-width', '1');
+      tag.textContent = '';
       tag.setAttribute('fill', '#64748b');
     }
   });
 
   const r = computeRoute(startKey, endKey);
-  const pts = r.nodes.map(n => NAV_NODES[n]);
+  const pts = r.pts;
   const d = pts.length > 1 ? 'M ' + pts.map(p => `${p[0]} ${p[1]}`).join(' L ') : '';
   ['routeHalo', 'routeBase', 'routeFlow'].forEach(id => document.getElementById(id).setAttribute('d', d));
   const p0 = pts[0];
@@ -1882,7 +2363,7 @@ function renderTab1() {
       { id: 'omd', lbl: { ru: 'ОМД (404/1)', zh: '国际处 (404/1)', en: 'OMD (404/1)' } },
       { id: 'deanery', lbl: { ru: `Мой деканат (${g.deanRoom})`, zh: `本院教务办 (${g.deanRoom})`, en: `My Deanery (${g.deanRoom})` } },
       { id: 'medpoint', lbl: { ru: 'Медпункт (104/1)', zh: '校医务室 (104/1)', en: 'Medical Post (104/1)' } },
-      { id: 'goto_city', lbl: { ru: 'Общежитие / Клиники →', zh: '宿舍 / 医院导航 →', en: 'Dorm / Clinics →' } }
+      { id: 'goto_city', lbl: { ru: 'Город: документы и быт →', zh: '市内：证件与生活 →', en: 'City: documents & daily life →' } }
     ];
     document.getElementById('campusChips').innerHTML = chipDefs.map(c =>
       `<button class="chip ${STATE.campusTarget === c.id ? 'active' : ''}" data-ct="${c.id}">${T(c.lbl)}</button>`
@@ -1937,58 +2418,57 @@ function renderTab1() {
     document.getElementById('mapCardTitle').textContent = T({ ru: '2D-карта кампуса КнАГУ (вид сверху)', zh: 'КнАГУ 校园平面图（俯视图）', en: 'KNASTU 2D Top-Down Campus Map' });
     document.getElementById('mapCardSub').textContent = T({ ru: 'Нажмите на любое здание или общежитие — это станет точкой старта', zh: '点击任意教学楼即可切换当前起点', en: 'Click any building to switch your start location' });
     document.getElementById('mapPairPill').textContent = `${sShort} → ${eShort}`;
-    document.getElementById('mapLegendHint').textContent = T({ ru: 'Жёлтый — вы здесь · Синий — цель · Зелёная точка показывает путь', zh: '黄色为起点 · 蓝色为目标 · 绿点演示步行路线', en: 'Amber = you are here · Blue = destination · Green dot walks the route' });
-    document.getElementById('mapDisclaimer').textContent = T({ ru: 'План по реальному кварталу КнАГУ (пр. Ленина, 27) · Точный GPS — в 2ГИС / Яндекс', zh: '按 КнАГУ 实际街区绘制（列宁大街27号）· 精确导航见 2ГИС / Yandex', en: 'Traced from real KNASTU campus block · Live GPS via 2GIS / Yandex' });
+    document.getElementById('mapLegendHint').textContent = T({ ru: 'Жёлтый — вы здесь · Синий — цель · Зелёная точка показывает путь · Зелёный квадрат — калитка', zh: '黄色为起点 · 蓝色为目标 · 绿点演示步行路线 · 绿色方块为小门', en: 'Amber = you are here · Blue = destination · Green dot walks the route · Green square = gate' });
+    document.getElementById('mapDisclaimer').textContent = T({ ru: 'Контуры зданий — OpenStreetMap, дорожки и калитки отмечены студентами КнАГУ · Точный GPS — в 2ГИС / Яндекс', zh: '建筑轮廓来自 OpenStreetMap，小路和小门由 КнАГУ 学生标注 · 精确导航见 2ГИС / Yandex', en: 'Buildings from OpenStreetMap, paths and gates marked by KNASTU students · Live GPS via 2GIS / Yandex' });
 
     renderCampusSvg(STATE.startB, info.b, info.room);
   } else {
-    // Render Step-by-Step City Guides by Student Need
+    // v7: «Город» — группы «Документы» / «Быт», шаги или список мест, фразы с переводом
     document.getElementById('needsLeftTitle').textContent = T({ ru: 'Что вам нужно сделать?', zh: '您当前需要办理什么？', en: 'What do you need to do?' });
-    document.getElementById('needsLeftSub').textContent = T({ ru: 'Выберите цель — справа откроется точный порядок адресов', zh: '选择需求，右侧将按先后顺序列出全部地点', en: 'Pick a goal to see ordered addresses on the right' });
-
-    document.getElementById('needsMenu').innerHTML = Object.entries(CITY_NEEDS).map(([k, n]) => `
+    document.getElementById('needsLeftSub').textContent = T({ ru: 'Выберите цель — справа откроются адреса и порядок действий', zh: '选择需求，右侧显示地址和办理顺序', en: 'Pick a goal to see addresses and steps on the right' });
+    if (!CITY_NEEDS[STATE.activeNeed]) STATE.activeNeed = 'notary';
+    const NEED_GROUPS = [
+      { g: 'docs', lbl: { ru: 'Документы', zh: '证件手续', en: 'Documents' } },
+      { g: 'life', lbl: { ru: 'Быт', zh: '日常生活', en: 'Daily life' } }
+    ];
+    document.getElementById('needsMenu').innerHTML = NEED_GROUPS.map(gr => `<div class="need-group-lbl">${T(gr.lbl)}</div>` +
+      Object.entries(CITY_NEEDS).filter(([, n]) => n.group === gr.g).map(([k, n]) => `
       <button class="need-btn ${STATE.activeNeed === k ? 'active' : ''}" data-need="${k}">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
-          <strong style="font-size:14px; color:var(--navy);">${T(n.title)}</strong>
-        </div>
+        <strong style="display:block; font-size:14px; color:var(--navy); margin-bottom:3px;">${T(n.title)}</strong>
         <div style="font-size:12.5px; color:var(--muted);">${T(n.sub)}</div>
-      </button>
-    `).join('');
+      </button>`).join('')).join('');
     document.querySelectorAll('.need-btn').forEach(b => b.addEventListener('click', () => {
       STATE.activeNeed = b.dataset.need;
       renderTab1();
+      // на телефоне список стоит над шагами — сразу прокручиваем к выбранной цели
+      if (window.innerWidth < 900) document.getElementById('needsRightTitle').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }));
 
-    const cur = CITY_NEEDS[STATE.activeNeed] || CITY_NEEDS.sim;
+    const cur = CITY_NEEDS[STATE.activeNeed];
+    const places = cur.kind === 'places';
     document.getElementById('needsRightTitle').textContent = T(cur.title);
     document.getElementById('needsRightSub').textContent = T(cur.sub);
     document.getElementById('needsStepCount').textContent = T(cur.badge);
 
-    document.getElementById('needsStepsWrap').innerHTML = cur.steps.map((st, idx) => `
+    document.getElementById('needsStepsWrap').innerHTML = cur.steps.map((st, idx) => {
+      const mapBtns = st.mapQ ? `
+          <a class="btn btn-2gis btn-sm" href="${GIS_URL(st.mapQ)}" target="_blank" rel="noopener">${T({ ru: 'Открыть в 2ГИС', zh: '在 2ГИС 导航', en: 'Open in 2GIS' })}</a>
+          <a class="btn btn-ymap btn-sm" href="${YMAP_URL(st.mapQ)}" target="_blank" rel="noopener">${T({ ru: 'Яндекс Карты', zh: 'Yandex 地图', en: 'Yandex Maps' })}</a>` : '';
+      const linkBtns = (st.links || []).map(l => `<a class="btn ${l.cls} btn-sm" href="${l.url}" target="_blank" rel="noopener">${T(l.lbl)}</a>`).join('');
+      const phraseBtn = st.phraseKey ? `<button class="btn btn-navy btn-sm open-phrase-btn" data-city="1" data-pk="${st.phraseKey}">${T({ ru: 'Фраза для окна крупно', zh: '窗口俄语卡片', en: 'Counter phrase card' })}</button>` : '';
+      return `
       <div class="need-step">
-        <span class="need-step-num">${idx + 1} / ${cur.steps.length}</span>
+        <span class="need-step-num">${places ? `${T({ ru: 'Место', zh: '地点', en: 'Place' })} ${idx + 1}` : `${idx + 1} / ${cur.steps.length}`}</span>
         <div style="font-size:15px; font-weight:700; color:var(--navy); margin-bottom:4px;">${T(st.name)}</div>
         <div style="font-size:13.5px; font-weight:700; color:var(--blue); margin-bottom:4px;">${T(st.place)}</div>
         <div style="font-size:13px; color:var(--text); margin-bottom:4px;">${T(st.docs)}</div>
-        <div style="font-size:12.5px; color:var(--muted); margin-bottom:9px;">${T(st.hours)}</div>
-        <div style="display:flex; gap:7px; flex-wrap:wrap;">
-          <a class="btn btn-2gis btn-sm" href="${GIS_URL(st.mapQ)}" target="_blank" rel="noopener">${T({ ru: 'Открыть в 2ГИС', zh: '在 2ГИС 导航', en: 'Open in 2GIS' })}</a>
-          <a class="btn btn-ymap btn-sm" href="${YMAP_URL(st.mapQ)}" target="_blank" rel="noopener">${T({ ru: 'Яндекс Карты', zh: 'Yandex 地图', en: 'Yandex Maps' })}</a>
-          ${st.phraseKey ? `<button class="btn btn-navy btn-sm open-phrase-btn" data-ck="${st.phraseKey}">${T({ ru: 'Фраза для окна крупно', zh: '窗口俄语卡片', en: 'Counter Phrase Card' })}</button>` : ''}
-        </div>
+        ${st.hours ? `<div style="font-size:12.5px; color:var(--muted); margin-bottom:9px;">${T(st.hours)}</div>` : '<div style="height:6px"></div>'}
+        <div style="display:flex; gap:7px; flex-wrap:wrap;">${mapBtns}${linkBtns}${phraseBtn}</div>
       </div>
-      ${idx < cur.steps.length - 1 ? '<div class="need-arrow">↓</div>' : ''}
-    `).join('');
+      ${!places && idx < cur.steps.length - 1 ? '<div class="need-arrow">↓</div>' : ''}`;
+    }).join('');
 
-    document.querySelectorAll('#needsStepsWrap .open-phrase-btn').forEach(b => b.addEventListener('click', () => {
-      const c = ACTION_CARDS[b.dataset.ck];
-      if (!c) return;
-      openModal(
-        T({ ru: 'Покажите этот экран в окне / регистратуре', zh: '请向工作人员出示此全屏俄语卡片', en: 'Show this Russian phrase at the counter' }),
-        `<div style="font-size:19px; font-weight:800; color:#0f294a; background:#eff6ff; border:2px solid #1d56b0; padding:18px; border-radius:10px; line-height:1.45; text-align:center;">«${c.phraseRu}»</div>
-         <div style="margin-top:10px; font-size:13.5px; color:#52637a; text-align:center;">${T(c.phraseHint)}</div>`
-      );
-    }));
+    document.querySelectorAll('#needsStepsWrap .open-phrase-btn').forEach(b => b.addEventListener('click', () => openPhrase(b.dataset.pk, STATE.lang)));
   }
 }
 
@@ -1998,7 +2478,7 @@ const STUDENT_LANG_NAME = { zh: '中文', en: 'English', ru: 'Русский' };
 function studentLang(s) { return s.country.ru === 'КНР' ? 'zh' : 'ru'; }  // КНР — китайский, остальные (Таджикистан, Узбекистан, Кыргызстан) — русский, без перевода
 function todayStr() { return new Date().toLocaleDateString('ru-RU'); }
 
-function renderRichCardHtml(cardKey, lang) {
+function renderRichCardHtml(cardKey, lang, phraseLang) {
   const c = ACTION_CARDS[cardKey];
   if (!c) return '';
   const L = o => (o && typeof o === 'object') ? (o[lang || STATE.lang] || o.ru) : (o || '');
@@ -2010,8 +2490,8 @@ function renderRichCardHtml(cardKey, lang) {
   const pdfBtn = c.pdfDemo
     ? `<button class="btn btn-primary btn-sm open-pdf-btn">${T({ ru: 'Скачать задание PDF (демо)', zh: '下载作业 PDF（演示）', en: 'Download Assignment PDF (Demo)' })}</button>`
     : '';
-  const phraseBtn = c.phraseRu
-    ? `<button class="btn btn-navy btn-sm open-phrase-btn" data-ck="${cardKey}">${T({ ru: 'Фраза для окна крупно', zh: '窗口俄语卡片', en: 'Counter phrase card' })}</button>`
+  const phraseBtn = c.phraseKey
+    ? `<button class="btn btn-navy btn-sm open-phrase-btn" data-pk="${c.phraseKey}" data-pl="${phraseLang || STATE.lang}">${T({ ru: 'Фраза для окна крупно', zh: '窗口俄语卡片', en: 'Counter phrase card' })}</button>`
     : '';
   return `
     <div class="rich-card">
@@ -2021,34 +2501,42 @@ function renderRichCardHtml(cardKey, lang) {
     </div>`;
 }
 
+// v7: язык перевода = язык переключателя; на русском интерфейсе — язык студента (КНР → 中文, СНГ — без перевода)
+function trTarget(sl) { return STATE.lang !== 'ru' ? STATE.lang : sl; }
+function isTr(id, target) { return target !== 'ru' && (STATE.lang !== 'ru' ? !STATE.annOrig[id] : !!STATE.annTrans[id]); }
+function trBtnHtml(id, tr, target, origLbl) {
+  if (target === 'ru') return '';
+  const nm = STUDENT_LANG_NAME[target];
+  return `<button class="btn btn-soft btn-sm ann-tr-btn" data-aid="${id}">${tr ? T(origLbl) : T({ ru: `Перевести: ${nm}`, zh: `翻译成${nm}`, en: `Translate: ${nm}` })}</button>`;
+}
+
 function annHtml(a, sl) {
-  const tr = sl !== 'ru' && !!STATE.annTrans[a.id], pl = !!STATE.annPlain[a.id];
+  const target = trTarget(sl), tr = isTr(a.id, target), pl = !!STATE.annPlain[a.id];
+  const plLang = STATE.lang !== 'ru' ? STATE.lang : (tr ? target : 'ru');
   return `
     <div class="ann">
-      <div class="ann-meta"><span>${T(a.from)}</span><span>${a.date}</span></div>
+      <div class="ann-meta"><span>${T(a.from)}</span><span>${T(a.date)}</span></div>
       <div class="ann-title">${a.title.ru}</div>
       <div class="ann-body">${a.body.ru}</div>
-      ${tr ? `<div class="ann-trans"><div class="ann-trans-lbl">${T({ ru: 'Перевод', zh: '译文', en: 'Translation' })} · ${STUDENT_LANG_NAME[sl]}</div><strong>${a.title[sl]}</strong><br>${a.body[sl]}</div>` : ''}
-      ${pl ? `<div class="ann-plain"><strong>${T({ ru: 'Что сделать:', zh: '要做什么：', en: 'What to do:' })}</strong><ol>${a.plain[tr ? sl : (STATE.lang === 'zh' ? 'zh' : STATE.lang)].map(x => `<li>${x}</li>`).join('')}</ol></div>` : ''}
+      ${tr ? `<div class="ann-trans"><div class="ann-trans-lbl">${T({ ru: 'Перевод', zh: '译文', en: 'Translation' })} · ${STUDENT_LANG_NAME[target]}</div><strong>${a.title[target]}</strong><br>${a.body[target]}</div>` : ''}
+      ${pl ? `<div class="ann-plain"><strong>${T({ ru: 'Что сделать:', zh: '要做什么：', en: 'What to do:' })}</strong><ol>${a.plain[plLang].map(x => `<li>${x}</li>`).join('')}</ol></div>` : ''}
       <div class="ann-btns">
-        ${sl === 'ru' ? '' : `<button class="btn btn-soft btn-sm ann-tr-btn" data-aid="${a.id}">${tr ? T({ ru: 'Показать оригинал', zh: '只看原文', en: 'Original only' }) : T({ ru: `Перевести: ${STUDENT_LANG_NAME[sl]}`, zh: `翻译成${STUDENT_LANG_NAME[sl]}`, en: `Translate: ${STUDENT_LANG_NAME[sl]}` })}</button>`}
+        ${trBtnHtml(a.id, tr, target, { ru: 'Показать оригинал', zh: '只看原文', en: 'Original only' })}
         <button class="btn btn-outline btn-sm ann-pl-btn" data-aid="${a.id}">${pl ? T({ ru: 'Скрыть', zh: '收起', en: 'Hide' }) : T({ ru: 'Объяснить простыми словами', zh: '用简单的话解释', en: 'Explain simply' })}</button>
       </div>
     </div>`;
 }
 
 function personalHtml(p, sl) {
-  const tr = sl !== 'ru' && !!STATE.annTrans[p.id];
+  const target = trTarget(sl), tr = isTr(p.id, target);
   const fromLbl = p.from === 'dean'
     ? T({ ru: 'Деканат СГФ (215/4)', zh: '社会人文学院教务办 (215/4)', en: 'SGF Deanery (215/4)' })
     : T({ ru: 'ОМД (404/1)', zh: '国际处 (404/1)', en: 'OMD (404/1)' });
   return `
     <div class="ann personal ${p.fresh ? 'fresh' : ''}">
       <div class="ann-meta"><span><strong>${fromLbl}</strong> · ${T({ ru: 'лично вам', zh: '仅发给您', en: 'to you personally' })}</span><span>${p.date}</span></div>
-      ${renderRichCardHtml(p.cardKey, tr ? sl : 'ru')}
-      ${sl === 'ru' ? '' : `<div class="ann-btns">
-        <button class="btn btn-soft btn-sm ann-tr-btn" data-aid="${p.id}">${tr ? T({ ru: 'Показать на русском', zh: '显示俄语原文', en: 'Show Russian original' }) : T({ ru: `Перевести: ${STUDENT_LANG_NAME[sl]}`, zh: `翻译成${STUDENT_LANG_NAME[sl]}`, en: `Translate: ${STUDENT_LANG_NAME[sl]}` })}</button>
-      </div>`}
+      ${renderRichCardHtml(p.cardKey, tr ? target : 'ru', target)}
+      ${target === 'ru' ? '' : `<div class="ann-btns">${trBtnHtml(p.id, tr, target, { ru: 'Показать на русском', zh: '显示俄语原文', en: 'Show Russian original' })}</div>`}
     </div>`;
 }
 
@@ -2056,7 +2544,7 @@ function renderTab2() {
   const st = getStudent();
   const sl = studentLang(st);
   document.getElementById('t2AnnTitle').textContent = T({ ru: 'Объявления', zh: '通知', en: 'Notices' });
-  document.getElementById('t2AnnSub').textContent = T({ ru: 'Как в ЛК student.knastu.ru — плюс перевод на язык студента', zh: '与 student.knastu.ru 个人中心相同——另加翻译成学生的语言', en: 'Same as the student.knastu.ru LK — plus translation into the student\'s language' });
+  document.getElementById('t2AnnSub').textContent = T({ ru: 'Как в ЛК student.knastu.ru — плюс перевод на язык студента', zh: '与 student.knastu.ru 个人中心相同——另加中文翻译', en: 'Same as the student.knastu.ru LK — plus English translation' });
   document.getElementById('t2ActiveStudentPill').textContent = `${st.id} · ${T(st.country)} · ${STUDENT_LANG_NAME[sl]}`;
 
   const mine = STATE.personal.filter(p => p.sid === st.id).sort((a, b) => b.ts - a.ts);
@@ -2085,13 +2573,19 @@ function renderTab2() {
     if (b.dataset.acc === 'personal') STATE.personal.forEach(p => { p.fresh = false; });
     renderTab2();
   }));
-  document.querySelectorAll('.ann-tr-btn').forEach(b => b.addEventListener('click', () => { STATE.annTrans[b.dataset.aid] = !STATE.annTrans[b.dataset.aid]; renderTab2(); }));
+  document.querySelectorAll('.ann-tr-btn').forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.aid;
+    if (STATE.lang !== 'ru') STATE.annOrig[id] = !STATE.annOrig[id]; else STATE.annTrans[id] = !STATE.annTrans[id];
+    renderTab2();
+  }));
   document.querySelectorAll('.ann-pl-btn').forEach(b => b.addEventListener('click', () => { STATE.annPlain[b.dataset.aid] = !STATE.annPlain[b.dataset.aid]; renderTab2(); }));
 
   // ---------- окно работы по предмету + чат
   document.getElementById('t2WorkTitle').textContent = T({ ru: 'Работа по предмету и чат', zh: '课程作业与聊天', en: 'Course work & chat' });
   document.getElementById('t2WorkSub').textContent = T({ ru: 'Как в ЛК: загрузка работы и обсуждение с преподавателем', zh: '与个人中心相同：上传作业并与老师讨论', en: 'Same as the LK: upload your work and discuss it with the teacher' });
-  document.getElementById('t2TransPill').textContent = sl === 'ru' ? T({ ru: 'Русский · перевод не нужен', zh: '俄语 · 无需翻译', en: 'Russian · no translation needed' }) : `RU ⇄ ${STUDENT_LANG_NAME[sl]}`;
+  document.getElementById('t2TransPill').textContent = STATE.lang === 'ru'
+    ? (sl === 'ru' ? 'Русский · перевод не нужен' : `RU ⇄ ${STUDENT_LANG_NAME[sl]}`)
+    : T({ ru: '', zh: '译文：中文', en: 'Translation: English' });
   const stMap = {
     rework: T({ ru: 'Нужен отклик / доработка', zh: '需要回复 / 修改', en: 'Response / revision needed' }),
     review: T({ ru: 'На проверке', zh: '审核中', en: 'Under review' }),
@@ -2108,14 +2602,16 @@ function renderTab2() {
   stream.innerHTML = STATE.chat.map(m => {
     if (m.who === 'sys') return `<div class="bubble-sys">${T(m)} · ${m.time}</div>`;
     const isT = m.who === 'teacher';
-    const orig = isT ? m.ru : m[sl];
-    const trLang = isT ? sl : 'ru';
-    const trTxt = isT ? m[sl] : m.ru;
+    const oL = isT ? 'ru' : sl;                      // язык оригинала сообщения
+    const orig = m[oL];
+    const trLang = STATE.lang === 'ru' ? (isT ? sl : 'ru') : STATE.lang;  // v7: на 中文/EN — перевод на язык интерфейса
+    const showTr = trLang !== oL;
+    const trTxt = m[trLang];
     return `
       <div class="bubble ${isT ? 'bubble-teacher' : 'bubble-stud'}">
         <div class="bubble-meta"><span>${isT ? T({ ru: 'Преподаватель', zh: '老师', en: 'Teacher' }) : T({ ru: `Студент ${st.id}`, zh: `学生 ${st.id}`, en: `Student ${st.id}` })}</span><span>${m.time}</span></div>
         <div>${orig}</div>
-        ${sl === 'ru' ? '' : `<div class="tr"><span class="tr-lbl">${T({ ru: 'Перевод', zh: '译文', en: 'Translation' })} → ${STUDENT_LANG_NAME[trLang]}:</span>${trTxt}</div>`}
+        ${!showTr ? '' : `<div class="tr"><span class="tr-lbl">${T({ ru: 'Перевод', zh: '译文', en: 'Translation' })} → ${STUDENT_LANG_NAME[trLang]}:</span>${trTxt}</div>`}
       </div>`;
   }).join('') + (STATE.workStatus === 'done' ? `<div class="chat-closed">${T({ ru: 'Обсуждение работы больше не доступно', zh: '作业讨论已关闭', en: 'Discussion is closed' })}</div>` : '');
   stream.scrollTop = stream.scrollHeight;
@@ -2170,17 +2666,19 @@ function wireCardInteractiveButtons() {
       </div>`
     );
   }));
-  document.querySelectorAll('.open-phrase-btn').forEach(b => b.addEventListener('click', () => {
-    const c = ACTION_CARDS[b.dataset.ck];
-    if (!c || !c.phraseRu) return;
-    openModal(
-      T({ ru: 'Покажите этот экран сотруднику', zh: '请向工作人员出示此屏幕', en: 'Show this screen to the staff' }),
-      `<div style="background:#edf4ff; border:2px solid #1565c0; border-radius:12px; padding:18px; text-align:center;">
-        <div style="font-size:13px; color:#526277; margin-bottom:8px;">${T(c.phraseHint)}</div>
-        <div style="font-size:20px; font-weight:800; color:#0a2f6b; line-height:1.4;">«${c.phraseRu}»</div>
-      </div>`
-    );
-  }));
+  document.querySelectorAll('.open-phrase-btn:not([data-city])').forEach(b => b.addEventListener('click', () => openPhrase(b.dataset.pk, b.dataset.pl)));
+}
+
+// v7: фраза для окна — крупно по-русски (для сотрудника) + перевод для студента
+function openPhrase(key, lang) {
+  const p = PHRASES[key];
+  if (!p) return;
+  const tl = lang || STATE.lang;
+  openModal(
+    T({ ru: 'Покажите этот экран сотруднику', zh: '请向工作人员出示此屏幕', en: 'Show this screen to the staff' }),
+    `<div class="phrase-big"><div class="phrase-hint">${T(p.hint)}</div><div class="phrase-ru">«${p.ru}»</div></div>
+     ${tl !== 'ru' && p[tl] ? `<div class="phrase-tr"><span>${T({ ru: 'Что здесь написано', zh: '这句话的意思', en: 'What it says' })} (${STUDENT_LANG_NAME[tl]}):</span> ${p[tl]}</div>` : ''}`
+  );
 }
 
 function pushPersonalAnn(cardKey, from, sid) {
@@ -2348,7 +2846,7 @@ function renderTab3() {
         <div class="card-title">${T({ ru: `Карточка: ${sel.id}`, zh: `学生详情：${sel.id}`, en: `Profile: ${sel.id}` })}</div>
         <div class="card-sub">${T(selG.label)} (${selG.deanRoom}) · ${T(sel.country)}</div>
       </div>
-      <span class="pill pill-blue">${isOmd ? 'ОМД' : 'СГФ'}</span>
+      <span class="pill pill-blue">${isOmd ? T({ ru: 'ОМД', zh: '国际处', en: 'OMD' }) : T({ ru: 'СГФ', zh: '社会人文学院', en: 'SGF' })}</span>
     </div>
 
     ${togglesHtml}
